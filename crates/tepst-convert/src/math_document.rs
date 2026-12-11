@@ -22,6 +22,11 @@ const PREAMBLE: &str = "#set page(width: auto, height: auto, margin: 0pt, fill: 
 #show math.equation: set text(top-edge: \"bounds\", bottom-edge: \"bounds\")\n\
 #show text: set text(top-edge: \"cap-height\", bottom-edge: \"baseline\")\n";
 
+/// ディスプレイの式の本体の後ろに置く印。式の最後の行のベースライン（文書で式の直後の句読点が並ぶ位置。03 §2.7）に
+/// 幅の無い開始の印（タグ）として置かれ、描画にも大きさにも影響しない。`tepst-render` がこの縦の位置を
+/// `baselinePt` にする（03 §3.6。#638）。式の本体は `#` を使えない（`convert_math`）ので、本体の中の要素と紛れない。
+pub const DISPLAY_BASELINE_MARKER: &str = "#metadata(none)";
+
 /// [`math_document`] の結果。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MathDocument {
@@ -34,7 +39,8 @@ pub struct MathDocument {
 
 /// 式 1 つだけの文書を作る。
 ///
-/// ページは余白を 0、幅と高さを `auto` にして式の大きさに合わせ、背景を透明にする。`style` は
+/// ページは余白を 0、幅と高さを `auto` にして式の大きさに合わせ、背景を透明にする。ディスプレイの式は、本体の後ろに
+/// [`DISPLAY_BASELINE_MARKER`] を置く。`style` は
 /// `#set text(font: .., size: .., lang: ..)` と `#set par(leading: ..)` にする。`font` が空なら `font` を指定しない。
 /// `leading` は文書のプリアンブル（03 §2.9）と同じく `par(leading:)` に出し、複数行の式の行の間隔を PDF と
 /// そろえる（typst-layout 0.15.1 の `math/run.rs` が `par.leading` を使う。#266）。
@@ -70,13 +76,15 @@ pub fn math_document(
         MathMode::Inline => (math.inline_source(), Some(1)),
         MathMode::Display => {
             let equation = math.display_source();
-            // 中身の無い式は `$ "" $` になり、本体を埋め込まない
-            let open = equation
+            // 中身の無い式は `$ "" $` になり、本体も印も埋め込まない
+            let body = equation
                 .strip_prefix("$ ")
                 .and_then(|rest| rest.strip_suffix(" $"))
-                .is_some_and(|body| body == math.as_str())
-                .then_some(2);
-            (equation, open)
+                .filter(|body| *body == math.as_str());
+            match body {
+                Some(body) => (format!("$ {body} {DISPLAY_BASELINE_MARKER} $"), Some(2)),
+                None => (equation, None),
+            }
         }
     };
     let body_start = open.map(|open| source.len() + open);
@@ -173,7 +181,11 @@ mod tests {
             &FontAvailability::default(),
         )
         .unwrap();
-        assert!(display.source.ends_with("\n$ x^2 $\n"));
+        assert!(
+            display
+                .source
+                .ends_with(&format!("\n$ x^2 {DISPLAY_BASELINE_MARKER} $\n"))
+        );
         let start = display.body_start.unwrap();
         assert_eq!(&display.source[start..start + 3], "x^2");
     }

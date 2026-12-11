@@ -4,6 +4,7 @@
  * @tepst/platform の入口。
  * PlatformApi・EngineApi と共通の型（型と小さなユーティリティだけを置く）
  */
+export { findAppUpdate } from './app-updates'
 export { ERROR_CODES, isErrorCode, isTepstError, toTepstError, type ErrorCode, type TepstError } from './errors'
 export {
   createEngine,
@@ -23,6 +24,7 @@ export {
   EDITOR_ZOOM_STEP,
   MAX_EDITOR_ZOOM,
   MIN_EDITOR_ZOOM,
+  isAssetImageMaxEdge,
   isAssetImageType,
   normalizeEditorZoom,
   type AppLocale,

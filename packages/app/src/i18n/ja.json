@@ -398,6 +398,8 @@
     "unusedImagesChanged": "確かめる間に文書が変わったため、削除しませんでした。もう一度実行してください。",
     "unusedImagesKept": "組版で使っている画像を確かめられなかったため、使っていない画像を削除せずに保存しました。",
     "sameNamePdfNotWritten": "{fileName} がこの文書から出力した PDF かを確かめられず、ほかの画面が開いていたため確認を出せなかったので、書きませんでした。もう一度実行すると、上書きするかを確認します。",
+    "appUpdateAvailable": "Tepst の新しいバージョン {version} が GitHub Releases で公開されています。",
+    "sandboxDisabled": "Tepst はサンドボックスを無効にして動いています。出所の分からない文書を開くときは注意してください。",
     "operationFailed": "{operation} — {error}",
     "operation": {
       "open": "文書を開く",

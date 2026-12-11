@@ -144,7 +144,7 @@ impl Emit for InlineNode {
             Self::Link { url, children } => {
                 // Typst は空の URL をエラーにする
                 if url.is_empty() {
-                    // 扱いは #166 で決裁待ち
+                    // 扱いは #166 で決定待ち
                     return Err(invalid(format!("リンクの url が空です{}", cx.location())));
                 }
                 let mut link = Call::new("link").arg(Expr::Str(url.clone()));

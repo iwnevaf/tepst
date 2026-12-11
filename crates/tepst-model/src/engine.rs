@@ -174,7 +174,8 @@ pub enum MathRenderResult {
         width_pt: f64,
         /// SVG の高さ（pt）。
         height_pt: f64,
-        /// SVG の上端からベースラインまでの距離（pt）。本文の行に揃えるのに使う。
+        /// SVG の上端からベースラインまでの距離（pt）。本文の行に揃えるのに使う。ディスプレイの式では、式の最後の行の
+        /// ベースライン（中身の無い式は下端。03 §3.6）。
         baseline_pt: f64,
     },
     /// 式に誤りがあり、描画できなかった。
@@ -246,7 +247,7 @@ pub enum MathCheckResult {
 /// # Errors
 ///
 /// JSON が壊れているか、型に合わないときは `TepstError::Internal` を返す。
-/// オプションは利用者の入力ではなく、呼び出し側（TS）の誤りなので、文書の誤り（`InvalidDocument`）と分ける。
+/// オプションはユーザーの入力ではなく、呼び出し側（TS）の誤りなので、文書の誤り（`InvalidDocument`）と分ける。
 pub fn load_options<T: DeserializeOwned>(json: &str) -> Result<T, TepstError> {
     serde_json::from_str(json).map_err(|error| TepstError::Internal {
         message: format!("オプションの形式が正しくありません: {error}"),

@@ -33,7 +33,7 @@ export interface ShortcutDefinition {
   readonly webShortcut?: string | undefined
   /** 表示には使わず入力だけ受け付ける別キー */
   readonly aliases?: readonly ShortcutAlias[]
-  /** 将来の設定画面（#135）で利用者が変更できるか */
+  /** 将来の設定画面（#135）でユーザーが変更できるか */
   readonly customizable: boolean
   /** アプリ全体のリスナーが処理する範囲 */
   readonly scope: ShortcutScope
@@ -60,7 +60,7 @@ const internalAction: ShortcutDefinition = {
   scope: 'app',
 }
 
-/** 表の Action。利用者が割り当てを変えられ、本文にフォーカスがあるときだけ反応する。既定のキーは割り当てない */
+/** 表の Action。ユーザーが割り当てを変えられ、本文にフォーカスがあるときだけ反応する。既定のキーは割り当てない */
 const tableAction: ShortcutDefinition = {
   defaultShortcut: undefined,
   customizable: true,

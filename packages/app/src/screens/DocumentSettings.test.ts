@@ -141,7 +141,7 @@ const findSelectByLabel = (root: ParentNode, labelText: string): HTMLInputElemen
 }
 
 // 選択欄（TepstSelect。Vuetify の VSelect）で、表示名が optionLabel の選択肢を選ぶ。
-// 生の select ではなくなったので（#365）、値を直接書き込まず、利用者と同じくメニューを開いて選択肢をクリックする
+// 生の select ではなくなったので（#365）、値を直接書き込まず、ユーザーと同じくメニューを開いて選択肢をクリックする
 const chooseOption = async (control: Element | null, optionLabel: string): Promise<void> => {
   if (!(control instanceof HTMLInputElement) || control.getAttribute('role') !== 'combobox') {
     throw new Error(`選択欄が見つからない（${optionLabel} を選ぶ）`)

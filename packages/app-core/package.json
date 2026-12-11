@@ -1,6 +1,6 @@
 {
   "name": "@tepst/app-core",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-alpha.1",
   "private": true,
   "description": "AppApi の実装: アプリ全体の状態と Action（UI フレームワーク・部品ライブラリに依存しない。ADR-0007）",
   "license": "MIT",

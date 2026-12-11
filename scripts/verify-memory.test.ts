@@ -169,7 +169,7 @@ void test('peakOf: 全体のピークが最大の工程を選ぶ。計測が無�
   )
 })
 
-void test('defaultLimits: ユーザーの機（22 スレッド・32GB）、クラウド（4 コア・15GB）、小さい機の値', () => {
+void test('defaultLimits: iwnevaf の機（22 スレッド・32GB）、クラウド（4 コア・15GB）、小さい機の値', () => {
   assert.deepEqual(defaultLimits(22, 31.6 * GIB), { cargoJobs: 7, vitestWorkers: 3, pnpmConcurrency: 2 })
   assert.deepEqual(defaultLimits(4, 15 * GIB), { cargoJobs: 3, vitestWorkers: 1, pnpmConcurrency: 2 })
   // メモリが少なくても、CPU が多くても、どれも 1 以上・CPU 数以下

@@ -213,7 +213,7 @@ describe('normalizeInlines の内容', () => {
 })
 
 describe('normalizeDocument', () => {
-  it('空の文字ブロックを再帰的に落とし、空になった引用・リスト・項目も落とす。項目の先頭の段落と atom の中は残す（#193 の決裁 5）', () => {
+  it('空の文字ブロックを再帰的に落とし、空になった引用・リスト・項目も落とす。項目の先頭の段落と atom の中は残す（#193 の決定 5）', () => {
     const empty = (id: string): BlockNode => ({ type: 'paragraph', id, children: [{ type: 'text', text: '' }] })
     const text = (id: string, value: string): BlockNode => ({
       type: 'paragraph',

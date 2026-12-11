@@ -18,7 +18,7 @@ import type { AssetStoreHandle } from './platform'
 
 /**
  * セッションを開くときの、文書ごとの設定（`docs/04_frontend.md` §3、`docs/03_rust_engine.md` §5。
- * ユーザー決定 / 2026-11-18 / #268、2026-12-01 / #486）。
+ * iwnevaf 決定 / 2026-11-18 / #268、2026-12-01 / #486）。
  */
 export interface EngineInit {
   /**

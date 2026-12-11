@@ -378,7 +378,7 @@ onMounted(() => {
     unmountEditor = app.mountEditor(editorHost.value, isMenuOpen)
   }
   // 編集部品の高さが伸びる・ウィンドウが縮むと本文の見える範囲が狭まるので、対象を見せ直す。
-  // 広がったときは隠れないので動かさない（利用者が本文をスクロールして読んでいる位置を、むやみに引き戻さない）
+  // 広がったときは隠れないので動かさない（ユーザーが本文をスクロールして読んでいる位置を、むやみに引き戻さない）
   const bodyElement = body.value
   if (bodyElement !== null && typeof ResizeObserver !== 'undefined') {
     bodyHeight = bodyElement.clientHeight
@@ -469,6 +469,10 @@ const toastMessages = computed(() =>
     switch (notification.kind) {
       case 'pdfSaved':
         return { id, severity, text: t('notification.pdfSaved', { fileName: notification.fileName }) }
+      case 'appUpdateAvailable':
+        return { id, severity, text: t('notification.appUpdateAvailable', { version: notification.version }) }
+      case 'sandboxDisabled':
+        return { id, severity, text: t('notification.sandboxDisabled') }
       case 'externalTool':
         return { id, severity, text: t('notification.externalTool') }
       case 'tableInCell':
@@ -901,10 +905,6 @@ const toastMessages = computed(() =>
   text-align: center;
 }
 
-.main-screen__editor :deep(.tepst-math--display .tepst-math__image) {
-  vertical-align: middle;
-}
-
 /* 誤りの印は式の表示だけに付け、右端に描いた句読点（.tepst-math__punctuation）には付けない。 */
 .main-screen__editor :deep(.tepst-math--failed > .tepst-math__content) {
   color: var(--tepst-sys-color-error);
@@ -1019,13 +1019,21 @@ const toastMessages = computed(() =>
   box-shadow: inset 0 0 0 1px var(--tepst-sys-editing-mark-color);
 }
 
-/* 数式・句読点・段落記号を同じ行に並べ、記号も横スクロールの幅に含める。 */
-.main-screen__editor :deep(.tepst-math--display.tepst-editing-math--paragraph-end) {
+/*
+ * 数式・句読点・段落記号を同じ行に並べ、句読点と記号も横スクロールの幅に含める。
+ * 本文の幅より広い式の画像でも、句読点を次の行へ送らない（#638。画像の枠を inline-block にしないと、Chromium は画像の後ろで
+ * 折り返す）。式のソースの表示（組版の前・失敗）は折り返し、句読点はその最後の行に続ける。
+ */
+.main-screen__editor :deep(.tepst-math--display) {
   white-space: nowrap;
 }
 
-.main-screen__editor :deep(.tepst-math--display.tepst-editing-math--paragraph-end > .tepst-math__content) {
+.main-screen__editor :deep(.tepst-math--display > .tepst-math__content) {
   white-space: pre-wrap;
+}
+
+.main-screen__editor :deep(.tepst-math--display > .tepst-math__content:has(> .tepst-math__image)) {
+  display: inline-block;
 }
 
 /*

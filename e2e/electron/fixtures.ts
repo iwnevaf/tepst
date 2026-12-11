@@ -40,14 +40,21 @@ export const test = base.extend<Fixtures>({
         Object.entries(env).flatMap(([key, value]) => (value === undefined ? [] : [[key, value]])),
       ),
     })
+    // テストの中でウィンドウを閉じてアプリが終わったときは、終了の処理を省く（#148 の閉じる確認）。
+    const lifetime = { isClosed: false }
+    electronApp.once('close', () => {
+      lifetime.isClosed = true
+    })
     try {
       await use(electronApp)
     } finally {
-      // 未保存の文書で閉じる操作を止めていても、テスト終了時はアプリを閉じる。
-      await electronApp.evaluate(({ BrowserWindow: browserWindow }) => {
-        for (const window of browserWindow.getAllWindows()) window.removeAllListeners('close')
-      })
-      await electronApp.close()
+      if (!lifetime.isClosed) {
+        // 未保存の文書で閉じる操作を止めていても、テスト終了時はアプリを閉じる。
+        await electronApp.evaluate(({ BrowserWindow: browserWindow }) => {
+          for (const window of browserWindow.getAllWindows()) window.removeAllListeners('close')
+        })
+        await electronApp.close()
+      }
     }
   },
   window: async ({ electronApp }, use) => {

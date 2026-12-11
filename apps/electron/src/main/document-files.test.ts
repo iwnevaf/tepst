@@ -207,6 +207,8 @@ describe('createDocumentFileHandlers', () => {
       type: 'image/png',
     })
     expect(files.readAsset).toHaveBeenCalledExactlyOnceWith('assets', 'assets/a.png')
+    await handlers.readAsset(ASSETS, 'assets/a.png', 1024)
+    expect(files.readAsset).toHaveBeenLastCalledWith('assets', 'assets/a.png', 1024)
 
     // ほかのデータと ArrayBuffer を共有する view（Node.js の Buffer を含む）は、IPC で全体を送らないように、
     // 画像の範囲だけを新しい ArrayBuffer に写す
@@ -240,6 +242,9 @@ describe('createDocumentFileHandlers', () => {
       [ASSETS, { id: 'assets/a.png' }],
     ] as const) {
       await expect(handlers.readAsset(store, id)).rejects.toMatchObject({ code: 'INTERNAL' })
+    }
+    for (const edge of [0, 2049, 1.5, '1024', null]) {
+      await expect(handlers.readAsset(ASSETS, 'assets/a.png', edge)).rejects.toMatchObject({ code: 'INTERNAL' })
     }
     expect(files.readAsset).not.toHaveBeenCalled()
   })

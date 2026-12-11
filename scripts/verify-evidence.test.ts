@@ -538,7 +538,7 @@ void test('注記: Markdown だけの後のコミットは軽い工程の対象�
   )
 })
 
-void test('計画の対象: 記載の HEAD の後が説明の Markdown だけなら、記載の HEAD までの差分で計画を作る（決裁 3）', () => {
+void test('計画の対象: 記載の HEAD の後が説明の Markdown だけなら、記載の HEAD までの差分で計画を作る（決定 3）', () => {
   const later = 'f'.repeat(40)
   // Markdown だけ: 記載の HEAD まで（足した Markdown で lychee を必要にしない）
   assert.equal(planTarget(HEAD, later, ['docs/a.md', 'README.md']), HEAD)

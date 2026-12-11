@@ -47,7 +47,7 @@ export const inlineContent = (inlines: readonly InlineNode[], links: readonly st
  * エディタで atom になる形（`items: []`・空の項目など）の引用・リストも構造として射影する。atom が元のまま保たれることは、
  * 射影ではなく往復のテスト（`toEqual(normalizeDocument(document))`）で確かめる。
  * 中身の無いブロック（空の段落・見出し・表題・コードブロックと、中身が無い引用・リスト・項目）は内容を持たないので射影しない
- * （正規形は空の文字ブロックを持たない。#193 の決裁 5）。atom の中も同じに射影するので、atom は前後で同じ射影になる
+ * （正規形は空の文字ブロックを持たない。#193 の決定 5）。atom の中も同じに射影するので、atom は前後で同じ射影になる
  */
 /** リンクの外の改行の射影。改行だけの段落・見出し・表題は中身が無い（正規形で落ちる） */
 const HARD_BREAK_TOKEN = JSON.stringify(['node', { type: 'hardBreak' }, []])

@@ -14,7 +14,7 @@ import type {
 
 /**
  * PDF 出力の進み具合。
- * 利用者がキャンセルしたときは失敗ではないので `idle` に戻す。
+ * ユーザーがキャンセルしたときは失敗ではないので `idle` に戻す。
  * 失敗の文言は `errorCode` を `error.<エラーコード>` の i18n キーにして画面が引く（10 §4）。
  */
 export type PdfExportState =
@@ -35,6 +35,9 @@ type NotificationOperation =
 /** 操作に応じた通知。画面が重大度と種類から表示文言を引く（04 §5）。 */
 export type AppNotification = { readonly id: number } & (
   | { readonly severity: 'info'; readonly kind: 'pdfSaved'; readonly fileName: string }
+  | { readonly severity: 'info'; readonly kind: 'appUpdateAvailable'; readonly version: string }
+  /** OS のサンドボックスを無効にして起動した（`PlatformApi.isSandboxDisabled`。02 §8 の 7 の例外）。起動時に 1 回だけ出す */
+  | { readonly severity: 'warning'; readonly kind: 'sandboxDisabled' }
   | { readonly severity: 'warning'; readonly kind: 'externalTool' }
   | { readonly severity: 'warning'; readonly kind: 'tableRepairTooLarge' }
   | { readonly severity: 'warning'; readonly kind: 'tableInCell' }
@@ -167,7 +170,7 @@ export interface MathEditingState {
   readonly initial: MathEditingValue
   /** 今の値（`math.edit` で替わる）。確定するまで文書には入れない */
   readonly value: MathEditingValue
-  /** 利用者が編集したか。値の比較ではなく `math.edit` の有無で決める（06 §2.1） */
+  /** ユーザーが編集したか。値の比較ではなく `math.edit` の有無で決める（06 §2.1） */
   readonly isEdited: boolean
   /** 編集部品が IME の変換中か（最後の `math.edit` の値） */
   readonly isComposing: boolean
@@ -191,7 +194,7 @@ export interface RawTypstEditingState {
   readonly initialSrc: string
   /** 今のソース（`rawTypst.edit` で替わる）。確定するまで文書には入れない */
   readonly src: string
-  /** 利用者が編集したか */
+  /** ユーザーが編集したか */
   readonly isEdited: boolean
   /** 編集部品が IME の変換中か（最後の `rawTypst.edit` の値） */
   readonly isComposing: boolean
@@ -213,7 +216,7 @@ export interface FigureEditingState {
   readonly initial: FigureEditingValue
   /** 今の値（`figure.edit` で替わる）。確定するまで文書には入れない */
   readonly value: FigureEditingValue
-  /** 利用者が編集したか */
+  /** ユーザーが編集したか */
   readonly isEdited: boolean
   /** % の入力欄が IME の変換中か（最後の `figure.edit` の値） */
   readonly isComposing: boolean

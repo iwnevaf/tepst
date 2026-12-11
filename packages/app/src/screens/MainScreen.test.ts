@@ -54,6 +54,7 @@ const startApp = (
     readonly kind?: Parameters<typeof createAppApi>[0]['kind']
     readonly recentFiles?: readonly { readonly id: string; readonly name: string; readonly openedAt: string }[]
     readonly getSettings?: Platform['getSettings']
+    readonly checkForAppUpdate?: Platform['checkForAppUpdate']
     /** 開発版だけの未実装の項目（04 §5.5）。省略すると本番版と同じく無し */
     readonly placeholderActions?: readonly PlaceholderAction[]
     readonly listAssets?: Platform['listAssets']
@@ -94,6 +95,7 @@ const startApp = (
   const app = createAppApi(
     {
       kind,
+      ...(options.checkForAppUpdate === undefined ? {} : { checkForAppUpdate: options.checkForAppUpdate }),
       capabilities: {
         documentFiles: options.documentFiles ?? false,
         images: options.documentFiles ?? false,
@@ -183,7 +185,7 @@ const settingControl = (root: ParentNode, name: string): HTMLElement | null =>
   [...root.querySelectorAll('label')].find((label) => label.textContent.trim() === name)?.control ?? null
 
 // 選択欄（TepstSelect。Vuetify の VSelect）で、表示名が optionLabel の選択肢を選ぶ。
-// 生の select ではなくなったので（#365）、値を直接書き込まず、利用者と同じくメニューを開いて選択肢をクリックする
+// 生の select ではなくなったので（#365）、値を直接書き込まず、ユーザーと同じくメニューを開いて選択肢をクリックする
 const chooseOption = async (control: Element | null, optionLabel: string): Promise<void> => {
   if (!(control instanceof HTMLInputElement) || control.getAttribute('role') !== 'combobox') {
     throw new Error(`選択欄が見つからない（${optionLabel} を選ぶ）`)
@@ -716,6 +718,28 @@ describe('画面の骨格', () => {
     expect(formula?.querySelector('svg')).toBeNull()
   })
 
+  it('別行数式の画像も式のベースラインを本文のベースラインにそろえ、右端の句読点と高さを合わせる（#638）', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined)
+    const render = vi.fn<RenderMath>().mockResolvedValue({
+      type: 'rendered',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"/>',
+      widthPt: 10.5,
+      heightPt: 21,
+      baselinePt: 15.75,
+    })
+    const close = vi.fn<Awaited<ReturnType<OpenMathRenderer>>['close']>().mockResolvedValue(undefined)
+    const { element, editor } = startApp({ openMathRenderer: () => Promise.resolve({ render, close }) })
+    editor.commands.insertContent({ type: 'math', attrs: { id: 'm-1', display: true, src: 'x/y', syntax: 'typst' } })
+    editor.commands.insertContent('.')
+    const formula = element.querySelector('.tepst-math--display')
+    await vi.waitFor(() => {
+      expect(formula?.querySelector('img')).not.toBeNull()
+    })
+    expect(render).toHaveBeenCalledWith(expect.objectContaining({ mode: 'display' }))
+    expect(formula?.querySelector('img')?.style.verticalAlign).toBe('-0.5em')
+    expect(formula?.querySelector('.tepst-math__punctuation')?.textContent).toBe('.')
+  })
+
   it('シナリオ 7: プレビューを閉じて入力を止めるとステータスバーのページ数が更新される', async () => {
     vi.useFakeTimers()
     const check = vi
@@ -790,6 +814,19 @@ describe('画面の骨格', () => {
     await nextTick()
     expect(element.querySelector('.tepst-toast__messages button')).toBeNull()
     expect(document.activeElement).toBe(editor)
+  })
+
+  it('新しい配布版を情報のトーストで知らせる', async () => {
+    const { element } = startApp({
+      kind: 'tauri',
+      checkForAppUpdate: vi.fn().mockResolvedValue('1.0.0-alpha.10'),
+    })
+
+    await vi.waitFor(() => {
+      expect(element.querySelector('.tepst-toast [aria-live="polite"]')?.textContent).toContain(
+        'Tepst の新しいバージョン 1.0.0-alpha.10 が GitHub Releases で公開されています。',
+      )
+    })
   })
 
   it('リスト内の Tab でインデントした後も F8 で通知に移動できる', async () => {

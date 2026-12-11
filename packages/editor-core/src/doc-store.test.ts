@@ -271,7 +271,7 @@ describe('createDocStore', () => {
     expect(store.getSnapshot().isDirty).toBe(false)
   })
 
-  it('未保存の判定は正規形で比べる。打って消しただけの文書・空のブロックだけが違う文書は未保存でない（#193 の決裁 7）', () => {
+  it('未保存の判定は正規形で比べる。打って消しただけの文書・空のブロックだけが違う文書は未保存でない（#193 の決定 7）', () => {
     const opened = {
       ...createTestDocument(['開いた']),
       body: [

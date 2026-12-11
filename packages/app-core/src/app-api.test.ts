@@ -61,6 +61,8 @@ interface FixtureOverrides {
   readonly saveBinary?: Mock<PlatformApi['saveBinary']>
   readonly associatedFiles?: PlatformApi['associatedFiles']
   readonly nativeMenu?: PlatformApi['nativeMenu']
+  readonly checkForAppUpdate?: PlatformApi['checkForAppUpdate']
+  readonly isSandboxDisabled?: PlatformApi['isSandboxDisabled']
   readonly getSettings?: Mock<PlatformApi['getSettings']>
   /** 渡すと文書を開けるようにする（`capabilities.documentFiles` を `true` にする） */
   readonly openDocument?: Mock<PlatformApi['openDocument']>
@@ -117,6 +119,8 @@ const createFixture = (overrides: FixtureOverrides = {}) => {
     openDocument: overrides.openDocument ?? vi.fn<PlatformApi['openDocument']>(),
     ...(overrides.associatedFiles === undefined ? {} : { associatedFiles: overrides.associatedFiles }),
     ...(overrides.nativeMenu === undefined ? {} : { nativeMenu: overrides.nativeMenu }),
+    ...(overrides.checkForAppUpdate === undefined ? {} : { checkForAppUpdate: overrides.checkForAppUpdate }),
+    ...(overrides.isSandboxDisabled === undefined ? {} : { isSandboxDisabled: overrides.isSandboxDisabled }),
     saveDocument: vi.fn<PlatformApi['saveDocument']>(),
     createAssetStore: vi.fn().mockResolvedValue({ id: 'assets' }),
     pickImage: vi.fn(),
@@ -1322,6 +1326,138 @@ describe('既定の文書の設定とダイアログ（ADR-0011・F-19）', () =
     expect(app.state.getSnapshot().dialog).toBe('documentSettingsMismatch')
     cleanup()
     await app.dispose()
+  })
+})
+
+describe('サンドボックスの警告（02 §8 の 7 の例外）', () => {
+  it('サンドボックスを無効にして起動したら一度だけ警告し、文書を替えても閉じるまで残す', async () => {
+    const isSandboxDisabled = vi.fn<NonNullable<PlatformApi['isSandboxDisabled']>>().mockResolvedValue(true)
+    const { app } = createFixture({ kind: 'electron', isSandboxDisabled })
+
+    await vi.waitFor(() => {
+      expect(app.state.getSnapshot().notifications).toMatchObject([{ kind: 'sandboxDisabled', severity: 'warning' }])
+    })
+    expect(isSandboxDisabled).toHaveBeenCalledTimes(1)
+    const [notification] = app.state.getSnapshot().notifications
+    await app.run('file.new')
+    expect(app.state.getSnapshot().notifications).toEqual([notification])
+    await app.run('notification.dismiss', notification?.id ?? -1)
+    expect(app.state.getSnapshot().notifications).toEqual([])
+    await app.dispose()
+  })
+
+  // タイマーまで待つと、応答の後に続く処理（通知）は、非同期の段数によらず終わっている
+  const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+
+  it('有効なとき・確かめられないとき・提供しないシェルでは警告しない', async () => {
+    const enabled = vi.fn<NonNullable<PlatformApi['isSandboxDisabled']>>().mockResolvedValue(false)
+    const failed = vi.fn<NonNullable<PlatformApi['isSandboxDisabled']>>().mockRejectedValue(new Error('ipc'))
+    const { app } = createFixture({ kind: 'electron', isSandboxDisabled: enabled })
+    const { app: failing } = createFixture({ kind: 'electron', isSandboxDisabled: failed })
+    const { app: tauri } = createFixture({ kind: 'tauri' })
+
+    await vi.waitFor(() => {
+      expect(enabled).toHaveBeenCalledTimes(1)
+      expect(failed).toHaveBeenCalledTimes(1)
+    })
+    await settle()
+    for (const each of [app, failing, tauri]) {
+      expect(each.state.getSnapshot().notifications).toEqual([])
+    }
+    await Promise.all([app.dispose(), failing.dispose(), tauri.dispose()])
+  })
+
+  it('dispose の後に応答が来たら警告しない', async () => {
+    let resolveDisabled: (isDisabled: boolean) => void = () => undefined
+    const isSandboxDisabled = vi.fn<NonNullable<PlatformApi['isSandboxDisabled']>>().mockReturnValue(
+      new Promise<boolean>((resolve) => {
+        resolveDisabled = resolve
+      }),
+    )
+    const { app } = createFixture({ kind: 'electron', isSandboxDisabled })
+    expect(isSandboxDisabled).toHaveBeenCalledTimes(1)
+
+    await app.dispose()
+    resolveDisabled(true)
+    await settle()
+
+    expect(app.state.getSnapshot().notifications).toEqual([])
+  })
+})
+
+describe('アップデートの通知', () => {
+  const pendingVersion = () => {
+    let resolve!: (version: string) => void
+    const promise = new Promise<string>((done) => {
+      resolve = done
+    })
+    return { promise, resolve }
+  }
+
+  it('デスクトップで現在の版を一度だけ確認し、文書を替えても閉じるまで通知を残す', async () => {
+    const checkForAppUpdate = vi.fn<NonNullable<PlatformApi['checkForAppUpdate']>>().mockResolvedValue('1.0.0-alpha.10')
+    const { app } = createFixture({ kind: 'tauri', checkForAppUpdate })
+
+    await vi.waitFor(() => {
+      expect(app.state.getSnapshot().notifications).toMatchObject([
+        { kind: 'appUpdateAvailable', severity: 'info', version: '1.0.0-alpha.10' },
+      ])
+    })
+    expect(checkForAppUpdate).toHaveBeenCalledExactlyOnceWith(version, expect.any(AbortSignal))
+    const [notification] = app.state.getSnapshot().notifications
+    await app.run('file.new')
+    expect(app.state.getSnapshot().notifications).toEqual([notification])
+    await app.run('notification.dismiss', notification?.id ?? -1)
+    expect(app.state.getSnapshot().notifications).toEqual([])
+    await app.dispose()
+  })
+
+  it('通信エラーは表示せず、Web 版は更新を確認しない', async () => {
+    const failure = Promise.reject(new TypeError('offline'))
+    const checkForAppUpdate = vi.fn<NonNullable<PlatformApi['checkForAppUpdate']>>().mockReturnValue(failure)
+    const { app } = createFixture({ kind: 'electron', checkForAppUpdate })
+    const { app: web } = createFixture({ kind: 'web', checkForAppUpdate })
+
+    await expect(failure).rejects.toThrow('offline')
+    expect(checkForAppUpdate).toHaveBeenCalledTimes(1)
+    expect(app.state.getSnapshot().notifications).toEqual([])
+    expect(web.state.getSnapshot().notifications).toEqual([])
+    await Promise.all([app.dispose(), web.dispose()])
+  })
+
+  it('5 秒で通信を打ち切り、遅れて返った版を通知しない', async () => {
+    const timeout = new AbortController()
+    const makeTimeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValueOnce(timeout.signal)
+    const pending = pendingVersion()
+    const checkForAppUpdate = vi.fn<NonNullable<PlatformApi['checkForAppUpdate']>>().mockReturnValue(pending.promise)
+    const { app } = createFixture({ kind: 'electron', checkForAppUpdate })
+    try {
+      expect(makeTimeout).toHaveBeenCalledWith(5000)
+      const signal = checkForAppUpdate.mock.calls[0]?.[1]
+      expect(signal?.aborted).toBe(false)
+      timeout.abort()
+      expect(signal?.aborted).toBe(true)
+      pending.resolve('1.0.0-alpha.10')
+      await pending.promise
+      expect(app.state.getSnapshot().notifications).toEqual([])
+    } finally {
+      makeTimeout.mockRestore()
+      await app.dispose()
+    }
+  })
+
+  it('アプリを破棄したら通信を中止し、遅れて返った版を通知しない', async () => {
+    const pending = pendingVersion()
+    const checkForAppUpdate = vi.fn<NonNullable<PlatformApi['checkForAppUpdate']>>().mockReturnValue(pending.promise)
+    const { app } = createFixture({ kind: 'tauri', checkForAppUpdate })
+    const signal = checkForAppUpdate.mock.calls[0]?.[1]
+    expect(signal?.aborted).toBe(false)
+
+    await app.dispose()
+    expect(signal?.aborted).toBe(true)
+    pending.resolve('1.0.0-alpha.10')
+    await pending.promise
+    expect(app.state.getSnapshot().notifications).toEqual([])
   })
 })
 

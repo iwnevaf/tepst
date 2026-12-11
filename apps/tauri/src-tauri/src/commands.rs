@@ -569,8 +569,16 @@ async fn platform_import_image(
 }
 
 /// 置き場の画像を読み、中身の末尾にメディアタイプの添字（`IMAGE_MEDIA_TYPES`）の 1 バイトを足す。
-fn read_asset(files: &DocumentFiles, store: &str, id: &str) -> Result<Vec<u8>, ErrorPayload> {
-    let image = files.read_asset(store, id)?;
+fn read_asset(
+    files: &DocumentFiles,
+    store: &str,
+    id: &str,
+    max_edge: Option<u32>,
+) -> Result<Vec<u8>, ErrorPayload> {
+    let image = match max_edge {
+        Some(max_edge) => files.read_editor_asset(store, id, max_edge)?,
+        None => files.read_asset(store, id)?,
+    };
     let index = image.media_type_index();
     let mut data = image.data;
     data.push(index);
@@ -586,11 +594,12 @@ async fn platform_read_asset(
     files: State<'_, Arc<DocumentFiles>>,
     store_id: serde_json::Value,
     id: serde_json::Value,
+    max_edge: Option<u32>,
 ) -> Result<Response, ErrorPayload> {
     let store = parse_token(store_id)?;
     let id = parse_token(id)?;
     let files = Arc::clone(&files);
-    run_blocking(move || read_asset(&files, &store, &id).map(Response::new)).await
+    run_blocking(move || read_asset(&files, &store, &id, max_edge).map(Response::new)).await
 }
 
 /// 置き場の、開いたときからのアセットの一覧を返す（#503）。
@@ -1221,7 +1230,7 @@ mod tests {
             ),
         ] {
             let id = import_bytes(&files, Some(&store), data).unwrap().id;
-            let read = read_asset(&files, &store, &id).unwrap();
+            let read = read_asset(&files, &store, &id, None).unwrap();
             let (index, body) = read.split_last().unwrap();
             assert_eq!(body, data);
             assert_eq!(
@@ -1245,13 +1254,13 @@ mod tests {
             ),
         ] {
             assert_eq!(
-                read_asset(&files, store, id).err().unwrap().code,
+                read_asset(&files, store, id, None).err().unwrap().code,
                 code,
                 "{id}"
             );
         }
         files.remove_work_dirs();
-        let error = read_asset(&files, &store, &png).err().unwrap();
+        let error = read_asset(&files, &store, &png, None).err().unwrap();
         assert_eq!(error.code, tepst_model::ErrorCode::Internal);
         std::fs::remove_dir_all(dir).unwrap();
     }

@@ -9,7 +9,7 @@ use std::num::NonZeroU32;
 
 use serde::{Deserialize, Serialize};
 
-/// `settings.text.font` の既定値。欧文は XITS、和文は Noto Serif JP（Q-05。ユーザー決定 / 2026-11-03 / 会話、#5）。
+/// `settings.text.font` の既定値。欧文は XITS、和文は Noto Serif JP（Q-05。iwnevaf 決定 / 2026-11-03 / 会話、#5）。
 ///
 /// どちらも同梱フォントである（`resources/fonts/`。03 §3.3）。文書で指定されたフォントが無いときも、
 /// `tepst-convert` がこの並びで補う（03 §2.9）。
@@ -255,7 +255,7 @@ where
 #[cfg_attr(feature = "json-schema", derive(schemars::JsonSchema))]
 pub struct HeadingSettings {
     /// 見出しの番号の形式（`1.1` など。Typst の番号の形式）。無ければ番号を付けない。`null` と空文字列は誤り。
-    // `settings` の項目はすべて必須だが、これだけは省略を「番号なし」とする（ユーザー決定 / 2026-11-03 / 会話、#107）
+    // `settings` の項目はすべて必須だが、これだけは省略を「番号なし」とする（iwnevaf 決定 / 2026-11-03 / 会話、#107）
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -492,7 +492,7 @@ mod tests {
         }
     }
 
-    // 見出しの番号は省略でき、省略が「番号なし」になる（ユーザー決定 / 2026-11-03 / 会話、#107）
+    // 見出しの番号は省略でき、省略が「番号なし」になる（iwnevaf 決定 / 2026-11-03 / 会話、#107）
     #[test]
     fn heading_numbering_is_optional() {
         let mut value = fixture();

@@ -160,6 +160,10 @@ export type AssetImageType = (typeof ASSET_IMAGE_TYPES)[number]
 export const isAssetImageType = (value: unknown): value is AssetImageType =>
   typeof value === 'string' && (ASSET_IMAGE_TYPES as readonly string[]).includes(value)
 
+/** エディタが要求できる長辺の範囲（03 §6.7）。tepst-render の上限とそろえる */
+export const isAssetImageMaxEdge = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 2048
+
 /** エディタに表示するために、置き場から読んだ画像（#490） */
 export interface AssetImage {
   readonly data: Uint8Array<ArrayBuffer>
@@ -223,11 +227,20 @@ export interface PlatformApi {
   readonly kind: PlatformKind
   readonly capabilities: PlatformCapabilities
 
+  /** デスクトップ版だけが提供する更新確認。現在より新しい公開版があればその版を返す。 */
+  readonly checkForAppUpdate?: (currentVersion: string, signal: AbortSignal) => Promise<string | null>
+
+  /**
+   * OS のサンドボックスを無効にして起動したか。Electron 版だけが提供する（`docs/02_architecture.md` §8 の 7 の例外。
+   * `docs/07_build_and_release.md` §4.1）。`true` なら画面が警告を出す
+   */
+  readonly isSandboxDisabled?: () => Promise<boolean>
+
   /** OS メニューを実装したシェルだけが提供する。 */
   readonly nativeMenu?: {
     /** 全体のスナップショットを受け取る。非同期の反映は実装側で順序と失敗を扱う。 */
     setMenus(menus: readonly NativeMenu[]): void
-    /** 利用者が項目を選んだときに、その ID を一度だけ通知する。 */
+    /** ユーザーが項目を選んだときに、その ID を一度だけ通知する。 */
     subscribe(listener: (id: string) => void): Unsubscribe
   }
 
@@ -267,10 +280,11 @@ export interface PlatformApi {
 
   /**
    * 置き場の画像を、エディタに表示するために読む（#490）。`id` は図が指す `assets/<ファイル名>`。パスは渡さない・返さない。
-   * 覚えのない置き場（ファイルの `FileHandle.id` を含む）と終了の後は `INTERNAL`、置き場に無い・不正な `id` は
+   * 長辺を指定すると、エディタ用の縮小画像を返す（縮小できない場合は元画像）。省略時は元画像を返す。
+   * 長辺が範囲外なら `INTERNAL`。覚えのない置き場（ファイルの `FileHandle.id` を含む）と終了の後は `INTERNAL`、置き場に無い・不正な `id` は
    * `ASSET_NOT_FOUND`、表示できる形式でないものは `INVALID_DOCUMENT`、読み込みの失敗は `IO` で失敗する
    */
-  readAsset(store: AssetStoreHandle, id: string): Promise<AssetImage>
+  readAsset(store: AssetStoreHandle, id: string, maxEdge?: number): Promise<AssetImage>
 
   /**
    * 置き場の、開いたときからあり今もあるアセットを、名前順に返す（#503）。
@@ -299,7 +313,7 @@ export interface PlatformApi {
    * 開いている `.tepst`（`file`）と同じフォルダに、拡張子を `.pdf` に替えた名前で PDF を書く（同じ名前で PDF を出力。#555）。
    * `file` に渡せるのは、`saveDocument` の `target` と同じく、`openDocument` などが返した `FileHandle` だけである。
    * 同じ名前の PDF があれば、その永続 ID（`/ID` の 1 つ目）が `data` と一致するときだけ黙って上書きし、違うか読めなければ
-   * 書かずに `conflict` を返す。利用者が確かめた後に `shouldOverwrite` を `true` にして呼び直すと、確かめずに上書きする。
+   * 書かずに `conflict` を返す。ユーザーが確かめた後に `shouldOverwrite` を `true` にして呼び直すと、確かめずに上書きする。
    * 一時ファイルに書いてから名前を変えるので、失敗しても元の PDF を壊さない。
    * `data` は、`meta.docId` のある文書から出力した PDF にする（`docId` が無いと、別の文書の PDF と永続 ID が一致しうる）。
    * 覚えのない `file`・永続 ID の無い `data`・使えない環境（`capabilities.sameNamePdf` が `false`）は `INTERNAL`、

@@ -145,7 +145,7 @@ impl Engine {
 
     /// 画像などのアセットを `path`（`assets/<ファイル名>`）に置く。同じパスがあれば置き換える。
     ///
-    /// Worker の中だけで使い、`EngineApi` には出さない（ユーザー決定 / 2026-11-18 / #268）。
+    /// Worker の中だけで使い、`EngineApi` には出さない（iwnevaf 決定 / 2026-11-18 / #268）。
     /// Phase 2 で Web の Platform 実装が使う。今は契約テストだけが使う。
     ///
     /// # Errors

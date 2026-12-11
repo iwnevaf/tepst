@@ -1,11 +1,13 @@
 // 初版: Claude Code / claude-opus-5-5 / 2026-10-31 (#27)
 
+import { findAppUpdate } from '@tepst/platform'
+
 import { createElectronNativeMenu } from './native-menu'
 
 import type { PlatformApi, Unsubscribe } from '@tepst/platform'
 
 /** Electron 版の PlatformApi を作る */
-export const createElectronPlatform = (): PlatformApi => {
+export const createElectronPlatform = (releasesApiUrl?: string): PlatformApi => {
   const beforeCloseHandlers = new Set<() => boolean | Promise<boolean>>()
   let unsubscribeMain: Unsubscribe | undefined
   let isCheckingClose = false
@@ -36,6 +38,9 @@ export const createElectronPlatform = (): PlatformApi => {
 
   return {
     kind: 'electron',
+    ...(releasesApiUrl === undefined
+      ? {}
+      : { checkForAppUpdate: (version, signal) => findAppUpdate(releasesApiUrl, version, signal) }),
     nativeMenu: createElectronNativeMenu(window.tepstElectron.platform),
     capabilities: {
       documentFiles: true,
@@ -71,6 +76,7 @@ export const createElectronPlatform = (): PlatformApi => {
     setSettings: window.tepstElectron.platform.setSettings,
     setWindowTitle: window.tepstElectron.platform.setWindowTitle,
     requestClose: window.tepstElectron.platform.requestClose,
+    isSandboxDisabled: () => window.tepstElectron.platform.isSandboxDisabled(),
     onBeforeClose: (handler) => {
       beforeCloseHandlers.add(handler)
       if (beforeCloseHandlers.size === 1) {

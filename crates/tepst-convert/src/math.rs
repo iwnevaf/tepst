@@ -8,7 +8,7 @@
 //! 届く `std` を禁止する（#77、03 §2.7）。LaTeX の式は `latex.rs` で Typst に変換してから同じ検査をし、`#` は
 //! 許可リストの呼び出しだけを許す（#110）。
 //!
-//! 数式モードの中身はエスケープしない。利用者が書いた式をそのまま埋め込むので、埋め込んでよい形かどうかを
+//! 数式モードの中身はエスケープしない。ユーザーが書いた式をそのまま埋め込むので、埋め込んでよい形かどうかを
 //! ここで検査し、通ったものだけを [`TypstMath`] として返す。
 
 use std::ops::Range;
@@ -209,7 +209,7 @@ pub fn convert_math(src: &str, syntax: MathSyntax) -> Result<TypstMath, MathErro
 /// 式の出どころ。コードの実行の検査の規則が違う。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Origin {
-    /// 利用者が書いた Typst。`#` と `std` を禁止する。
+    /// ユーザーが書いた Typst。`#` と `std` を禁止する。
     Handwritten,
     /// LaTeX から変換した Typst。許可リストの呼び出し以外の `#` と `std`、コメントを禁止する。
     Converted,
@@ -359,7 +359,7 @@ fn check(body: &str, lead: Option<usize>, mode: Mode, origin: Origin) -> Result<
     };
 
     // コードを実行できるもの。構文の誤りより先に見る。本体の末尾の `#` は閉じの `$` を食って構文の誤り
-    // （`unclosed delimiter`）にもなるが、`#` を使えないことのほうが利用者に伝わる
+    // （`unclosed delimiter`）にもなるが、`#` を使えないことのほうがユーザーに伝わる
     let forbidden = match origin {
         Origin::Handwritten => {
             find_node(&root, &is_code).map(|node| (node, MathErrorKind::CodeNotAllowed))
@@ -447,7 +447,7 @@ fn is_code(node: &LinkedNode<'_>) -> bool {
 
 /// LaTeX の変換結果で、使えないノードか（03 §2.7）。
 ///
-/// - コメント。変換器は誤りをコメントにして出力し、内容が黙って消える。`\text{//}` のような利用者の文字列が
+/// - コメント。変換器は誤りをコメントにして出力し、内容が黙って消える。`\text{//}` のようなユーザーの文字列が
 ///   コメントになるのも誤りとして扱う。
 /// - 名前 `std`。手書きの Typst と同じ理由（[`is_code`]）。
 /// - `#`。直後が [`ALLOWED_CALLS`] の関数の呼び出しで、引数が [`is_plain_argument`] だけのものは許す。
@@ -931,7 +931,7 @@ mod tests {
         // `}` だけの式は `/* LaTeX Error: } */` になり、そのままだと内容が黙って消える
         assert_eq!(latex_error("}").kind, MathErrorKind::ConversionFailed);
         assert_eq!(latex_error("a } b").kind, MathErrorKind::ConversionFailed);
-        // 利用者の文字列がコメントになる式も同じ
+        // ユーザーの文字列がコメントになる式も同じ
         assert_eq!(
             latex_error(r"\text{//}").kind,
             MathErrorKind::ConversionFailed

@@ -1,6 +1,6 @@
 {
   "name": "@tepst/editor-core",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-alpha.1",
   "private": true,
   "description": "文書状態ストア・Tiptap アダプタ・Tiptap の command（UI フレームワークに依存しない）",
   "license": "MIT",

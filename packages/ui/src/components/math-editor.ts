@@ -13,7 +13,7 @@ export interface MathEdit extends MathValue {
 }
 
 export interface MathEditorEmits {
-  /** 利用者による編集と、その IME 変換の確定を知らせる */
+  /** ユーザーによる編集と、その IME 変換の確定を知らせる */
   edit: [value: MathEdit]
   submit: []
   cancel: []

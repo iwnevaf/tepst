@@ -8,6 +8,8 @@ import { defineConfig } from 'electron-vite'
 import { devBuildDefine } from '../../scripts/dev-build'
 // eslint-disable-next-line import-x/no-relative-packages -- scripts/ はパッケージではなく、公開名で import できない
 import { devPort } from '../../scripts/dev-port'
+// eslint-disable-next-line import-x/no-relative-packages -- scripts/ はパッケージではなく、公開名で import できない
+import { releaseFeedDefine } from '../../scripts/release-feed'
 
 export default defineConfig(({ command }) => ({
   main: {},
@@ -22,7 +24,7 @@ export default defineConfig(({ command }) => ({
   renderer: {
     plugins: [vue()],
     // 開発版だけ未実装の項目を出す（04 §5.5）
-    define: devBuildDefine(command),
+    define: { ...devBuildDefine(command), ...releaseFeedDefine() },
     server: {
       port: devPort(5174),
       // 空いている別のポートへ黙って移らない。worktree のポートの指定間違いに気づけるようにする

@@ -114,6 +114,11 @@ const isInParens = (line: string, position: number, isSkipped: (offset: number) 
 /**
  * 1 行の変換。次の 3 つを 1 回の走査で置き換える（括弧の深さは、置き換える前の行全体で数える）。インラインコード（`` `...` ``）の中は変えない。
  * 1. リンク [文字](開発リポジトリの URL): 文字が `#N` か URL そのものなら置き換え、それ以外は文字の後に付ける。
+ *    行き先が開発リポジトリでないリンク（他のリポジトリの PR・文書の中の節など）は、文字の `#N` も含めてそのまま残す。
+ *    対象はインラインの形（題は `"…"` だけ）で、文字にバッククォートを含まないもの（インラインコードの中の閉じていない `[` から
+ *    コードの外まで一致を伸ばし、間の素の `#N` を残さないため）。参照の形・HTML の `<a>` などは、文字の `#N` を 3. で変える。
+ *    開発リポジトリの URL の変形（`www.` 付き・リポジトリの直下など）も「開発リポジトリでない」とみなすが、URL が残るので検査で見つかる。
+ *    行き先が開発リポジトリで、番号の後に続きのある URL（`/pull/N/files` など）のリンクは、これに当たらず、文字の `#N` を 3. で変える。
  * 2. 素の URL（山括弧で囲んだものも含む）。
  * 3. 素の `#N`。直前が英数字・`&`（文字参照）・`#`・`/`、直前が「開発リポジトリ」（変換済み）、同じ文書のアンカー（`](#N…`・`href="#N…`）、
  *    直後が英数字・`-`（`#53-範囲` のような見出しのアンカー）のものは除く。
@@ -123,7 +128,7 @@ const convertLine = (line: string, repo: string): string => {
   const isInCode = (offset: number): boolean => codes.some(([start = 0, end = 0]) => offset >= start && offset < end)
   const url = devUrl(repo)
   const pattern = new RegExp(
-    `\\[([^\\]]*)\\]\\(${url}\\)|<?${url}>?|(?<![\\w&#/]|開発リポジトリ|\\]\\(|href=["'])#(\\d+)(?![\\w-])`,
+    `\\[([^\\]]*)\\]\\(${url}\\)|\\[[^\\]\`]*\\]\\((?!${escapeRegExp(repo)}/)[^)\\s]*(?:\\s+"[^"]*")?\\)|<?${url}>?|(?<![\\w&#/]|開発リポジトリ|\\]\\(|href=["'])#(\\d+)(?![\\w-])`,
     'g',
   )
   return line.replaceAll(
@@ -136,7 +141,8 @@ const convertLine = (line: string, repo: string): string => {
       hashNum: string | undefined,
       offset: number,
     ) => {
-      if (isInCode(offset)) {
+      // 番号のグループがどれも無いのは、行き先が開発リポジトリでないリンク。文字の `#N` も含めてそのまま残す
+      if (isInCode(offset) || (linkNum === undefined && urlNum === undefined && hashNum === undefined)) {
         return whole
       }
       const isNested = isInParens(line, offset, isInCode)

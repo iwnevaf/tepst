@@ -20,7 +20,7 @@ const field = useTemplateRef<{ inputElement: () => HTMLInputElement | null }>('f
 const inputElement = (): HTMLInputElement | null => field.value?.inputElement() ?? null
 const titleId = useId()
 const listId = useId()
-// 候補の作り直しや並べ替えでは、利用者が選んだ Action を替えない。
+// 候補の作り直しや並べ替えでは、ユーザーが選んだ Action を替えない。
 // 選んだ項目が消えたときは未選択にし、Enter で別の操作を誤実行しない。
 const activeId = ref<string>()
 const active = computed(() => {

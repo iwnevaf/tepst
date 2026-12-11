@@ -31,7 +31,12 @@ linux:
   maintainer: Tepst
   synopsis: Typst を組版エンジンとするノーコードのワープロソフト
   description: Typst で組版するリッチテキストのワープロソフト
-  icon: ../tauri/src-tauri/icons/icon.png
+  # サイズごとの PNG（<幅>x<高さ>.png）。pnpm gen:icons が正本の SVG から作る（07 §4.7）
+  icon: build/icons
+appImage:
+  # 既定では同梱の .desktop が `Exec=AppRun --no-sandbox %U` になり、環境によらずサンドボックスを無効にする（02 §8 の 7。07 §4.1）。
+  # 空にすると `Exec=AppRun %U` になる。AppRun 自体がサンドボックスを無効にする条件は、この設定では変わらない
+  executableArgs: []
 pacman:
   packageName: tepst
   # 既定の拡張子は .pacman になる

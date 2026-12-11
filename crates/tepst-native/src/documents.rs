@@ -4,7 +4,7 @@
 //!
 //! JS に渡す `FileHandle.id` は不透明なトークンにし、パスはここだけが持つ。JS から任意のパスに
 //! 書けないように、覚えのないトークンは拒否する。パスを登録するのは、ダイアログでパスを選んだ
-//! 呼び出し側（Tauri の command、Electron の main）だけである（ユーザー決定 / 2026-11-16 / 会話）。
+//! 呼び出し側（Tauri の command、Electron の main）だけである（iwnevaf 決定 / 2026-11-16 / 会話）。
 //!
 //! アセットは、文書ごとの置き場（[`AssetStore`]）の作業ディレクトリに置く。開くときに展開し、保存・名前を付けて保存では
 //! 文書の置き場から書く。文書の図が指すアセットが置き場に無いときは、保存を拒否する（画像を黙って落とさない）。
@@ -21,6 +21,7 @@ use serde::Serialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use tepst_model::{Document, DocumentFormat, OpenedDocument, TepstError};
+use tepst_render::{MAX_EDITOR_IMAGE_EDGE, PreviewImageCache};
 
 use crate::asset_import::{AssetImage, ImageData};
 use crate::asset_store::{AssetStore, AssetStoreHandle, PickedAsset, StoredAsset};
@@ -74,6 +75,13 @@ struct FileEntry {
     fingerprint: Mutex<Option<[u8; 32]>>,
 }
 
+#[derive(Debug)]
+struct EditorImages {
+    store: String,
+    max_edge: u32,
+    cache: PreviewImageCache,
+}
+
 /// 開いた・保存した文書のファイルと、文書のアセットの置き場。トークンからパスと置き場を引く。
 ///
 /// 作業ディレクトリは `root` の下に作る。[`DocumentFiles::remove_work_dirs`] か、破棄のときに `root` ごと消す。
@@ -83,6 +91,9 @@ pub struct DocumentFiles {
     files: Mutex<HashMap<String, Arc<FileEntry>>>,
     /// 文書の置き場。ファイルのトークンとは別のトークンで引く（#486 の 1）。終了まで消さない。
     stores: Mutex<HashMap<String, Arc<AssetStore>>>,
+    /// 表示用のキャッシュは、最後に要求された置き場と長辺の組に限る。
+    /// 大きな元画像の読み込みとデコードが重ならないよう、縮小付きの読み出しを直列にする。
+    editor_images: Mutex<Option<EditorImages>>,
     /// 開く・保存・登録を直列にし、同じパスの別トークン間でも検査と書き込みを順序付ける。
     io_lock: Mutex<()>,
     next_sequence: AtomicU64,
@@ -101,6 +112,7 @@ impl DocumentFiles {
             root,
             files: Mutex::new(HashMap::new()),
             stores: Mutex::new(HashMap::new()),
+            editor_images: Mutex::new(None),
             io_lock: Mutex::new(()),
             next_sequence: AtomicU64::new(0),
             lifecycle: RwLock::new(false),
@@ -355,6 +367,50 @@ impl DocumentFiles {
         AssetImage::from_data(id, assets.read_bytes(id)?)
     }
 
+    /// エディタ用の縮小画像を読む。縮小できない場合は元画像を返す。
+    ///
+    /// # Errors
+    ///
+    /// 元画像を読めない場合は [`Self::read_asset`] と同じエラーを返す。長辺が範囲外なら
+    /// [`TepstError::Internal`] を返す。
+    pub fn read_editor_asset(
+        &self,
+        store: &str,
+        id: &str,
+        max_edge: u32,
+    ) -> Result<AssetImage, TepstError> {
+        if !(1..=MAX_EDITOR_IMAGE_EDGE).contains(&max_edge) {
+            return Err(TepstError::Internal {
+                message: "表示用画像の長辺が範囲外です".to_owned(),
+            });
+        }
+        let _running = self.begin()?;
+        let assets = WorkDirAssets::new(self.store(store)?.asset_dir());
+        let mut images = self
+            .editor_images
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        if images
+            .as_ref()
+            .is_some_and(|active| active.store != store || active.max_edge != max_edge)
+        {
+            *images = None;
+        }
+        let active = images.get_or_insert_with(|| EditorImages {
+            store: store.to_owned(),
+            max_edge,
+            cache: PreviewImageCache::default(),
+        });
+        let original = AssetImage::from_data(id, assets.read_bytes(id)?)?;
+        let resized =
+            active
+                .cache
+                .get_for_editor(id, &original.data, original.media_type(), max_edge);
+        Ok(resized.map_or(original, |svg| {
+            AssetImage::editor_svg(svg.as_slice().to_vec())
+        }))
+    }
+
     /// トークンのファイル（`.tepst`）と同じフォルダに、拡張子を `.pdf` に替えた名前で PDF を書く（#555。03 §5）。
     ///
     /// 同じ名前の PDF があれば、`overwrite` でない限り、その永続 ID が `data` の永続 ID と一致するときだけ上書きし、
@@ -417,6 +473,10 @@ impl DocumentFiles {
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .clear();
+        *self
+            .editor_images
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner) = None;
         let _ = fs::remove_dir_all(&self.root);
     }
 

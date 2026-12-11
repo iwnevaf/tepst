@@ -177,7 +177,7 @@ describe('Enter と id の規則', () => {
     press(editor, 'Enter')
     placeCursor(editor, 'cd')
     press(editor, 'Enter')
-    // 先頭で分けると、選択は上にできた空の段落に移る（#193 の決裁 3）
+    // 先頭で分けると、選択は上にできた空の段落に移る（#193 の決定 3）
     editor.commands.insertContent('x')
 
     expect(bodyOf(store)).toEqual([
@@ -238,7 +238,7 @@ describe('Enter と id の規則', () => {
     ])
   })
 
-  it('空の段落で Enter を押しても何も起きない。文書の直下と引用の中で同じ（#193 の決裁 2）', () => {
+  it('空の段落で Enter を押しても何も起きない。文書の直下と引用の中で同じ（#193 の決定 2）', () => {
     const body = [paragraph('p-1', 'a'), blockquote('q-1', paragraph('p-2', 'b'))]
     const { store, editor } = mount(body)
     const sizeBefore = editor.state.doc.content.size
@@ -566,7 +566,7 @@ const summaryOf = (body: readonly BlockNode[]) => {
 }
 
 /**
- * 選択の無い空の文字ブロックの位置。項目にほかの中身があるときの、項目の先頭の段落は除く（#193 の決裁 1）
+ * 選択の無い空の文字ブロックの位置。項目にほかの中身があるときの、項目の先頭の段落は除く（#193 の決定 1）
  */
 const strayEmptyTextblocks = (editor: Editor): number[] => {
   const { anchor, head } = editor.state.selection

@@ -1,6 +1,6 @@
 {
   "name": "@tepst/ui",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-alpha.1",
   "private": true,
   "description": "UI 部品（Material Design 準拠）とデザイントークン。部品ライブラリを使うのはここだけ（ADR-0007）",
   "license": "MIT",

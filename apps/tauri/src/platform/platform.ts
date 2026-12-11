@@ -2,7 +2,7 @@
 
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
-import { ASSET_IMAGE_TYPES } from '@tepst/platform'
+import { ASSET_IMAGE_TYPES, findAppUpdate, isAssetImageMaxEdge } from '@tepst/platform'
 
 import { createTauriNativeMenu } from './native-menu'
 
@@ -52,7 +52,7 @@ const decodeAsset = (response: unknown): AssetImage => {
 }
 
 /** Tauri 版の PlatformApi を作る */
-export const createTauriPlatform = (): PlatformApi => {
+export const createTauriPlatform = (releasesApiUrl?: string): PlatformApi => {
   const beforeCloseHandlers = new Set<() => boolean | Promise<boolean>>()
   let unlistenFn: Unsubscribe | undefined
   let guardGeneration = 0
@@ -76,6 +76,9 @@ export const createTauriPlatform = (): PlatformApi => {
 
   return {
     kind: 'tauri',
+    ...(releasesApiUrl === undefined
+      ? {}
+      : { checkForAppUpdate: (version, signal) => findAppUpdate(releasesApiUrl, version, signal) }),
     nativeMenu: createTauriNativeMenu(),
     capabilities: {
       documentFiles: true,
@@ -148,7 +151,7 @@ export const createTauriPlatform = (): PlatformApi => {
     },
     // JSON にせず生のバイト列で受け取る（03 §5.1）。Tauri は `null` を引数が無いのと同じに読むので、
     // 文字列でない値はここで断る（engine_open と同じ）
-    readAsset: async (store: unknown, id: unknown) => {
+    readAsset: async (store: unknown, id: unknown, maxEdge?: unknown) => {
       if (
         typeof store !== 'object' ||
         store === null ||
@@ -158,7 +161,16 @@ export const createTauriPlatform = (): PlatformApi => {
       ) {
         return throwInternal('画像の置き場か ID が正しくありません')
       }
-      return decodeAsset(await invoke<unknown>('platform_read_asset', { storeId: store.id, id }))
+      if (maxEdge !== undefined && !isAssetImageMaxEdge(maxEdge)) {
+        return throwInternal('表示用画像の長辺が範囲外です')
+      }
+      return decodeAsset(
+        await invoke<unknown>('platform_read_asset', {
+          storeId: store.id,
+          id,
+          ...(maxEdge === undefined ? {} : { maxEdge }),
+        }),
+      )
     },
     // Tauri は `null` を引数が無いのと同じに読むので、形の誤りはここで断る（readAsset と同じ）
     listAssets: async (store: unknown) => invoke<StoredAsset[]>('platform_list_assets', { storeId: storeIdOf(store) }),

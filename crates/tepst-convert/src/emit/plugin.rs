@@ -5,7 +5,7 @@
 //! 使えるプラグイン（`ConvertOptions::available_plugins`）のノードは `#ext.<plugin-id>.<node>(attrs..)[children]`
 //! として出す。プラグイン ID とノードの名前は埋め込む前に検査し、埋め込めない文字があればエラーにする。
 //! 使えないプラグインのノードは名前を Typst のコードに埋め込まない（枠のラベルは文字列リテラル）ので検査せず、
-//! 「未対応ノード」の枠にして警告を足す。ノードの名前の規則は暫定で、#165 で決裁待ちである。
+//! 「未対応ノード」の枠にして警告を足す。ノードの名前の規則は暫定で、#165 で決定待ちである。
 
 use serde_json::{Map, Value};
 use tepst_model::{PluginBlockNode, PluginInlineNode, TepstError};

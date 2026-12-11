@@ -44,7 +44,7 @@ interface TextMarkDefinition {
   readonly parseRules: readonly ParseRule[]
   /**
    * 同時に付けられないマーク（ProseMirror の `excludes`）。省略すると同じマークどうしだけを排他にする。
-   * `code` は `""` にして、ほかのマークと組み合わせられるようにする（#112 の決裁 2）
+   * `code` は `""` にして、ほかのマークと組み合わせられるようにする（#112 の決定 2）
    */
   readonly excludes?: string
   /** コードのマークか（ProseMirror の `code`。Tiptap の入力規則がコードの中では働かなくなる） */
@@ -118,7 +118,7 @@ export const TEXT_MARK_DEFINITIONS: readonly TextMarkDefinition[] = [
     name: 'code',
     tag: 'code',
     parseRules: [{ tag: 'code' }],
-    // 他のマークとの組み合わせを許す（#112 の決裁 2。Tiptap の標準は `_`）
+    // 他のマークとの組み合わせを許す（#112 の決定 2。Tiptap の標準は `_`）
     excludes: '',
     code: true,
     inputRules: [codeInputMatch],
@@ -157,7 +157,7 @@ const readMarkAttr = (mark: ProseMirrorMark, name: string): unknown => {
 
 /**
  * エディタの入力の経路（貼り付けた HTML・`setLink`）でリンクにしてよい URL のスキーム（小文字）。
- * ユーザー決定 / 2026-11-06 / 会話（#166、実装は PR #188）。スキームを足すときは 1 行足す
+ * iwnevaf 決定 / 2026-11-06 / 会話（#166、実装は PR #188）。スキームを足すときは 1 行足す
  */
 const ALLOWED_URL_SCHEMES: ReadonlySet<string> = new Set([
   'http', // ウェブ

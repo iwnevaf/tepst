@@ -3,11 +3,11 @@
 // TepstDocument ⇄ ProseMirror の変換と、Tiptap のスキーマ（04 §4.1）。
 // 編集できるブロックは `BLOCK_KINDS` に並べ、インラインは tiptap-inline.ts が受け持つ。
 // 入れ子のブロック（引用・リスト）のスキーマは Tiptap の標準（引用は `block+`、項目は `paragraph block*`）にし、
-// 標準に合わない形（`items: []`・空の項目・先頭が段落でない項目・空の引用）は atom にする（#112 の決裁 1）。
+// 標準に合わない形（`items: []`・空の項目・先頭が段落でない項目・空の引用）は atom にする（#112 の決定 1）。
 // Enter・Backspace・Tab の動作と、分割したときの `id` の継ぎ方は tiptap-block-keymap.ts が受け持つ。
 // それ以外のノード（まだ編集できないブロック・未知のノードなど）は、編集できない atom として元のデータを
 // そのまま持ち、往復で失わない。AST に戻すときは正規形（05 §4.2）で書き出す。
-// 正規形は空の文字ブロックを持たない（#193 の決裁 5）。空の段落・見出し・表題（改行だけのものを含む）・コードブロックは落とし、空になった引用・リスト・項目も落とす。
+// 正規形は空の文字ブロックを持たない（#193 の決定 5）。空の段落・見出し・表題（改行だけのものを含む）・コードブロックは落とし、空になった引用・リスト・項目も落とす。
 // 項目の先頭の段落は、項目にほかの中身があれば空でも残す（スキーマが `paragraph block*` で、先頭を落とすと形が変わるため）。
 
 import { Extension, InputRule, Node, nodeInputRule, wrappingInputRule } from '@tiptap/core'
@@ -99,7 +99,7 @@ interface BlockKind {
   readonly fromNode: (node: ProseMirrorNode, converter: BlockConverter) => BlockNode
   /**
    * ブロックの中を正規形（05 §4.2）にする。`toContent` が編集できる形と見たブロックだけを正規化し、atom になる形は
-   * そのまま返す。空の文字ブロックと、中身が空になった入れ子のブロックは `undefined` にして落とさせる（#193 の決裁 5）。
+   * そのまま返す。空の文字ブロックと、中身が空になった入れ子のブロックは `undefined` にして落とさせる（#193 の決定 5）。
    * 往復の性質テストの基準（`normalizeDocument`）に使う。中を正規化せず、空にもならないブロックは省く
    */
   readonly normalize?: (block: BlockNode, converter: BlockConverter) => BlockNode | undefined
@@ -813,7 +813,7 @@ const createConverter = (createId: CreateBlockId, isInTable = false): BlockConve
 
 /**
  * 文書の本文を Tiptap の内容（`setContent` に渡す形）にする。先に正規形にするので、空の文字ブロックは表示しない
- * （編集中の空のブロックは選択のある 1 つだけにする。#193 の決裁 1）
+ * （編集中の空のブロックは選択のある 1 つだけにする。#193 の決定 1）
  */
 export const toProseMirrorContent = (document: TepstDocument, createId: CreateBlockId = createBlockId): JSONContent => {
   const converter = createConverter(createId)
@@ -838,7 +838,7 @@ export const normalizeDocument = (document: TepstDocument): TepstDocument => ({
 
 /**
  * ProseMirror の文書を TepstDocument にする。本文以外（`meta`・`settings` など）は `base` から引き継ぐ。
- * 編集できるブロックの中は正規形（05 §4.2）で書き出す。編集中の空の文字ブロック（選択のあるもの）も落とす（#193 の決裁 5）
+ * 編集できるブロックの中は正規形（05 §4.2）で書き出す。編集中の空の文字ブロック（選択のあるもの）も落とす（#193 の決定 5）
  */
 export const fromProseMirror = (
   doc: ProseMirrorNode,
@@ -872,7 +872,7 @@ const isJsonEqual = (a: unknown, b: unknown): boolean => {
 
 /**
  * 2 つの文書が、正規形（05 §4.2）にすると同じ内容か。未保存の判定と、エディタが変更を DocStore に入れるかの判定に使う
- * （#193 の決裁 7）。空のブロックを足して消しただけの文書・打って消しただけの文書は、同じ内容になる
+ * （#193 の決定 7）。空のブロックを足して消しただけの文書・打って消しただけの文書は、同じ内容になる
  */
 export const isSameDocumentContent = (a: TepstDocument, b: TepstDocument): boolean =>
   a === b || isJsonEqual(normalizeDocument(a), normalizeDocument(b))

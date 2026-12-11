@@ -52,6 +52,7 @@ export const releaseNotes = (version: string): string => {
     '- 実行の権限を付けてから起動します（`chmod +x <ファイル>`）。',
     '- FUSE 2 が要ります。無いと「AppImages require FUSE to run」と出て起動しません。Arch Linux 系では `fuse2`、Ubuntu 24.04 以降では `libfuse2t64` を入れてください。',
     '- `.tepst` のファイルの関連付けは、AppImage を起動するだけでは登録されません。',
+    '- Ubuntu 24.04 以降の既定の設定のように、非特権のユーザー名前空間が制限された環境では、AppImage は Electron のサンドボックスを無効にして起動します。このときは起動の後に警告を表示します。出所の分からない文書を開くときは注意してください。',
     '',
     '### Linux（.pkg.tar.zst）',
     '',

@@ -292,7 +292,7 @@ export const cargoTargets = (narrow: Plan | undefined): string =>
 export const TAURI_WINDOWS_TARGET = 'x86_64-pc-windows-msvc'
 
 /**
- * Tauri 層の工程（07 §3.1。ユーザー決定 / 2026-11-12 / 会話、#222）。Windows でビルドできることを確かめる。
+ * Tauri 層の工程（07 §3.1。iwnevaf 決定 / 2026-11-12 / 会話、#222）。Windows でビルドできることを確かめる。
  * - Windows: clippy と cargo test を必須で実行する（workspace の clippy・test-rust から外した分）。
  * - それ以外: cargo-xwin があれば Windows 向けにクロスで clippy をかける（必須にしない。未導入ならスキップ）。
  *   Linux のネイティブの Tauri のビルド（GTK が要る）は、検証の範囲に入れない。
@@ -509,7 +509,7 @@ const scriptLineBase = (mode: Mode, plan: Plan | undefined, script: string): str
  * 名前は全部のステップ（範囲選択の前）と照合し、知らない名前は使い方の誤りにする。
  * outOfScope は範囲選択（scopeSteps）で外したステップの結果で、次のように組み合わせる。
  * - 範囲選択で既に外れたステップを --skip に書いても、何もしない（範囲選択の結果のまま）。
- * - --only に書いたステップは、範囲選択で外れていても実行する（利用者の明示の指示を優先する）。forced に名前を入れ、要約に出す。
+ * - --only に書いたステップは、範囲選択で外れていても実行する（実行者の明示の指示を優先する）。forced に名前を入れ、要約に出す。
  * - --only に書かなかったステップは、範囲選択で外れていればその結果のまま、そうでなければ `--only の対象外` にする。
  */
 export const selectSteps = (
@@ -825,7 +825,7 @@ export const presetArgs = (event: string): readonly string[] => {
 }
 
 /**
- * 要約に出すスクリプトの名前。pnpm から起動したならその名前（verify:ts など）に、利用者が足した引数
+ * 要約に出すスクリプトの名前。pnpm から起動したならその名前（verify:ts など）に、実行者が足した引数
  * （--only / --skip など）を付ける。それ以外はコマンドと引数。
  */
 export const scriptName = (argv: readonly string[], event: string | undefined): string => {

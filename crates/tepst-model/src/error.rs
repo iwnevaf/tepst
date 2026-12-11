@@ -161,7 +161,7 @@ impl TepstError {
 impl From<serde_json::Error> for TepstError {
     fn from(err: serde_json::Error) -> Self {
         // double の範囲を超える数（`1e400` など）は読まない。JS で読むと `Infinity` になり、
-        // 書くと `null` に変わってしまうためである（05 §4.2。ユーザー決定 / 2026-12-04 / 会話、#156）。
+        // 書くと `null` に変わってしまうためである（05 §4.2。iwnevaf 決定 / 2026-12-04 / 会話、#156）。
         // `serde_json` の英語の文言では理由が分からないので、位置を付けて言い換える。
         // `serde_json` の列は、数の末尾の文字を指す
         if err.is_syntax() && err.to_string().starts_with("number out of range") {

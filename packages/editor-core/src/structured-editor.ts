@@ -26,8 +26,20 @@ import {
   readFigureValue,
   selectedFigureNode,
 } from './figure-editing'
-import { createMathTargets, mathMode, prepareMathInsertion, selectedMath, toMathStyle } from './math-editing'
-import { createMathPunctuation, moveAcrossProjectedPunctuation, splitTrailingPunctuation } from './math-punctuation'
+import {
+  createMathTargets,
+  mathMode,
+  prepareMathInsertion,
+  selectedMath,
+  toMathStyle,
+  trackPointerPress,
+} from './math-editing'
+import {
+  caretAfterMath,
+  createMathPunctuation,
+  moveAcrossProjectedPunctuation,
+  splitTrailingPunctuation,
+} from './math-punctuation'
 import { createMathVerticalNavigation } from './math-vertical-navigation'
 import {
   createRawTypstTargets,
@@ -210,9 +222,22 @@ export interface StructuredEditor {
    * 更新して段を作ったなら `'updated'`、元の式と同じ内容で段を作らなかったなら `'unchanged'`、
    * 対象が無効か IME の変換中なら `'invalid'` を返す。
    * `shouldMoveTrailingPunctuation` が `true` なら、`src` の末尾の句読点（文書の `settings.math.trailingPunctuation`）を `src` から除き、
-   * 式の直後にテキストとして入れる（同じ Undo の段。04 §4.4）。式に誤りが無いかは呼び出し側が確かめて渡す
+   * 式の直後にテキストとして入れる（同じ Undo の段。04 §4.4）。式に誤りが無いかは呼び出し側が確かめて渡す。
+   * `shouldPreserveSelection` が `false`（既定）で、式がまだ選ばれていれば、同じ transaction でキャレットを式の後ろ
+   * （直後の句読点の後ろ）へ移す（#639）
    */
   readonly updateMath: (target: MathTarget, value: MathValue, options?: MathUpdateOptions) => MathUpdateResult
+  /**
+   * 対象の式がまだ選ばれていれば、キャレットを式の後ろ（直後に句読点があればその後ろ）へ移す。文書と履歴は変えない。
+   * 編集部品をキーボードで閉じたとき（確定で文書が変わらなかった場合と取り消し）に使う。選択がほかへ移っていたら
+   * （確定を待つ間のクリックなど）動かさない。IME の変換中・対象が無効なら何もしない。移したら `true`（04 §4.4。#639）
+   */
+  readonly placeCaretAfterMath: (target: MathTarget) => boolean
+  /**
+   * 本文でクリックの途中か（mousedown から mouseup まで。ドラッグ・キー入力・窓のフォーカスの喪失で終わる）。
+   * 本文へフォーカスが移ったときに、クリックかキーボード（Tab など）かを分けるために使う（04 §4.4。#639）
+   */
+  readonly isPointerPressed: () => boolean
   /**
    * 対象の式がまだ文書にあるか。式の削除・置換・Undo・Redo・`load` で `false` になる（`updateMath` が `'invalid'` を返す条件のうち、対象の失効だけ）。
    * 失効は transaction の中で決まるので、`onEditorChange` で確かめれば遅れない
@@ -346,7 +371,7 @@ const avoidAllSelection = (doc: ProseMirrorNode, selection: Selection): Selectio
 }
 
 /**
- * 文書を開いたときの選択範囲。文書の先頭に置く（#193 の決裁 5。ブロックが無ければ、空の本文の代わりに置いた段落の中になる）
+ * 文書を開いたときの選択範囲。文書の先頭に置く（#193 の決定 5。ブロックが無ければ、空の本文の代わりに置いた段落の中になる）
  */
 const selectStart = (editor: Editor): void => {
   const { doc } = editor.state
@@ -416,7 +441,7 @@ export const mountStructuredEditor = (
     const next = fromProseMirror(editor.state.doc, shownDocument, createId)
     const selectionBefore = pendingBefore
     pendingBefore = undefined
-    // 空のブロックを作った・消しただけの操作は、Undo の履歴に残さない（#193 の決裁 7）
+    // 空のブロックを作った・消しただけの操作は、Undo の履歴に残さない（#193 の決定 7）
     if (isSameDocumentContent(next, shownDocument)) return false
     shownDocument = next
     docStore.commit(shownDocument, {
@@ -819,6 +844,7 @@ export const mountStructuredEditor = (
     editor.view.dispatch(editor.state.tr.setSelection(avoidAllSelection(editor.state.doc, editor.state.selection)))
   }
   displayMathCaret = mountDisplayMathCaret(editor.view, scheduler.isComposing)
+  const pointerPress = trackPointerPress(editor.view)
   const commands = createEditorCommands(editor, history)
 
   const detach = docStore.attachEditor(() => {
@@ -883,6 +909,9 @@ export const mountStructuredEditor = (
     return selected === undefined ? false : (targets.request(editor.state.doc, selected.from)?.target ?? false)
   }
 
+  /** `position` の式が選ばれたまま（編集を開いたときの選択）か */
+  const isMathSelected = (position: number): boolean => selectedMath(editor.state.selection)?.from === position
+
   return {
     setEditingMarksVisible: (isVisible) => {
       editingMarks.setVisible(editor.view, isVisible)
@@ -902,6 +931,7 @@ export const mountStructuredEditor = (
       editorRef = undefined
       displayMathCaret?.destroy()
       displayMathCaret = undefined
+      pointerPress.destroy()
       editor.destroy()
       math.disconnect()
     },
@@ -921,7 +951,7 @@ export const mountStructuredEditor = (
     updateMath: (
       target,
       { src, syntax },
-      { shouldMoveTrailingPunctuation = false, shouldPreserveSelection = false } = {},
+      { shouldMoveTrailingPunctuation = false, shouldPreserveSelection = false, shouldPlaceAtClick = false } = {},
     ) => {
       if (editorRef === undefined || scheduler.isComposing() || targets.positionOf(target) === undefined) {
         return 'invalid'
@@ -937,18 +967,35 @@ export const mountStructuredEditor = (
         : undefined
       const nextSrc = moved?.body ?? src
       if (moved === undefined && previous.src === nextSrc && previous.syntax === syntax) return 'unchanged'
+      const isSelected = isMathSelected(position)
+      // 本文のクリックで確定するときは、クリックの位置を文書を替える前の表示で読む（式の表示の大きさが替わる前）
+      const clicked = shouldPlaceAtClick && isSelected ? pointerPress.clickedTextPosition() : undefined
       const tr = editor.state.tr.setNodeAttribute(position, 'src', nextSrc).setNodeAttribute(position, 'syntax', syntax)
       // 句読点は式と同じマークで直後に入れる（式の直後で打ったときと同じ）。属性の変更では位置が変わらない
       if (moved !== undefined) {
-        const punctuationStart = position + node.nodeSize
-        tr.insert(punctuationStart, editor.schema.text(moved.punctuation, node.marks))
-        if (!shouldPreserveSelection) {
-          tr.setSelection(TextSelection.create(tr.doc, punctuationStart + moved.punctuation.length))
-        }
+        tr.insert(position + node.nodeSize, editor.schema.text(moved.punctuation, node.marks))
+      }
+      // 式が選ばれたままだと、続けて打った字で式が置き換わる。確定と同じ段に入れ、Redo でもこの位置に戻す（#639）
+      if (!shouldPreserveSelection && isSelected) {
+        const caret = caretAfterMath(tr.doc, position, shownDocument.settings.math.trailingPunctuation)
+        tr.setSelection(TextSelection.create(tr.doc, caret))
+      } else if (clicked !== undefined) {
+        // 文書を替えると、ブラウザが置いたクリックのキャレットが失われるので、ここで置く
+        tr.setSelection(Selection.near(tr.doc.resolve(tr.mapping.map(clicked))))
       }
       editor.view.dispatch(tr.setMeta('preventUpdate', true))
       return commitDocument(editor, true) ? 'updated' : 'unchanged'
     },
+    placeCaretAfterMath: (target) => {
+      if (editorRef === undefined || scheduler.isComposing()) return false
+      const position = targets.positionOf(target)
+      if (position === undefined || !isMathSelected(position)) return false
+      const { state } = editor
+      const caret = caretAfterMath(state.doc, position, shownDocument.settings.math.trailingPunctuation)
+      editor.view.dispatch(state.tr.setSelection(TextSelection.create(state.doc, caret)).scrollIntoView())
+      return true
+    },
+    isPointerPressed: () => pointerPress.isPressed(),
     hasMath: (target) => editorRef !== undefined && targets.positionOf(target) !== undefined,
     canOpenSelectedMath: () =>
       editorRef !== undefined && !scheduler.isComposing() && selectedMath(editor.state.selection) !== undefined,

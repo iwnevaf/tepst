@@ -15,6 +15,7 @@ mod session;
 mod world;
 
 pub use math::{MathEngine, check_math};
+pub use preview_image::{MAX_EDITOR_IMAGE_EDGE, PreviewImageCache};
 pub use provider::{
     AssetProvider, Clock, FontProvider, MemoryAssetProvider, MemoryPackageProvider, PackageFiles,
     PackageProvider, StaticFontProvider, is_asset_path, required_font_families,

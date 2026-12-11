@@ -14,7 +14,7 @@ export interface TepstDialogProps {
 }
 
 export interface TepstDialogEmits {
-  /** 利用者が閉じようとしたとき（Esc・外側のクリック）。閉じるのは呼ぶ側（`open` を替える） */
+  /** ユーザーが閉じようとしたとき（Esc・外側のクリック）。閉じるのは呼ぶ側（`open` を替える） */
   close: []
 }
 

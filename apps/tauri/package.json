@@ -1,6 +1,6 @@
 {
   "name": "@tepst/app-tauri",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-alpha.1",
   "private": true,
   "description": "Windows 版（Tauri 2）。エンジンは Rust プロセスで動く",
   "license": "MIT",

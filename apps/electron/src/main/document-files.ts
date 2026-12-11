@@ -1,7 +1,7 @@
 // 初版: Claude Code / Opus 5.5 / 2026-11-16 (#116)
 // 文書を開く・保存する（03 §5.2）。パスは main のダイアログで選び、renderer からは受け取らない
 
-import { isAssetImageType } from '@tepst/platform'
+import { isAssetImageMaxEdge, isAssetImageType } from '@tepst/platform'
 
 import type { NativeDocumentFiles, NativeModule, NativeRecentFilesStore } from './native'
 import type {
@@ -85,7 +85,7 @@ export interface DocumentFileHandlers {
   pickImage(dialogs: DocumentDialogs, store: unknown): Promise<PickedAsset | null>
   importImage(store: unknown, data: unknown): Promise<PickedAsset>
   /** `store`・`id` は renderer から受け取った値なので、形を確かめてから使う */
-  readAsset(store: unknown, id: unknown): Promise<AssetImage>
+  readAsset(store: unknown, id: unknown, maxEdge?: unknown): Promise<AssetImage>
   /** `store` は renderer から受け取った値なので、形を確かめてから使う */
   listAssets(store: unknown): Promise<StoredAsset[]>
   /** `store`・`ids`・`excluded` は renderer から受け取った値なので、形を確かめてから使う */
@@ -183,13 +183,22 @@ export const createDocumentFileHandlers = (
     return JSON.parse(await files.importImageBytes(token, data)) as PickedAsset
   },
 
-  readAsset: async (store, id) => {
+  readAsset: async (store, id, maxEdge) => {
     const token = storeToken(store)
     // `assets/<ファイル名>` かどうかは Rust が確かめる（置き場の外・サブディレクトリ・予約名を読まない）
     if (typeof id !== 'string') {
       return invalidArgument('画像の ID が正しくありません')
     }
-    const read = await files.readAsset(token, id)
+    if (maxEdge !== undefined && !isAssetImageMaxEdge(maxEdge)) {
+      return invalidArgument('表示用画像の長辺が範囲外です')
+    }
+    // 性能計測のときだけ、同じビルドで長辺の候補を切り替える（03 §6.7）。
+    const measuredEdge = Number(process.env.TEPST_EDITOR_IMAGE_MAX_EDGE)
+    const edge =
+      maxEdge !== undefined && process.env.TEPST_MEASURE_PERFORMANCE === '1' && isAssetImageMaxEdge(measuredEdge)
+        ? measuredEdge
+        : maxEdge
+    const read = edge === undefined ? await files.readAsset(token, id) : await files.readAsset(token, id, edge)
     if (!isAssetImageType(read.mediaType)) {
       return invalidArgument('画像の形式が正しくありません')
     }

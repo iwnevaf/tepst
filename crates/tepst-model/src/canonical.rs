@@ -115,7 +115,7 @@ pub fn write_canonical(doc: &Document, format: DocumentFormat) -> Result<String,
     let value = serde_json::from_str(&text).map_err(|err| {
         if err.is_syntax() {
             // 書き出した文字列は JSON として正しいので、解析の失敗は深さの上限だけである。
-            // エラーの行と列は、書き出さなかった文字列の中の位置で利用者には意味が無いので、出さない
+            // エラーの行と列は、書き出さなかった文字列の中の位置でユーザーには意味が無いので、出さない
             unreadable(format!(
                 "ノードの入れ子が深すぎます（JSON で {JSON_DEPTH_LIMIT} 段を超えています）"
             ))

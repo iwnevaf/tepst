@@ -34,7 +34,7 @@ export interface DocState {
   /** 今の文書の画像などの置き場。新しい文書は、初めて画像を入れるか保存するまで `null`（`setAssets`） */
   readonly assets: AssetStoreHandle | null
   /**
-   * 最後に開いた・保存した文書から、正規形（05 §4.2）で比べて内容が変わっているか（#193 の決裁 7）、
+   * 最後に開いた・保存した文書から、正規形（05 §4.2）で比べて内容が変わっているか（#193 の決定 7）、
    * 保存で書く画像を変えた（`markAssetsChanged`）か
    */
   readonly isDirty: boolean
@@ -93,7 +93,7 @@ export interface DocStore {
 }
 
 /**
- * 保存（書き出し）する文書にする。エディタの正規形（05 §4.2）にし、空の文字ブロックを再帰的に落とす（#193 の決裁 5）。
+ * 保存（書き出し）する文書にする。エディタの正規形（05 §4.2）にし、空の文字ブロックを再帰的に落とす（#193 の決定 5）。
  * 開いた文書を編集せずに保存するときも、DocStore には開いたままの文書があるので、書き出す前に必ずこれを通す。
  * 保存の手順は「`flush()` → `toSavedDocument(getSnapshot().document)` を書き出す → `markSaved(file, 書き出した文書, 書き出した置き場)`」である
  */

@@ -57,7 +57,7 @@ export interface NativeDocumentFiles {
   /** 画像のバイト列を置き場に取り込み、`PickedAsset` の JSON を返す */
   importImageBytes(store: string, data: Uint8Array): Promise<string>
   /** 置き場の画像を読む（#490）。`mediaType` は中身で判定した形式 */
-  readAsset(store: string, id: string): Promise<{ data: Uint8Array; mediaType: string }>
+  readAsset(store: string, id: string, maxEdge?: number): Promise<{ data: Uint8Array; mediaType: string }>
   /** 置き場の、開いたときからのアセットの一覧（#503）を、`StoredAsset` の配列の JSON で返す */
   listAssets(store: string): Promise<string>
   /** 置き場のアセットに「保存で書かない」の印を付ける・外す（#503）。結果は `null` の JSON */

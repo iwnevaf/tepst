@@ -398,6 +398,8 @@
     "unusedImagesChanged": "Nothing was removed because the document changed while checking. Try again.",
     "unusedImagesKept": "The images in use could not be checked by typesetting, so the document was saved without removing the unused images.",
     "sameNamePdfNotWritten": "{fileName} could not be confirmed as a PDF exported from this document, and the confirmation could not be shown because another screen was open, so it was not written. Run the command again to choose whether to overwrite it.",
+    "appUpdateAvailable": "Tepst {version} is now available on GitHub Releases.",
+    "sandboxDisabled": "Tepst is running with the sandbox disabled. Be careful when opening documents from unknown sources.",
     "operationFailed": "{operation} — {error}",
     "operation": {
       "open": "Open document",

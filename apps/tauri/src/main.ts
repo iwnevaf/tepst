@@ -11,4 +11,8 @@ import { createTauriPlatform } from './platform/platform'
 const placeholderActions = __TEPST_DEV_BUILD__ ? DEV_PLACEHOLDER_ACTIONS : []
 const appBuildId = __TEPST_DEV_BUILD__ ? (__TEPST_BUILD_ID__ ?? undefined) : undefined
 
-bootstrap(createAppApi(createTauriPlatform(), createTauriEngine(), { placeholderActions, appBuildId }), '#app')
+const releasesApiUrl = __TEPST_DEV_BUILD__ ? undefined : __TEPST_RELEASES_API_URL__
+bootstrap(
+  createAppApi(createTauriPlatform(releasesApiUrl), createTauriEngine(), { placeholderActions, appBuildId }),
+  '#app',
+)

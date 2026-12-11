@@ -20,8 +20,30 @@ import type { EditorView } from '@tiptap/pm/view'
 export interface MathUpdateOptions {
   /** 末尾の句読点を式の外へ移すか。式に誤りが無いと分かっているときだけ `true` にする（ADR-0011 の決定 7） */
   readonly shouldMoveTrailingPunctuation?: boolean
-  /** 句読点の移動後も現在の選択を保つか。別の編集を開くなど、確定の後に別の操作を行うときに使う */
+  /**
+   * 現在の選択を保つか。`false`（既定）なら、式がまだ選ばれているときだけ、キャレットを式の後ろ（直後に句読点があれば
+   * その後ろ）へ移す（`caretAfterMath`。#639）。別の編集を開くなど、確定の後に別の操作を行うときと、本文のクリックで
+   * 確定するときは `true` にする
+   */
   readonly shouldPreserveSelection?: boolean
+  /**
+   * 本文のクリックでの確定か。`true` で、式がまだ選ばれていて本文のクリックの途中なら、文書を替えた後にキャレットを
+   * クリックした位置へ置く（文書を替えると、ブラウザが置いたキャレットが失われるため）。`shouldPreserveSelection` と
+   * 一緒に渡す。ほかの確定では、残っている押下の記録を使わない（#639）
+   */
+  readonly shouldPlaceAtClick?: boolean
+}
+
+/**
+ * 式（`position` の数式ノード）の後ろのキャレットの位置。直後のテキストの先頭が句読点（`punctuation`。文書の
+ * `settings.math.trailingPunctuation`）なら、その字の後ろにする。確定で外へ移した句読点も、移した後の文書で同じく扱う
+ * （04 §4.4 の「確定後のキャレット」。iwnevaf 決定 / 2026-12-11 / 会話、#639）
+ */
+export const caretAfterMath = (doc: ProseMirrorNode, position: number, punctuation: readonly string[]): number => {
+  const node = doc.nodeAt(position)
+  const after = position + (node?.nodeSize ?? 0)
+  const character = leadingPunctuation(doc.resolve(after).nodeAfter, punctuation)
+  return after + (character?.length ?? 0)
 }
 
 /** 本文で隠す句読点の字に付けるクラス。見た目は画面の CSS が決める */

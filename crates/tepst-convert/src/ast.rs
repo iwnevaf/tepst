@@ -25,7 +25,7 @@ pub(crate) enum Markup {
     Fixed(&'static str),
     /// 段落の区切り（空行）。
     ParBreak,
-    /// 利用者が書いた Typst のソース（RawTypst）。そのまま出し、改行で終わらせる。
+    /// ユーザーが書いた Typst のソース（RawTypst）。そのまま出し、改行で終わらせる。
     Verbatim(String),
     /// `#` で埋め込む式。
     Embed(Expr),
@@ -72,7 +72,7 @@ pub(crate) enum Expr {
     Content(Vec<Markup>),
     /// 検査済みの相対長のリテラル（`"60%"`・`"100pt"` など）。
     Length(String),
-    /// 変換器が決めた固定のコード（`100%`・`0.5pt + gray` など）。利用者の入力を入れない。
+    /// 変換器が決めた固定のコード（`100%`・`0.5pt + gray` など）。ユーザーの入力を入れない。
     Fixed(&'static str),
 }
 
@@ -343,7 +343,7 @@ impl Printer {
     }
 }
 
-/// 利用者が書いた Typst のソース（`Markup::Verbatim`）の後ろに、改行を足すか。改行で終わらなければ足す。
+/// ユーザーが書いた Typst のソース（`Markup::Verbatim`）の後ろに、改行を足すか。改行で終わらなければ足す。
 ///
 /// 出力と `RawTypst` の検査（`raw_typst::check_raw_typst`）で同じ改行を足すために、この 1 か所で決める。
 pub(crate) fn needs_trailing_newline(src: &str) -> bool {

@@ -282,7 +282,8 @@ export const createMathNodeViews = (
           image.alt = src
           image.style.width = em(result.widthPt)
           image.style.height = em(result.heightPt)
-          if (mode === 'inline') image.style.verticalAlign = em(result.baselinePt - result.heightPt)
+          // 式のベースラインを本文のベースラインにそろえる。別行数式も、右端に描く句読点（本文の字）と高さをそろえるため（#638）
+          image.style.verticalAlign = em(result.baselinePt - result.heightPt)
           image.addEventListener(
             'load',
             () => {

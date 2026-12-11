@@ -139,7 +139,7 @@ describe('TepstSelect', () => {
     await key(control, 'Enter')
     const option = optionsOf(control)[1]
     if (option === undefined) throw new Error('選択肢が無い')
-    // 利用者が選択肢にフォーカスした状態（キーボードで移動した・マウスで押した）で選ぶ
+    // ユーザーが選択肢にフォーカスした状態（キーボードで移動した・マウスで押した）で選ぶ
     option.focus()
     option.click()
 

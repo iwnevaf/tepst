@@ -188,8 +188,8 @@ const registerIpcHandlers = (nativeMenu: NativeMenuController): void => {
   ipcMain.handle(IPC_CHANNELS.platformImportImage, (_event, store: unknown, data: unknown) =>
     toIpcResult(() => documents.importImage(store, data)),
   )
-  ipcMain.handle(IPC_CHANNELS.platformReadAsset, (_event, store: unknown, id: unknown) =>
-    toIpcResult(() => documents.readAsset(store, id)),
+  ipcMain.handle(IPC_CHANNELS.platformReadAsset, (_event, store: unknown, id: unknown, maxEdge: unknown) =>
+    toIpcResult(() => documents.readAsset(store, id, maxEdge)),
   )
   ipcMain.handle(IPC_CHANNELS.platformListAssets, (_event, store: unknown) =>
     toIpcResult(() => documents.listAssets(store)),
@@ -198,6 +198,11 @@ const registerIpcHandlers = (nativeMenu: NativeMenuController): void => {
     toIpcResult(() => documents.setAssetsExcluded(store, ids, excluded)),
   )
   ipcMain.handle(IPC_CHANNELS.platformRecentFiles, () => toIpcResult(() => Promise.resolve(documents.recentFiles())))
+  // AppImage の AppRun は、ユーザー名前空間を使えない環境で --no-sandbox を足して起動する。止められないので、画面で警告する
+  // （02 §8 の 7 の例外。07 §4.1）
+  ipcMain.handle(IPC_CHANNELS.platformIsSandboxDisabled, () =>
+    toIpcResult(() => Promise.resolve(app.commandLine.hasSwitch('no-sandbox'))),
+  )
   ipcMain.handle(IPC_CHANNELS.platformOpenRecentFile, (_event, id: unknown) =>
     toIpcResult(() => documents.openRecentFile(id)),
   )

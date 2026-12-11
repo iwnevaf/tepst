@@ -60,7 +60,7 @@ describe('createAssetUrls', () => {
 
     const url = await lease.url
     expect(url).toBe('blob:test/1')
-    expect(f.readAsset).toHaveBeenCalledExactlyOnceWith(STORE, 'assets/a.png')
+    expect(f.readAsset).toHaveBeenCalledExactlyOnceWith(STORE, 'assets/a.png', 1024)
     const blob = f.blobs.get('blob:test/1')
     expect(blob?.type).toBe('image/png')
     expect(new Uint8Array(await (blob as Blob).arrayBuffer())).toEqual(PNG.data)
@@ -249,7 +249,7 @@ describe('createAssetUrls', () => {
     // 前の文書の借り手が後から返しても、新しい文書の URL には触れない
     const current = f.urls.acquire('assets/a.png')
     expect(await current.url).toBe('blob:test/2')
-    expect(f.readAsset).toHaveBeenLastCalledWith(opened, 'assets/a.png')
+    expect(f.readAsset).toHaveBeenLastCalledWith(opened, 'assets/a.png', 1024)
     shown.release()
     loading.release()
     await settle()

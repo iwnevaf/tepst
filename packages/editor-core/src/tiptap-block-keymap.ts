@@ -2,13 +2,13 @@
 //
 // ブロックの構造を変えるキー（Enter・Backspace・Delete・Tab・Shift+Tab）と、分割したときの `id` の継ぎ方（05 §4.3・04 §4.2）。
 //
-// - `id` の継ぎ方（#112 の決裁 4）: 分割したときは、原則として前の側が `id` を継ぐ（`keepOnSplit: false` と、
+// - `id` の継ぎ方（#112 の決定 4）: 分割したときは、原則として前の側が `id` を継ぐ（`keepOnSplit: false` と、
 //   ブロックの id のプラグインの重複の振り直し）。ただしブロックの先頭（オフセット 0）で分けたときは、元の中身の側（後ろ）が継ぎ、
-//   上にできる空のブロックが新しい `id` になり、選択はその空のブロックに移る（#193 の決裁 3）。段落・見出し・表題・リストの項目で同じ規則にする。
+//   上にできる空のブロックが新しい `id` になり、選択はその空のブロックに移る（#193 の決定 3）。段落・見出し・表題・リストの項目で同じ規則にする。
 //   範囲を選んで Enter を押したときも、選択を消した後の位置で同じ規則にする。
 //   結合（Backspace）では前のブロックの `id` が残る。前のブロックが空なら（項目の先頭の必須の段落のほかは起きない）、
 //   空のブロックを消して後ろの `id` が残る（段落どうしは ProseMirror の既定の `joinBackward` がこう動く）。
-// - 空の文字ブロック（#193 の決裁 1・2・4）: 空の段落・見出し・表題・コードブロックで Enter を押しても何もしない（空のブロックは選択のある
+// - 空の文字ブロック（#193 の決定 1・2・4）: 空の段落・見出し・表題・コードブロックで Enter を押しても何もしない（空のブロックは選択のある
 //   1 つだけにする。消すのは tiptap-empty-blocks.ts）。リストの項目は、空なら 1 段上げる。atom（水平線・改ページ・編集できない
 //   ブロック）を選択して Enter を押すと、後ろに空の段落を作って選択を移す。
 // - リストの項目: Enter で分け、空の項目では 1 段上げる（最上位の項目ならリストから抜ける）。Tab で 1 段下げ、Shift+Tab で 1 段上げる。
@@ -161,7 +161,7 @@ const splitKeepingIds = ({ tr, dispatch }: CommandProps, count: number, split: (
       tr.setNodeAttribute(frontPosition, 'id', null)
       tr.setNodeAttribute($at.before(depth), 'id', target.id)
     }
-    // 文字のあるブロックの先頭で分けたときは、選択を上にできた空の文字ブロックに移す（#193 の決裁 3）。
+    // 文字のあるブロックの先頭で分けたときは、選択を上にできた空の文字ブロックに移す（#193 の決定 3）。
     // 見出しの先頭で分けると前の側は段落になる（型が違う）ので、`isSplitAtStart` とは別に確かめる
     const isTextblockSplitAtStart =
       depth === $at.depth && target !== undefined && front?.isTextblock === true && front.content.size === 0
@@ -205,7 +205,7 @@ const insertParagraphAfterSelectedBlock = ({ tr, dispatch }: CommandProps): bool
 }
 
 /**
- * atom（水平線・改ページ・編集できないブロック）を選択して Enter を押したら、後ろに空の段落を作って選択を移す（#193 の決裁 4）。
+ * atom（水平線・改ページ・編集できないブロック）を選択して Enter を押したら、後ろに空の段落を作って選択を移す（#193 の決定 4）。
  * 同じ親の先頭でも Enter は後ろに作る（前へは左・上矢印。04 §4.2）。atom を選択していなければ `undefined`
  */
 const enterOnSelectedBlock = (props: CommandProps): boolean | undefined => {
@@ -236,7 +236,7 @@ const enter = (props: CommandProps): boolean => {
     return props.chain().deleteRange(exitRange).exitCode().run()
   }
   // 空の文字ブロック（段落・見出し・表題・コードブロック）では、Enter を押しても何もしない（空のブロックを続けて作らない。LyX と同じ。
-  // #193 の決裁 2）。ただし空の項目（中身の無い段落 1 つだけ）では 1 段上げ、最上位の項目ならリストから抜ける
+  // #193 の決定 2）。ただし空の項目（中身の無い段落 1 つだけ）では 1 段上げ、最上位の項目ならリストから抜ける
   if (isEmpty && $from.parent.isTextblock && $from.parent.content.size === 0) {
     const isEmptyListItem = isInListItem($from) && $from.node(-1).childCount === 1
     return isEmptyListItem ? props.commands.liftListItem(LIST_ITEM) : true

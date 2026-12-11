@@ -355,7 +355,9 @@ describe('数式の編集', () => {
     expect(onMathOpen.mock.calls[0]?.[0].target).toBe(target)
 
     expect(handle.updateMath(target, { src: 'y^3', syntax: 'typst' })).toBe('updated')
-    expect(editor.state.selection.eq(selected)).toBe(true)
+    // 確定すると、キャレットを式の後ろへ移す（続けて打った字で式を置き換えない。#639）
+    expect(editor.state.selection).toBeInstanceOf(TextSelection)
+    expect(editor.state.selection).toMatchObject({ from: selected.to, to: selected.to })
     expect(editor.state.doc.nodeAt(selected.from)).toMatchObject({ attrs: { src: 'y^3', syntax: 'typst' } })
     expect(store.getSnapshot().canUndo).toBe(true)
     expect(handle.runCommand('undo')).toBe(true)

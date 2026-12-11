@@ -85,7 +85,7 @@ graph LR
 |---|---|---|---|
 | エンジンの実行場所 | Rust プロセス（blocking スレッドプール） | Main プロセス（libuv スレッドプール）※ | Web Worker |
 | バイナリの受け渡し | `tauri::ipc::Response`（生バイト） | `Buffer` → `Uint8Array` | Transferable `ArrayBuffer` |
-| ファイル I/O | `tepst-native`（Rust） | `tepst-native`（napi 経由） | ファイルの選択（開く）・ダウンロード（保存）/ IndexedDB。File System Access API は利用者が許可したときだけ使う任意の機能（[01 §3.3](01_requirements.md)） |
+| ファイル I/O | `tepst-native`（Rust） | `tepst-native`（napi 経由） | ファイルの選択（開く）・ダウンロード（保存）/ IndexedDB。File System Access API はユーザーが許可したときだけ使う任意の機能（[01 §3.3](01_requirements.md)） |
 | フォント | 同梱（アプリのリソースから読む） | 同梱（アプリのリソースから読む） | 同梱（遅延ロード） |
 | 画像などのアセット | ネイティブ側の作業ディレクトリ | ネイティブ側の作業ディレクトリ | Worker のメモリ（＋IndexedDB） |
 
@@ -97,7 +97,7 @@ graph LR
 
 ```mermaid
 sequenceDiagram
-    participant U as 利用者
+    participant U as ユーザー
     participant E as editor-core
     participant A as app-core
     participant P as EngineApi 実装
@@ -174,6 +174,7 @@ sequenceDiagram
 ├── schemas/                         # 公開する JSON Schema（document.schema.json。pnpm gen:schema の出力で、Git に入れる。05 §4.2）
 ├── resources/fonts/                 # 同梱フォントの実体と各ライセンス（正本。各アプリのビルドでコピーする。07 §4.2）
 ├── resources/licenses/              # 第三者ライセンス一覧（THIRD-PARTY-LICENSES.txt。各配布物に同梱する。07 §4）
+├── resources/branding/              # ロゴとアイコンの正本（SVG。各アプリのアイコンはここから作る。07 §4.7）
 ├── fixtures/
 │   ├── documents/                   # 3 ランタイム・各テストで共通に使う文書
 │   ├── expected/                    # 期待する出力（Typst ソース・PDF の比較用データなど）
@@ -238,6 +239,6 @@ sequenceDiagram
 4. **`packages/editor-core`・`packages/app-core` は UI フレームワークに依存しない。** React / Vue 等の import 禁止（[ADR-0002](adr/0002-ui-framework.md)）。
 5. **エンジン API を追加・変更したら 3 バインディング全てと `packages/platform` の型を同時に更新する。**
 6. **ドキュメントスキーマを変更したら `schemaVersion` を上げ、マイグレーションとテストを追加する**（[05_document_model.md](05_document_model.md)）。ただし**正式版 v1.0.0 のリリースまでは `schemaVersion` を 1 のままにし**、スキーマを変えたらテストと fixtures だけを更新する（アルファ版 `1.0.0-alpha.x` の期間も含む。05 §3）。
-7. Electron は `contextIsolation: true` / `nodeIntegration: false` / `sandbox: true` を維持し、preload の `contextBridge` 経由でのみ公開する。Tauri は capabilities で最小権限にする。
+7. Electron は `contextIsolation: true` / `nodeIntegration: false` / `sandbox: true` を維持し、preload の `contextBridge` 経由でのみ公開する。Tauri は capabilities で最小権限にする。例外: OS がサンドボックスを許さない環境（Ubuntu 24.04 以降の既定の設定など）で、起動の引数でサンドボックスが無効になったときは、起動を続けて画面で警告する（[ADR-0014](adr/0014-linux-sandbox-unavailable.md)。07 §4.1）。黙って無効にしない。
 8. エラーは Rust の `TepstError` → TS の `{ code, message, detail? }` に統一する。
 9. **将来の macOS・モバイル展開（Tauri 2）を妨げない。** UI 以外（Rust の crates・`packages/platform`・`packages/editor-core`）はモバイルでも流用する前提で書く。具体的な制約は §7。

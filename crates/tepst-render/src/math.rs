@@ -16,7 +16,7 @@ use tepst_model::{
 };
 use typst::WorldExt;
 use typst::diag::{Severity, SourceDiagnostic};
-use typst::introspection::Tag;
+use typst::introspection::{MetadataElem, Tag};
 use typst::layout::{Abs, Frame, FrameItem};
 use typst::math::EquationElem;
 use typst_layout::PagedDocument;
@@ -102,11 +102,14 @@ impl MathEngine {
         let frame = &page.frame;
         let baseline = match request.mode {
             // 行のベースライン。Typst が段落の中で式を置く位置と同じで、式の開始の印（タグ）がそこに置かれる
-            MathMode::Inline => equation_start_y(frame, Abs::zero()).unwrap_or(frame.height()),
-            // ディスプレイの式はブロックで、行のベースラインを持たない。CSS の、行を持たない inline-block と同じく
-            // 下端をベースラインとする
-            MathMode::Display => frame.height(),
-        };
+            MathMode::Inline => equation_start_y(frame, Abs::zero()),
+            // ディスプレイの式はブロックで、行のベースラインを持たない。本体の後ろに置いた印（`math_document` の
+            // `DISPLAY_BASELINE_MARKER`）の位置、つまり最後の行のベースラインにする。文書で式の直後の句読点が
+            // 並ぶ位置で、エディタは式の右端に描く句読点をここにそろえる（#638）
+            MathMode::Display => last_metadata_start_y(frame, Abs::zero()),
+        }
+        // 印が見つからない（中身の無いディスプレイの式）ときは、CSS の、行を持たない inline-block と同じく下端にする
+        .map_or(frame.height(), |y| y.clamp(Abs::zero(), frame.height()));
         Ok(MathRenderResult::Rendered {
             svg: output::page_svg(page),
             width_pt: frame.width().to_pt(),
@@ -224,9 +227,20 @@ fn equation_start_y(frame: &Frame, offset: Abs) -> Option<Abs> {
     })
 }
 
+/// 最後の `metadata` の開始の印（タグ）の縦の位置。ディスプレイの式のベースラインの印（`DISPLAY_BASELINE_MARKER`）を探す
+fn last_metadata_start_y(frame: &Frame, offset: Abs) -> Option<Abs> {
+    frame.items().rev().find_map(|(pos, item)| match item {
+        FrameItem::Tag(Tag::Start(content, _)) if content.is::<MetadataElem>() => {
+            Some(offset + pos.y)
+        }
+        FrameItem::Group(group) => last_metadata_start_y(&group.frame, offset + pos.y),
+        _ => None,
+    })
+}
+
 #[cfg(test)]
 mod tests {
-    use tepst_convert::FontAvailability;
+    use tepst_convert::{DISPLAY_BASELINE_MARKER, FontAvailability};
     use tepst_model::{MathStyle, MathSyntax};
     use typst::layout::Point;
 
@@ -331,16 +345,94 @@ mod tests {
     }
 
     #[test]
-    fn display_math_uses_bottom_as_baseline_and_display_style() {
+    fn display_math_uses_display_style() {
         let mut engine = engine();
         let src = "sum_(i=0)^n x_i";
         let (_, inline_height, _) =
             rendered(&engine.render(&typst(src, MathMode::Inline)).unwrap());
         let (_, display_height, baseline) =
             rendered(&engine.render(&typst(src, MathMode::Display)).unwrap());
-        // ディスプレイでは添字が上下に付き、高くなる
+        // ディスプレイでは添字が上下に付き、高くなる。下の添字があるので、ベースラインは下端より上にある
         assert!(display_height > inline_height);
-        assert!((baseline - display_height).abs() < f64::EPSILON);
+        assert!(
+            0.0 < baseline && baseline < display_height,
+            "{baseline} / {display_height}"
+        );
+    }
+
+    // ディスプレイの式のベースラインは、最後の行の本体の文字のベースライン（文書で直後の句読点が並ぶ位置。#638）
+    #[test]
+    fn display_baseline_is_on_last_row() {
+        /// 最後に見つかった文字 `name` のベースラインの縦の位置（ページの上端から。pt）
+        fn glyph_y(frame: &Frame, offset: Abs, name: &str) -> Option<f64> {
+            frame.items().rev().find_map(|(pos, item)| match item {
+                FrameItem::Group(group) => glyph_y(&group.frame, offset + pos.y, name),
+                FrameItem::Text(text) if text.text == name => Some((offset + pos.y).to_pt()),
+                _ => None,
+            })
+        }
+        let mut engine = engine();
+        // 分数と上下の添字（上に偏った式・下に偏った式）と、2 行の式。`sin`・`c` は本体の行の文字
+        for (src, name) in [
+            ("v_0^2 sin 2 theta / g", "sin"),
+            ("sum_(k=1)^n k = (n(n+1))/2 sin", "sin"),
+            ("x^(a^b) sin", "sin"),
+            (r"a \ c + b/d", "\u{1D450}"),
+        ] {
+            let (_, height, baseline) =
+                rendered(&engine.render(&typst(src, MathMode::Display)).unwrap());
+            let math = convert_math(src, MathSyntax::Typst).unwrap();
+            let source = math_document(
+                &math,
+                MathMode::Display,
+                &style(),
+                &FontAvailability::default(),
+            )
+            .unwrap()
+            .source;
+            let expected = glyph_y(&first_frame(&source), Abs::zero(), name).unwrap();
+            assert!(
+                (baseline - expected).abs() < 1e-6,
+                "{src}: {baseline} / {expected}"
+            );
+            assert!(baseline <= height, "{src}: {baseline} / {height}");
+        }
+    }
+
+    // ベースラインの印は描画を変えない（印を除いた文書と同じ SVG になる。#638）
+    #[test]
+    fn display_baseline_marker_does_not_change_output() {
+        for src in [
+            "v_0^2 sin 2 theta / g",
+            r"x &= 1 \ &= 2",
+            "mat(1, 2; 3, 4)",
+            "f(",
+            "x'",
+        ] {
+            let math = convert_math(src, MathSyntax::Typst).unwrap();
+            let source = math_document(
+                &math,
+                MathMode::Display,
+                &style(),
+                &FontAvailability::default(),
+            )
+            .unwrap()
+            .source;
+            let marker = format!(" {DISPLAY_BASELINE_MARKER} $");
+            assert!(source.contains(&marker), "{source}");
+            let without = source.replace(&marker, " $");
+            let svg = |source: &str| {
+                let mut world = TepstWorld::new(
+                    Arc::new(bundled_fonts()),
+                    Arc::new(MemoryAssetProvider::new()),
+                    Arc::new(MemoryPackageProvider::new()),
+                );
+                world.set_main_text(source);
+                let document = typst::compile::<PagedDocument>(&world).output.unwrap();
+                output::page_svg(&document.pages()[0])
+            };
+            assert_eq!(svg(&source), svg(&without), "{src}");
+        }
     }
 
     #[test]

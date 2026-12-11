@@ -1,6 +1,6 @@
 // 初版: Claude Code / Opus 5.5 / 2026-11-16 (#194)
 // @vitest-environment happy-dom
-// 空のブロックの扱い（#193 の決裁。04 §4.2・05 §4.2）: 空の文字ブロックは選択のある 1 つだけ、atom の後ろの Enter、
+// 空のブロックの扱い（#193 の決定。04 §4.2・05 §4.2）: 空の文字ブロックは選択のある 1 つだけ、atom の後ろの Enter、
 // 開いたときの選択、保存（AST）で落とすこと、Undo の履歴と未保存の判定
 import { Editor } from '@tiptap/core'
 import { NodeSelection, TextSelection } from '@tiptap/pm/state'
@@ -125,7 +125,7 @@ const strayEmptyTextblockCount = (editor: Editor): number => {
   return count
 }
 
-describe('開いたとき（#193 の決裁 5）', () => {
+describe('開いたとき（#193 の決定 5）', () => {
   it('ブロックが無ければ空の段落を 1 つ作って選択する。AST は `body: []` のまま', () => {
     const { store, editor } = mount([])
 
@@ -200,7 +200,7 @@ describe('開いたとき（#193 の決裁 5）', () => {
   })
 })
 
-describe('保存（#193 の決裁 5）', () => {
+describe('保存（#193 の決定 5）', () => {
   it('開いた文書を編集せずに保存しても、書き出す文書は空の文字ブロックを持たない。未保存にもならない', () => {
     const body: BlockNode[] = [
       paragraph('p-1', ''),
@@ -220,7 +220,7 @@ describe('保存（#193 の決裁 5）', () => {
   })
 })
 
-describe('選択が外へ出ると空のブロックは消える（#193 の決裁 1）', () => {
+describe('選択が外へ出ると空のブロックは消える（#193 の決定 1）', () => {
   it('ツールバーの操作（Action の command）では、選択が空のブロックの中に残るので消えない', () => {
     const { store, editor } = mount([paragraph('p-1', 'a')])
     const handle = editors.at(-1)
@@ -279,7 +279,7 @@ describe('選択が外へ出ると空のブロックは消える（#193 の決�
     expect(bodyOf(store)).toEqual([paragraph('p-1', 'a')])
   })
 
-  it('空のブロックを作って消すだけの操作は、Undo の履歴に残らず、未保存にもならない（#193 の決裁 7）', () => {
+  it('空のブロックを作って消すだけの操作は、Undo の履歴に残らず、未保存にもならない（#193 の決定 7）', () => {
     const { store, editor } = mount([paragraph('p-1', 'ab')])
 
     placeCursor(editor, 'ab', 2)
@@ -332,7 +332,7 @@ describe('選択が外へ出ると空のブロックは消える（#193 の決�
   })
 })
 
-describe('atom を選択して Enter（#193 の決裁 4）', () => {
+describe('atom を選択して Enter（#193 の決定 4）', () => {
   it('後ろに空の段落を作って選択を移す。文書の先頭・続けて並んだ atom・文書の末尾でも同じ', () => {
     const rule: BlockNode = { type: 'horizontalRule', id: 'r-1' }
     const secondRule: BlockNode = { type: 'horizontalRule', id: 'r-2' }

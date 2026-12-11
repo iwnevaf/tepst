@@ -44,7 +44,7 @@ export interface FigureUpdate {
   readonly align?: FigureAlign | null
 }
 
-/** 挿入した図の既定の幅（#487 の 4。ユーザー決定 / 2026-12-01 / 会話） */
+/** 挿入した図の既定の幅（#487 の 4。iwnevaf 決定 / 2026-12-01 / 会話） */
 const DEFAULT_FIGURE_WIDTH = '50%'
 
 /** 中央は既定値なので書かない（05 §2） */

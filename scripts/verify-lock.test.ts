@@ -463,7 +463,7 @@ void test('sharedTargetDir: Git の共通ディレクトリの下の専用ディ
   assert.equal(sharedTargetDir(join('/srv', 'repo.git')), join('/srv', 'repo.git', 'tepst-verify-target'))
 })
 
-void test('decideTargetDir: ロックを取ったときだけ共有する。利用者の CARGO_TARGET_DIR と --no-shared-target を優先する', () => {
+void test('decideTargetDir: ロックを取ったときだけ共有する。実行者の CARGO_TARGET_DIR と --no-shared-target を優先する', () => {
   const common = join('/repo', '.git')
   const on = { isLocked: true, noSharedTarget: false }
   assert.equal(decideTargetDir(common, on, {}).dir, join('/repo', '.git', 'tepst-verify-target'))

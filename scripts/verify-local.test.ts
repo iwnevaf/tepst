@@ -333,7 +333,7 @@ void test('emptyChangeLine: 範囲選択で変更が 1 つも無いときだけ�
   assert.equal(emptyChangeLine({ kind: 'full' }, undefined), undefined)
 })
 
-void test('scriptName: pnpm から起動しても、利用者が足した引数を残す（スクリプト自体の引数は重ねない）', () => {
+void test('scriptName: pnpm から起動しても、実行者が足した引数を残す（スクリプト自体の引数は重ねない）', () => {
   assert.equal(
     scriptName(['--scope', 'full', '--only', 'contract', '--allow-partial'], 'verify:local'),
     'pnpm verify:local --scope full --only contract --allow-partial',

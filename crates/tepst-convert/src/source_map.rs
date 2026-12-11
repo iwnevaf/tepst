@@ -10,7 +10,7 @@ use std::ops::Range;
 /// ソースマップに記録したブロックの種類。診断の範囲を TS に渡せるかを決めるのに使う（03 §2.2）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SourceMapBlockKind {
-    /// `RawTypst` のブロック。出力は利用者が書いた `src` そのものなので、出力の中の位置が `src` の中の位置になる。
+    /// `RawTypst` のブロック。出力はユーザーが書いた `src` そのものなので、出力の中の位置が `src` の中の位置になる。
     RawTypst,
     /// そのほかのブロック。出力はエスケープや関数の呼び出しを含み、出力の中の位置は文書の中の位置にならない。
     Other,

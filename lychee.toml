@@ -10,4 +10,6 @@ exclude_path = ['(^|[\\/])node_modules[\\/]', '(^|[\\/])target[\\/]', '(^|[\\/])
 # publish/ の下のファイルは公開ツリーの直下に写す（scripts/publish-tree.ts）。そのリンクは、写した先の位置（リポジトリの直下）で解決して検査する（#566）
 # (.+) は最長一致なので、チェックアウト先のパスの途中に publish という名前のディレクトリがあると、publish/ の外のリンクも読み替わる。
 # そのときは存在しない場所を指してリンク切れとして出る（見逃すのではなく、誤って失敗する）ので、そうなったら別の場所にチェックアウトする
-remap = ['^file://(.+)/publish/ file://$1/']
+# 例外は publish/media/（README の画像と見本の文書。公開ツリーでは media/ になる）で、開発リポジトリの直下には無いので、
+# 読み替えずに publish/media/ を指したままにする。先に書いた行が優先する
+remap = ['^file://(.+)/publish/media/ file://$1/publish/media/', '^file://(.+)/publish/ file://$1/']

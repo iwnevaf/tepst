@@ -32,7 +32,7 @@ export interface Workspace {
 
 /**
  * Tauri 層（apps/tauri/src-tauri）の crate 名。Linux では GTK の開発ライブラリが要るので、workspace の
- * `clippy`・`test-rust` から外し、別の工程（`tauri`）で Windows 向けに検証する（07 §3.1。ユーザー決定 / 2026-11-12 / 会話、#222）
+ * `clippy`・`test-rust` から外し、別の工程（`tauri`）で Windows 向けに検証する（07 §3.1。iwnevaf 決定 / 2026-11-12 / 会話、#222）
  */
 export const TAURI_CRATE = 'tepst-tauri'
 

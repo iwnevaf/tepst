@@ -660,11 +660,17 @@ impl DocumentFiles {
     /// 置き場の画像を、エディタに表示するために読む（#490）。中身と、中身で判定したメディアタイプを返す。
     #[napi]
     #[must_use]
-    pub fn read_asset(&self, store: String, id: String) -> AsyncTask<ReadAssetTask> {
+    pub fn read_asset(
+        &self,
+        store: String,
+        id: String,
+        max_edge: Option<u32>,
+    ) -> AsyncTask<ReadAssetTask> {
         AsyncTask::new(ReadAssetTask {
             files: Arc::clone(&self.files),
             store,
             id,
+            max_edge,
         })
     }
 
@@ -986,6 +992,7 @@ pub struct ReadAssetTask {
     files: Arc<tepst_native::DocumentFiles>,
     store: String,
     id: String,
+    max_edge: Option<u32>,
 }
 
 impl Task for ReadAssetTask {
@@ -994,9 +1001,13 @@ impl Task for ReadAssetTask {
 
     fn compute(&mut self) -> Result<Self::Output> {
         catch_panic(|| {
-            self.files
-                .read_asset(&self.store, &self.id)
-                .map_err(|error| to_napi_error(&error))
+            let image = match self.max_edge {
+                Some(max_edge) => self
+                    .files
+                    .read_editor_asset(&self.store, &self.id, max_edge),
+                None => self.files.read_asset(&self.store, &self.id),
+            };
+            image.map_err(|error| to_napi_error(&error))
         })
     }
 

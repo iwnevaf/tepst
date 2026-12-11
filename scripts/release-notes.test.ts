@@ -22,7 +22,7 @@ void test('releaseNotes: 正式版にはアルファ版の注意を書かない'
   assert.ok(!isAlpha('1.0.0'))
 })
 
-void test('releaseNotes: 配布物・SmartScreen・ダウングレード・FUSE 2 の注意を書く（07 §4）', () => {
+void test('releaseNotes: 配布物・SmartScreen・ダウングレード・FUSE 2・サンドボックスの注意を書く（07 §4）', () => {
   const notes = releaseNotes('1.0.0-alpha.1')
   for (const text of [
     '.msi',
@@ -32,6 +32,7 @@ void test('releaseNotes: 配布物・SmartScreen・ダウングレード・FUSE 
     '詳細情報',
     '古い版へ置き換わることがあります',
     'FUSE 2',
+    'サンドボックスを無効にして起動します',
   ]) {
     assert.ok(notes.includes(text), text)
   }

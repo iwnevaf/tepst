@@ -22,7 +22,7 @@ const DEFAULT_TEMPLATE: &str = include_str!("template/default.typ");
 /// 既定のテンプレートの名前。
 const DEFAULT_TEMPLATE_NAME: &str = "default";
 
-/// 数式のフォント（Q-05。ユーザー決定 / 2026-11-02 / 会話、#5）。同梱フォントの XITS Math の Regular である。
+/// 数式のフォント（Q-05。iwnevaf 決定 / 2026-11-02 / 会話、#5）。同梱フォントの XITS Math の Regular である。
 ///
 /// Typst の組み込みの規則（`math.equation` の `text.font` は `New Computer Modern Math`）の代わりに書く
 /// （[`math_font_rule_into`]）。
@@ -377,7 +377,7 @@ pub fn font_rules(fonts: &[String], availability: &FontAvailability) -> String {
 /// `fonts` のうち無いもので、警告にするもの（`fonts` の順、重複なし）。
 ///
 /// 既定のフォント（[`DEFAULT_TEXT_FONTS`]）は警告にしない。既定のフォントが無いのは、文書の指定の誤りではなく
-/// 実行環境の都合（同梱フォントを受け取るまでの Web 版。#123）で、利用者が直せないためである。そのときも並びから
+/// 実行環境の都合（同梱フォントを受け取るまでの Web 版。#123）で、ユーザーが直せないためである。そのときも並びから
 /// 除いて、あるフォント（無ければ Typst の既定のフォント）で組む（[`resolve_fonts`]）。デスクトップでは、同梱
 /// フォントの読み込みが既定のフォントの欠けを誤りにする（`tepst-native` の `load_fonts`）。
 pub(crate) fn missing_fonts<'a>(

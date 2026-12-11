@@ -31,7 +31,13 @@ interface TestEditor {
     readonly insertContentAt: (position: number, value: string) => boolean
   }
   readonly state: { readonly selection: { readonly from: number; readonly to: number } }
-  readonly view: { readonly dom: HTMLElement }
+  readonly view: {
+    readonly dom: HTMLElement
+    readonly posAtCoords: (coords: {
+      readonly left: number
+      readonly top: number
+    }) => { readonly pos: number; readonly inside: number } | null
+  }
 }
 
 const isTestEditor = (value: unknown): value is TestEditor =>
@@ -1217,5 +1223,108 @@ describe('確定での句読点の移動（04 §4.4・ADR-0011 の決定 7）', 
       src: 'y_1',
       syntax: 'typst',
     })
+  })
+})
+
+// 確定・取り消しの後のキャレット（04 §4.4。iwnevaf 決定 / 2026-12-11 / 会話、#639）。
+// 文書は `a`・式（位置 2）・`b`・式（位置 4。段落の末尾）
+describe('確定後のキャレット（#639）', () => {
+  const deferred = () => {
+    let resolve: (result: MathCheckResult) => void = () => {}
+    const promise = new Promise<MathCheckResult>((resolvePromise) => {
+      resolve = resolvePromise
+    })
+    return { promise, resolve }
+  }
+
+  it.each([
+    { name: '編集して確定', id: 'math.commit', isEdited: true },
+    { name: '編集せずに確定', id: 'math.commit', isEdited: false },
+    { name: '取り消し', id: 'math.cancel', isEdited: true },
+  ] as const)('キーボードの $name で、キャレットを式の後ろへ移してフォーカスを戻す', async ({ id, isEdited }) => {
+    const { app, editor, checkMath, openMathAt } = await createFixture()
+    checkMath.mockResolvedValue(VALID)
+
+    openMathAt(2)
+    if (isEdited) await app.run('math.edit', { src: 'x^2', syntax: 'latex-gui' }, false)
+    await app.run(id)
+    expect(app.state.getSnapshot().mathEditing).toBeNull()
+    expect(document.activeElement?.classList.contains('ProseMirror')).toBe(true)
+    expect(editor.state.selection).toMatchObject({ from: 3, to: 3 })
+  })
+
+  it('段落の末尾の式では、段落の末尾へ移す', async () => {
+    const { app, editor, checkMath, openMathAt } = await createFixture()
+    checkMath.mockResolvedValue(VALID)
+
+    openMathAt(4)
+    await app.run('math.edit', { src: 'y^2', syntax: 'typst' }, false)
+    await app.run('math.commit')
+    expect(editor.state.selection).toMatchObject({ from: 5, to: 5 })
+  })
+
+  it('本文のクリックでの確定（editor-focus）は、クリックした場所を保つ', async () => {
+    const { app, editor, checkMath, openMathAt } = await createFixture()
+    checkMath.mockResolvedValue(VALID)
+
+    openMathAt(2)
+    await app.run('math.edit', { src: 'x^2', syntax: 'latex-gui' }, false)
+    await settle()
+    editor.commands.setTextSelection(1)
+    await app.run('math.commit', 'editor-focus')
+    expect(app.state.getSnapshot().mathEditing).toBeNull()
+    expect(editor.state.selection).toMatchObject({ from: 1, to: 1 })
+  })
+
+  it('本文のクリックの mousedown の中の確定（editor-focus）は、式が選ばれたままでもクリックした場所へ置く', async () => {
+    const { app, editor, checkMath, openMathAt, savedChildren } = await createFixture()
+    checkMath.mockResolvedValue(VALID)
+
+    openMathAt(2)
+    await app.run('math.edit', { src: 'x^2', syntax: 'latex-gui' }, false)
+    await settle()
+    // happy-dom には配置が無いので、クリックの座標が指す位置（`a` の前）を差し替える
+    vi.spyOn(editor.view, 'posAtCoords').mockReturnValue({ pos: 1, inside: -1 })
+    editor.view.dom.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, detail: 1 }))
+    await app.run('math.commit', 'editor-focus')
+    window.document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+    expect(app.state.getSnapshot().mathEditing).toBeNull()
+    expect(await savedChildren()).toMatchObject([{ text: 'a' }, { src: 'x^2' }, { text: 'b' }, { src: 'y' }])
+    expect(editor.state.selection).toMatchObject({ from: 1, to: 1 })
+  })
+
+  it.each([
+    { name: '編集して', isEdited: true },
+    { name: '編集せずに', isEdited: false },
+  ])('Shift+Tab などキーボードで本文へ戻った確定（editor-focus）は、$name も式の後ろへ移す', async ({ isEdited }) => {
+    const { app, editor, checkMath, openMathAt } = await createFixture()
+    checkMath.mockResolvedValue(VALID)
+
+    openMathAt(2)
+    if (isEdited) await app.run('math.edit', { src: 'x^2', syntax: 'latex-gui' }, false)
+    await settle()
+    // 押下の記録が残っていても、キー入力で消える（HTML5 のドラッグなど mouseup が来ない経路。#639 のレビュー）
+    editor.view.dom.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, detail: 1 }))
+    window.document.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Tab', shiftKey: true }))
+    await app.run('math.commit', 'editor-focus')
+    expect(app.state.getSnapshot().mathEditing).toBeNull()
+    expect(editor.state.selection).toMatchObject({ from: 3, to: 3 })
+  })
+
+  it('検査を待つ間にユーザーがカーソルを動かしたら、確定の後もその位置を保つ', async () => {
+    const { app, editor, checkMath, openMathAt, savedChildren } = await createFixture()
+    const response = deferred()
+    checkMath.mockReturnValue(response.promise)
+
+    openMathAt(2)
+    await app.run('math.edit', { src: 'x^2,', syntax: 'latex-gui' }, false)
+    const committing = app.run('math.commit')
+    await settle()
+    editor.commands.setTextSelection(1)
+
+    response.resolve(VALID)
+    await committing
+    expect(await savedChildren()).toEqual(MOVED_CHILDREN)
+    expect(editor.state.selection).toMatchObject({ from: 1, to: 1 })
   })
 })

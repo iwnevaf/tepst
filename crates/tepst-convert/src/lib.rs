@@ -27,7 +27,9 @@ use tepst_model::{Document, TepstError};
 
 use crate::emit::{Context, Emit};
 pub use crate::math::{MathError, MathErrorKind, TypstMath, convert_math};
-pub use crate::math_document::{MathDocument, check_math_style, math_document};
+pub use crate::math_document::{
+    DISPLAY_BASELINE_MARKER, MathDocument, check_math_style, math_document,
+};
 pub use crate::preamble::{
     FontAvailability, MATH_FONT, NUMBERING_SYMBOLS, PAPER_NAMES, font_rules, referenced_fonts,
 };
@@ -567,7 +569,7 @@ mod tests {
                 children: vec![],
             }],
         )]);
-        // 扱いは #166 で決裁待ち。今はエラーにし、含むブロックの id を付ける
+        // 扱いは #166 で決定待ち。今はエラーにし、含むブロックの id を付ける
         let Err(TepstError::InvalidDocument { message }) =
             convert(&doc, &ConvertOptions::default())
         else {

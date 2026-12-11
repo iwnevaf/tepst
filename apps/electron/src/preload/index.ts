@@ -50,7 +50,7 @@ const api: TepstElectronApi = {
     createAssetStore: () => invoke(IPC_CHANNELS.platformCreateAssetStore),
     pickImage: (store) => invoke(IPC_CHANNELS.platformPickImage, store),
     importImage: (store, data) => invoke(IPC_CHANNELS.platformImportImage, store, data),
-    readAsset: (store, id) => invoke(IPC_CHANNELS.platformReadAsset, store, id),
+    readAsset: (store, id, maxEdge) => invoke(IPC_CHANNELS.platformReadAsset, store, id, maxEdge),
     listAssets: (store) => invoke(IPC_CHANNELS.platformListAssets, store),
     setAssetsExcluded: (store, ids, isExcluded) =>
       invoke(IPC_CHANNELS.platformSetAssetsExcluded, store, ids, isExcluded),
@@ -79,6 +79,7 @@ const api: TepstElectronApi = {
       }
     },
     requestClose: () => invoke(IPC_CHANNELS.platformRequestClose),
+    isSandboxDisabled: () => invoke(IPC_CHANNELS.platformIsSandboxDisabled),
     setCloseGuard: (isEnabled) => invoke(IPC_CHANNELS.platformSetCloseGuard, isEnabled),
     confirmClose: () => invoke(IPC_CHANNELS.platformConfirmClose),
     onBeforeClose: (listener) => {

@@ -11,4 +11,5 @@
 *.woff2 binary
 *.wasm binary
 *.pdf binary
+*.tepst binary
 *.node binary

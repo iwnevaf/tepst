@@ -1,7 +1,7 @@
 {
   "name": "@tepst/app-electron",
   "productName": "Tepst",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-alpha.1",
   "private": true,
   "description": "Linux 版（Electron）。エンジンは main プロセスの napi-rs アドオンで動く",
   "license": "MIT",

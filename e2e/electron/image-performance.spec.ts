@@ -7,7 +7,7 @@ import { expect, test } from './fixtures'
 
 import type { ElectronApplication, Page } from '@playwright/test'
 
-// 大きな画像での軽快さ（#495 の手順 7。ユーザー決定 / 2026-12-01 / 会話、#486 の 3）。結果は 03 §6.7 に書く。
+// 大きな画像での軽快さ（#495 の手順 7。iwnevaf 決定 / 2026-12-01 / 会話、#486 の 3）。結果は 03 §6.7 に書く。
 // 画像は #490 の計測（asset-url.spec.ts）と同じ作り方の、約 2,000 万画素の JPEG を実行時に作る。
 
 const editorSelector = '.ProseMirror[contenteditable="true"]'
@@ -27,6 +27,8 @@ interface Measured {
   readonly longTaskCount: number
   /** 図の要素（画像の読み込み前）が本文に現れるまで。`figures` のときだけ */
   readonly figureElementMs?: number
+  /** 対象の図の要素が現れてから、画像を描画したフレームまで */
+  readonly figureImageMs?: number
 }
 
 interface PhotoWindow {
@@ -73,7 +75,11 @@ const measure = async (
               return loaded.length >= until.count
             }
             const check = (): void => {
-              if (figureElementMs === undefined && document.querySelector('.tepst-figure') !== null) {
+              if (
+                until.kind === 'figures' &&
+                figureElementMs === undefined &&
+                document.querySelectorAll('.tepst-figure').length >= until.count
+              ) {
                 figureElementMs = performance.now() - start
               }
               const isFinished = isDone()
@@ -94,7 +100,9 @@ const measure = async (
                           elapsedMs: end - start,
                           longestTaskMs: Math.max(0, ...inRange.map((task) => task.duration)),
                           longTaskCount: inRange.length,
-                          ...(until.kind === 'figures' && figureElementMs !== undefined ? { figureElementMs } : {}),
+                          ...(figureElementMs === undefined
+                            ? {}
+                            : { figureElementMs, figureImageMs: end - start - figureElementMs }),
                         }
                       : null,
                   )
@@ -138,6 +146,14 @@ const summarizeRuns = (runs: readonly Measured[]) => ({
   elapsed: summarize(runs.map((run) => run.elapsedMs)),
   longestTaskMs: Math.max(...runs.map((run) => run.longestTaskMs)),
 })
+
+const summarizeFigureImages = (runs: readonly Measured[]) =>
+  summarize(
+    runs.map((run) => {
+      if (run.figureImageMs === undefined) throw new Error('図が現れてからの時間がありません')
+      return run.figureImageMs
+    }),
+  )
 
 /**
  * 原因を分けるための計測。`run` の間（と、その後の 2 フレーム）の最長の Long Task と時間を測る。
@@ -437,13 +453,40 @@ test.describe('大きな画像での軽快さ', () => {
       }
     })
 
+    // 計測の外で、すべての図について SVG に入った JPEG の長辺を確かめる。
+    // SVG の自然寸法は元の画像と同じなので、img.naturalWidth では縮小の有無は分からない。
+    const editorImageEdges = await editor.locator('.tepst-figure__image').evaluateAll(async (images) => {
+      const edges: number[] = []
+      for (const [index, image] of images.entries()) {
+        if (!(image instanceof HTMLImageElement)) throw new Error('画像の要素がありません')
+        const response = await fetch(image.src)
+        if (response.headers.get('content-type') !== 'image/svg+xml') {
+          throw new Error(`図 ${String(index + 1)} にエディタの縮小画像がありません`)
+        }
+        const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml')
+        const source = svg.querySelector('image')?.getAttributeNS('http://www.w3.org/1999/xlink', 'href')
+        if (source === null || source === undefined) throw new Error(`図 ${String(index + 1)} に JPEG がありません`)
+        const jpeg = await fetch(source)
+        const pixels = await createImageBitmap(await jpeg.blob())
+        edges.push(Math.max(pixels.width, pixels.height))
+        pixels.close()
+      }
+      return edges
+    })
+    const expectedEdge = Number(process.env.TEPST_EDITOR_IMAGE_MAX_EDGE ?? '1024')
+    expect(editorImageEdges).toEqual(Array.from({ length: photoCount }, () => expectedEdge))
+
     const results = {
+      editorImageEdges,
       causes,
       photoBytes: { min: Math.min(...photoBytes), max: Math.max(...photoBytes) },
       insertByPicking: summarizeRuns(pick),
       insertByPasting: summarizeRuns(paste),
+      insertByPickingImageMs: summarizeFigureImages(pick),
+      insertByPastingImageMs: summarizeFigureImages(paste),
       openFirstImage: summarizeRuns(open),
       openFigureElementMs: summarize(open.map((run) => run.figureElementMs ?? Number.NaN)),
+      openFirstImageMs: summarizeFigureImages(open),
       scrollAllImages: summarizeRuns(scroll),
       scrollLoadedImages: summarizeRuns(scrollAgain),
       memoryMb: memoryRuns.map(({ before, after }) => ({

@@ -1,7 +1,7 @@
 // 初版: Claude Code / Opus 5.5 / 2026-12-06 (#563)
 // 全部の検証（pnpm verify:full）が通ったコミットに、要約の全文（検証の証跡を含む）をメッセージにした注釈付きタグ
 // verified/<YYYY-MM-DD> を付ける（pnpm verify:tag）。ADR-0012 の D5、ADR-0013 の D8・D11、docs/08_testing.md §5.3・§5.6。
-// タグは push しない（push はユーザーか、ユーザーが指示したエージェントが行う）。
+// タグは push しない（push は iwnevaf か、iwnevaf が指示したエージェントが行う）。
 // 終了コード: 0 = タグを付けた（--dry-run なら条件を満たす）、1 = 条件を満たさない、2 = 使い方の誤り、3 = 予期しないエラー。
 
 import { spawnSync } from 'node:child_process'
@@ -191,7 +191,7 @@ export const main = (argv: readonly string[], now: Date = new Date()): number =>
     [
       `verify:tag: OK。タグ ${name} を ${short(evidence.head)} に付けた（push はしていない）`,
       `- 照合: git cat-file tag ${name} | sed '1,/^$/d' | pnpm verify:check --require-full --head ${evidence.head}`,
-      `- push（ユーザーか、ユーザーが指示したエージェントが行う）: git push origin ${name}`,
+      `- push（iwnevaf か、iwnevaf が指示したエージェントが行う）: git push origin ${name}`,
     ].join('\n'),
   )
   return 0

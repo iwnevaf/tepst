@@ -577,13 +577,41 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
     notify({ id: ++notificationId, severity: 'error', kind: 'operationFailed', operation, errorCode })
   }
 
+  const updateAbort = new AbortController()
+  const checkForAppUpdate = async (): Promise<void> => {
+    if (platform.kind === 'web' || platform.checkForAppUpdate === undefined) return
+    try {
+      const signal = AbortSignal.any([updateAbort.signal, AbortSignal.timeout(5000)])
+      const newVersion = await platform.checkForAppUpdate(version, signal)
+      if (newVersion !== null && !signal.aborted) {
+        notify({ id: ++notificationId, severity: 'info', kind: 'appUpdateAvailable', version: newVersion })
+      }
+    } catch {
+      // オフラインや取得の失敗でも、起動と編集を続ける。
+    }
+  }
+
+  const checkSandbox = async (): Promise<void> => {
+    if (platform.isSandboxDisabled === undefined) return
+    try {
+      if ((await platform.isSandboxDisabled()) && !isDisposed) {
+        notify({ id: ++notificationId, severity: 'warning', kind: 'sandboxDisabled' })
+      }
+    } catch {
+      // 確かめられなくても、起動と編集を続ける。
+    }
+  }
+
   const resetPdfState = (shouldKeepOpenFailure = false): void => {
     pdfDocumentGeneration += 1
     const current = store.getSnapshot()
     // 関連付けの次の文書を開いても、前の文書の読み込み失敗を通知に残す。
-    const notifications = shouldKeepOpenFailure
-      ? current.notifications.filter((item) => item.kind === 'operationFailed' && item.operation === 'open')
-      : []
+    const notifications = current.notifications.filter(
+      (item) =>
+        item.kind === 'appUpdateAvailable' ||
+        item.kind === 'sandboxDisabled' ||
+        (shouldKeepOpenFailure && item.kind === 'operationFailed' && item.operation === 'open'),
+    )
     store.setState({ ...current, pdfExport: { status: 'idle' }, pdfDiagnostics: null, notifications })
   }
 
@@ -923,13 +951,21 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
    * 末尾の句読点は、式に誤りが無いと分かっているときだけ式の外へ移す（ADR-0011 の決定 7）。`shouldMove` を渡さなければ、
    * その時点で分かっている検査の結果を使い、待たない（`math.commit` のほかの確定。結果がまだ無ければ移さない）。
    * `math.commit` が検査の結果を待っている間は、ほかの確定を受け付けない。
+   * `shouldPreserveSelection` が `false`（`math.commit` のキーボードでの確定）なら、式がまだ選ばれているときだけ、キャレットを式の後ろ
+   * （直後の句読点の後ろ）へ移す。検査を待つ間にユーザーが選択を動かしていれば、それを保つ（04 §4.4。#639）。
+   * `shouldPlaceAtClick` は本文のクリックでの確定で、選択を保ち、文書を替えたらクリックした位置にキャレットを置く。
    * 実際に更新して Undo の段を作ったなら `'updated'`、編集せずに閉じたなら `'closed'`、
    * 編集しても文書が変わらなかった（または対象が無効だった）なら `'unchanged'`、閉じられなかったなら `'blocked'` を返す
    */
   const commitMathEditing = ({
     shouldMove,
     shouldPreserveSelection = true,
-  }: { shouldMove?: boolean | undefined; shouldPreserveSelection?: boolean } = {}): MathCommitOutcome => {
+    shouldPlaceAtClick = false,
+  }: {
+    shouldMove?: boolean | undefined
+    shouldPreserveSelection?: boolean
+    shouldPlaceAtClick?: boolean
+  } = {}): MathCommitOutcome => {
     const editing = store.getSnapshot().mathEditing
     if (editing === null) return 'closed'
     if (editing.isCommitting || mountedEditor?.isComposing() === true) return 'blocked'
@@ -937,11 +973,16 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
     const shouldMovePunctuation =
       editing.isEdited && (shouldMove ?? mathChecks.peek(value, trailingPunctuation()) === true)
     closeMathEditing()
+    const result: MathUpdateResult | undefined = editing.isEdited
+      ? mountedEditor?.updateMath(editing.target, value, {
+          shouldMoveTrailingPunctuation: shouldMovePunctuation,
+          shouldPreserveSelection,
+          shouldPlaceAtClick,
+        })
+      : undefined
+    // 文書が変わらなかった確定でも、式が選ばれたままなら後ろへ出る（更新したときは `updateMath` が同じ段で移している）
+    if (!shouldPreserveSelection) mountedEditor?.placeCaretAfterMath(editing.target)
     if (!editing.isEdited) return 'closed'
-    const result: MathUpdateResult | undefined = mountedEditor?.updateMath(editing.target, value, {
-      shouldMoveTrailingPunctuation: shouldMovePunctuation,
-      shouldPreserveSelection,
-    })
     return result === 'updated' ? 'updated' : 'unchanged'
   }
 
@@ -953,6 +994,9 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
   const commitMathEditingAfterCheck = async (source?: 'editor-focus'): Promise<void> => {
     const editing = store.getSnapshot().mathEditing
     if (editing === null || editing.isCommitting) return
+    // 本文へのフォーカスでの確定は、クリックならクリックした場所を保ち、Tab などキーボードなら明示的な確定と同じく
+    // 式の後ろへ出る（04 §4.4。iwnevaf 決定 / 2026-12-11 / 会話、#639）。クリックかどうかは、待つ前に読む
+    const isClick = source === 'editor-focus' && mountedEditor?.isPointerPressed() === true
     let shouldMove: boolean | undefined
     if (editing.isEdited) {
       const value = committedValue(editing.value)
@@ -966,10 +1010,9 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
         shouldMove = isValid
       }
     }
-    const shouldPreserveSelection = source === 'editor-focus'
-    commitMathEditing({ shouldMove, shouldPreserveSelection })
-    // 本文からの確定では、検査を待つ間に利用者が移したフォーカスも保つ。
-    if (!shouldPreserveSelection) focusEditor()
+    commitMathEditing({ shouldMove, shouldPreserveSelection: isClick, shouldPlaceAtClick: isClick })
+    // 本文からの確定では、検査を待つ間にユーザーが移したフォーカスも保つ。
+    if (source !== 'editor-focus') focusEditor()
   }
 
   /** RawTypst の編集を開く */
@@ -1492,7 +1535,7 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
   ): Promise<Uint8Array<ArrayBuffer>> => {
     // 出力前の check はキューの外で必ず受け取り、裏の組版の世代を進めない（03 §3）。
     // 別セッションなので、編集中の文書や裏の組版の結果とも混ざらない。
-    // 文書の置き場があれば、その画像を読む（ユーザー決定 / 2026-11-18 / #268、2026-12-01 / #486）
+    // 文書の置き場があれば、その画像を読む（iwnevaf 決定 / 2026-11-18 / #268、2026-12-01 / #486）
     const session = await engine.open(assets === null ? {} : { assets })
     try {
       const result = await session.check(document, { generation: 0 })
@@ -1988,7 +2031,10 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
       labelKey: 'menu.math.cancel',
       canRun: () => store.getSnapshot().mathEditing !== null && !isMathCommitting(),
       execute: () => {
+        const target = store.getSnapshot().mathEditing?.target
         closeMathEditing()
+        // 確定と同じく、式が選ばれたままなら後ろへ出る（続けて打った字で式を置き換えない。#639）
+        if (target !== undefined) mountedEditor?.placeCaretAfterMath(target)
         focusEditor()
         return Promise.resolve()
       },
@@ -2440,6 +2486,7 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
     loadThirdPartyLicenses,
     dispose: async () => {
       isDisposed = true
+      updateAbort.abort()
       mathPreview.stop()
       unsubscribeBeforeClose()
       unsubscribeAssociatedState?.()
@@ -2462,5 +2509,7 @@ export const createAppApi = (platform: PlatformApi, engine: EngineApi, options: 
   const unsubscribeNativeMenu = nativeMenu?.subscribe((id) => {
     if (lastNativeMenu !== undefined) void app.selectMenuItem(id)
   })
+  void checkSandbox()
+  void checkForAppUpdate()
   return app
 }

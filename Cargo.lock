@@ -6108,7 +6108,7 @@ dependencies = [
 
 [[package]]
 name = "tepst-convert"
-version = "1.0.0-alpha.0"
+version = "1.0.0-alpha.1"
 dependencies = [
  "insta",
  "mitex-parser",
@@ -6121,7 +6121,7 @@ dependencies = [
 
 [[package]]
 name = "tepst-model"
-version = "1.0.0-alpha.0"
+version = "1.0.0-alpha.1"
 dependencies = [
  "jsonschema",
  "schemars 1.2.3",
@@ -6133,7 +6133,7 @@ dependencies = [
 
 [[package]]
 name = "tepst-napi"
-version = "1.0.0-alpha.0"
+version = "1.0.0-alpha.1"
 dependencies = [
  "napi",
  "napi-build",
@@ -6146,7 +6146,7 @@ dependencies = [
 
 [[package]]
 name = "tepst-native"
-version = "1.0.0-alpha.0"
+version = "1.0.0-alpha.1"
 dependencies = [
  "flate2",
  "getrandom 0.4.3",
@@ -6164,7 +6164,7 @@ dependencies = [
 
 [[package]]
 name = "tepst-render"
-version = "1.0.0-alpha.0"
+version = "1.0.0-alpha.1"
 dependencies = [
  "base64 0.22.1",
  "criterion",
@@ -6185,7 +6185,7 @@ dependencies = [
 
 [[package]]
 name = "tepst-tauri"
-version = "1.0.0-alpha.0"
+version = "1.0.0-alpha.1"
 dependencies = [
  "muda",
  "percent-encoding",
@@ -6204,7 +6204,7 @@ dependencies = [
 
 [[package]]
 name = "tepst-wasm"
-version = "1.0.0-alpha.0"
+version = "1.0.0-alpha.1"
 dependencies = [
  "js-sys",
  "serde",

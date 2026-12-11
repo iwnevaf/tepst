@@ -502,3 +502,165 @@ describe('updateMath の句読点の移動', () => {
     expect(store.getSnapshot().canUndo).toBe(true)
   })
 })
+
+// 確定・取り消しの後のキャレット（04 §4.4 の「確定後のキャレット」。iwnevaf 決定 / 2026-12-11 / 会話、#639）
+describe('確定後のキャレット', () => {
+  const inline = { type: 'math', id: 'm-1', src: 'x = 1', syntax: 'typst' } as const
+
+  it.each([
+    { name: '別行数式', math: display },
+    { name: 'インラインの数式', math: inline },
+  ])(
+    '$name: 確定でキャレットを式の後ろへ移し、続けて打った字は式の後ろに入る。確定は Undo の 1 段で、Redo は式の後ろに戻る',
+    ({ math }) => {
+      const document = withMath([{ type: 'text', text: ' b' }], math)
+      const { editor, handle, store, onMathOpen } = mount(document)
+      const opened = openMath(editor, onMathOpen)
+
+      expect(handle.updateMath(opened.target, { src: 'y', syntax: 'typst' })).toBe('updated')
+      expect(editor.state.selection).toBeInstanceOf(TextSelection)
+      expect(editor.state.selection).toMatchObject({ from: 3, to: 3 })
+      editor.view.dispatch(editor.state.tr.insertText('追'))
+      expect(editor.state.doc.nodeAt(2)).toMatchObject({ type: { name: 'math' }, attrs: { src: 'y' } })
+      expect(editor.state.doc.textBetween(3, 6)).toBe('追 b')
+
+      store.flush()
+      // 1 回目の Undo は打った字だけを戻し、確定は残る。2 回目で確定の前に戻る（確定とキャレットの移動は 1 つの段）
+      expect(handle.runCommand('undo')).toBe(true)
+      expect(editor.state.doc.nodeAt(2)).toMatchObject({ attrs: { src: 'y' } })
+      expect(editor.state.doc.textBetween(3, 5)).toBe(' b')
+      expect(handle.runCommand('undo')).toBe(true)
+      expect(store.getSnapshot().document).toEqual(document)
+      // Undo は確定の前の選択（式を選んだ範囲）に戻す（04 §4.2 の「Undo/Redo の後の選択範囲」）
+      expect(editor.state.selection).toMatchObject({ from: 2, to: 3 })
+      // Redo は確定の後の選択（式の後ろ）に戻す
+      expect(handle.runCommand('redo')).toBe(true)
+      expect(editor.state.doc.nodeAt(2)).toMatchObject({ attrs: { src: 'y' } })
+      expect(editor.state.selection).toBeInstanceOf(TextSelection)
+      expect(editor.state.selection).toMatchObject({ from: 3, to: 3 })
+    },
+  )
+
+  it.each([
+    { name: '別行数式', math: display },
+    { name: 'インラインの数式', math: inline },
+  ])('$name: 式の直後に句読点があれば、その後ろへ移す', ({ math }) => {
+    const { editor, handle, onMathOpen } = mount(withMath([{ type: 'text', text: '. b' }], math))
+    const opened = openMath(editor, onMathOpen)
+    expect(handle.updateMath(opened.target, { src: 'y', syntax: 'typst' })).toBe('updated')
+    expect(editor.state.selection).toMatchObject({ from: 4, to: 4 })
+  })
+
+  it('句読点を移す確定の間に選択が替わっていたら、その選択を保つ（確定を待つ間のクリック）', () => {
+    const { editor, handle, store, onMathOpen } = mount(withMath([{ type: 'text', text: ' b' }]))
+    const opened = openMath(editor, onMathOpen)
+    editor.commands.setTextSelection(1)
+    expect(
+      handle.updateMath(opened.target, { src: 'y,', syntax: 'typst' }, { shouldMoveTrailingPunctuation: true }),
+    ).toBe('updated')
+    expect(store.getSnapshot().document.body[0]).toMatchObject({
+      children: [{ text: 'a' }, { src: 'y' }, { text: ', b' }],
+    })
+    expect(editor.state.selection).toMatchObject({ from: 1, to: 1 })
+  })
+
+  it('shouldPreserveSelection なら、式が選ばれていても選択を保つ（本文のクリックでの確定・別の式を開く）', () => {
+    const { editor, handle, onMathOpen } = mount(withMath([{ type: 'text', text: ' b' }]))
+    const opened = openMath(editor, onMathOpen)
+    expect(handle.updateMath(opened.target, { src: 'y', syntax: 'typst' }, { shouldPreserveSelection: true })).toBe(
+      'updated',
+    )
+    expect(editor.state.selection).toBeInstanceOf(NodeSelection)
+  })
+
+  it('本文のクリックの mousedown の中で確定して文書が替わっても、クリックした位置にキャレットを置く', () => {
+    const { editor, handle, onMathOpen } = mount(withMath([{ type: 'text', text: ' bc' }]))
+    const opened = openMath(editor, onMathOpen)
+    // happy-dom には配置が無いので、クリックの座標が指す位置を差し替える（`b` と `c` の間。式の直後に 1 字足した後は 6）
+    const posAtCoords = vi.spyOn(editor.view, 'posAtCoords').mockReturnValue({ pos: 5, inside: 0 })
+    const dom = editor.view.dom
+    dom.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, detail: 1, clientX: 10, clientY: 5 }))
+    expect(
+      handle.updateMath(
+        opened.target,
+        { src: 'y,', syntax: 'typst' },
+        { shouldMoveTrailingPunctuation: true, shouldPreserveSelection: true, shouldPlaceAtClick: true },
+      ),
+    ).toBe('updated')
+    expect(posAtCoords).toHaveBeenCalledWith({ left: 10, top: 5 })
+    expect(editor.state.selection).toBeInstanceOf(TextSelection)
+    expect(editor.state.selection).toMatchObject({ from: 6, to: 6 })
+    window.document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+  })
+
+  it.each([
+    { name: '式（atom）のクリック', inside: 2, down: { button: 0, detail: 1 } },
+    { name: 'Shift を押したクリック', inside: 0, down: { button: 0, detail: 1, shiftKey: true } },
+    { name: '続けてのクリック', inside: 0, down: { button: 0, detail: 2 } },
+    { name: '放した後', inside: 0, down: undefined, release: 'mouseup' },
+    // HTML5 のドラッグでは mouseup が来ない（Chromium）。押下の記録を残さない
+    { name: 'ドラッグを始めた後', inside: 0, down: undefined, release: 'dragstart' },
+    { name: 'ドラッグを終えた後', inside: 0, down: undefined, release: 'dragend' },
+    { name: 'キーを押した後', inside: 0, down: undefined, release: 'keydown' },
+  ])('$name では、確定でクリックの位置へ移さない', ({ inside, down, release }) => {
+    const { editor, handle, onMathOpen } = mount(withMath([{ type: 'text', text: ' bc' }]))
+    const opened = openMath(editor, onMathOpen)
+    vi.spyOn(editor.view, 'posAtCoords').mockReturnValue({ pos: 5, inside })
+    const dom = editor.view.dom
+    dom.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, ...(down ?? { button: 0, detail: 1 }) }))
+    if (release !== undefined) window.document.dispatchEvent(new Event(release, { bubbles: true }))
+    // Shift・続けてのクリック・atom のクリックも、押している間はクリックとして扱う（本文へのフォーカスをキーボードと分ける）
+    expect(handle.isPointerPressed()).toBe(release === undefined)
+    handle.updateMath(
+      opened.target,
+      { src: 'y', syntax: 'typst' },
+      { shouldPreserveSelection: true, shouldPlaceAtClick: true },
+    )
+    expect(editor.state.selection).toBeInstanceOf(NodeSelection)
+    window.document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+  })
+
+  it('クリックの途中でも、shouldPlaceAtClick の無い確定（文書全体の Action など）はクリックの位置へ移さない', () => {
+    const { editor, handle, onMathOpen } = mount(withMath([{ type: 'text', text: ' bc' }]))
+    const opened = openMath(editor, onMathOpen)
+    vi.spyOn(editor.view, 'posAtCoords').mockReturnValue({ pos: 5, inside: 0 })
+    editor.view.dom.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, detail: 1 }))
+    expect(handle.isPointerPressed()).toBe(true)
+    handle.updateMath(opened.target, { src: 'y', syntax: 'typst' }, { shouldPreserveSelection: true })
+    expect(editor.state.selection).toBeInstanceOf(NodeSelection)
+    window.document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+    expect(handle.isPointerPressed()).toBe(false)
+  })
+
+  it('placeCaretAfterMath は、式が選ばれているときだけ後ろ（句読点の後ろ）へ移し、文書と履歴を変えない', () => {
+    const document = withMath([{ type: 'text', text: ', b' }])
+    const { editor, handle, store, onMathOpen } = mount(document)
+    const opened = openMath(editor, onMathOpen)
+
+    expect(handle.placeCaretAfterMath(opened.target)).toBe(true)
+    expect(editor.state.selection).toMatchObject({ from: 4, to: 4 })
+    vi.advanceTimersByTime(1000)
+    expect(store.getSnapshot().document).toEqual(document)
+    expect(store.getSnapshot().canUndo).toBe(false)
+
+    // 選択がほかへ移っていたら動かさない
+    editor.commands.setTextSelection(1)
+    expect(handle.placeCaretAfterMath(opened.target)).toBe(false)
+    expect(editor.state.selection).toMatchObject({ from: 1, to: 1 })
+  })
+
+  it('placeCaretAfterMath は、段落の末尾の式では段落の末尾へ移し、IME の変換中は何もしない', () => {
+    const { editor, handle, onMathOpen } = mount(withMath([]))
+    const opened = openMath(editor, onMathOpen)
+    const dom = editor.view.dom
+    dom.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }))
+    expect(handle.placeCaretAfterMath(opened.target)).toBe(false)
+    expect(editor.state.selection).toBeInstanceOf(NodeSelection)
+    dom.dispatchEvent(new CompositionEvent('compositionend', { data: '' }))
+    vi.advanceTimersByTime(1000)
+
+    expect(handle.placeCaretAfterMath(opened.target)).toBe(true)
+    expect(editor.state.selection).toMatchObject({ from: 3, to: 3 })
+    expect(editor.state.selection.$from.parentOffset).toBe(editor.state.selection.$from.parent.content.size)
+  })
+})

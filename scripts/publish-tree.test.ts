@@ -59,8 +59,8 @@ void test('convertMarkdown: 開発リポジトリの Issue・PR へのリンク�
 void test('convertMarkdown: 閉じていない括弧の中では括弧を重ねない', () => {
   assert.equal(convertMarkdown('（#204）', URL), '（開発リポジトリ#204）')
   assert.equal(
-    convertMarkdown('（ユーザー決定 / 2026-11-11 / #204、ADR-0010）', URL),
-    '（ユーザー決定 / 2026-11-11 / 開発リポジトリ#204、ADR-0010）',
+    convertMarkdown('（iwnevaf 決定 / 2026-11-11 / #204、ADR-0010）', URL),
+    '（iwnevaf 決定 / 2026-11-11 / 開発リポジトリ#204、ADR-0010）',
   )
   assert.equal(convertMarkdown(`（[#7](${URL}/issues/7)）`, URL), '（開発リポジトリ#7）')
   assert.equal(convertMarkdown('（a）#3', URL), '（a）（開発リポジトリ#3）')
@@ -185,4 +185,31 @@ void test('convertMarkdown（#571 のレビュー）: 続きのある URL は変
     ),
     ['本文 [（開発リポジトリ#5）]', '', '[b]: https://example.com'].join('\n'),
   )
+})
+
+void test('convertMarkdown（#576）: 行き先が開発リポジトリでないリンクは、文字の #N を変えない', () => {
+  const kept = [
+    '[PR #112](https://github.com/texmacs/texmacs/pull/112)',
+    '（[Issue #7](https://github.com/example/other/issues/7)、[#8](https://example.com/a "題")）',
+    '[節 #3](04_frontend.md#5-preview) を見る',
+    '![PR #5](https://other.example/img.png)',
+    '[PR #5](https://en.wikipedia.org/wiki/Foo_(bar))',
+  ]
+  for (const line of kept) {
+    assert.equal(convertMarkdown(line, URL), line, line)
+  }
+  // 同じ行の他のリポジトリへのリンクの後の素の #N・開発リポジトリへのリンクは、これまでどおり変える
+  assert.equal(
+    convertMarkdown(`[PR #112](https://github.com/texmacs/texmacs/pull/112) と #12 と [#13](${URL}/issues/13)`, URL),
+    '[PR #112](https://github.com/texmacs/texmacs/pull/112) と （開発リポジトリ#12） と （開発リポジトリ#13）',
+  )
+  // 名前が開発リポジトリの URL で始まる他のリポジトリ（`<repo>-x`）は、開発リポジトリではない
+  assert.equal(convertMarkdown(`[PR #1](${URL}-x/pull/1)`, URL), `[PR #1](${URL}-x/pull/1)`)
+  // インラインコードの中の閉じていない `[` から、コードの外のリンクまで一致を伸ばさない（間の素の #N を変える。#618 のレビュー）
+  assert.equal(
+    convertMarkdown('`a[` #7 [b](rel.md) と #8', URL),
+    '`a[` （開発リポジトリ#7） [b](rel.md) と （開発リポジトリ#8）',
+  )
+  // 開発リポジトリの続きのある URL へのリンクは、従来どおり文字の #N を変える（URL は検査で見つかる）
+  assert.equal(convertMarkdown(`[#34](${URL}/pull/34/files)`, URL), `[（開発リポジトリ#34）](${URL}/pull/34/files)`)
 })

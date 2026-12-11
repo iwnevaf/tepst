@@ -7,6 +7,7 @@ import { canPlaceDisplayMath, readMathAttrs } from './tiptap-math'
 import type { MathMode, MathStyle, MathSyntax, TepstDocument } from '@tepst/platform'
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model'
 import type { EditorState, Selection, Transaction } from '@tiptap/pm/state'
+import type { EditorView } from '@tiptap/pm/view'
 
 const mathTargetBrand: unique symbol = Symbol('mathTarget')
 
@@ -111,6 +112,64 @@ export const createMathTargets = (): MathTargets => {
     },
     clear: (): void => {
       positions.clear()
+    },
+  }
+}
+
+interface PointerPress {
+  /**
+   * 本文で押している主ボタンのクリックが指す、文字の間の位置。押していない・Shift を押している・続けてのクリック・
+   * 式などの atom を押したときは `undefined`（atom のクリックは ProseMirror の `handleClickOn` が扱う）
+   */
+  readonly clickedTextPosition: () => number | undefined
+  /**
+   * 本文でボタンを押している（クリックの途中）か。Shift・続けてのクリック・atom のクリックなど、`clickedTextPosition` が
+   * `undefined` のときも `true`
+   */
+  readonly isPressed: () => boolean
+  readonly destroy: () => void
+}
+
+/**
+ * 本文で押しているクリックを覚える。本文のクリックで数式の編集を確定すると、mousedown のフォーカスの中で文書が替わり、
+ * ProseMirror が DOM の選択を式の選択に書き戻すので、ブラウザが置こうとしたキャレットが失われる（式が選ばれたまま、
+ * 続けて打つと式が消える）。確定のときにクリックの位置を読み、そこへキャレットを置くために使う（04 §4.4。#639）
+ */
+export const trackPointerPress = (view: EditorView): PointerPress => {
+  let pressed: { readonly left: number; readonly top: number; readonly isPlain: boolean } | undefined
+  const onDown = (event: MouseEvent): void => {
+    // Shift・続けてのクリックも押下として覚える（本文へのフォーカスがクリックによるものと分かるように）。
+    // 位置へ置くのは、ただのクリックだけ（Shift の範囲の選択・語の選択は ProseMirror が扱う）
+    pressed = {
+      left: event.clientX,
+      top: event.clientY,
+      isPlain: event.button === 0 && !event.shiftKey && event.detail <= 1,
+    }
+  }
+  const onUp = (): void => {
+    pressed = undefined
+  }
+  const root = view.dom.ownerDocument
+  const win = root.defaultView
+  // ドラッグ（HTML5 のドラッグ）を始めると、Chromium は mouseup を出さない。キー入力・窓のフォーカスの喪失でも、
+  // クリックの途中ではなくなったとみなす（古い押下で、クリックではない確定のキャレットを動かさないため。#639）
+  const releases = ['mouseup', 'dragstart', 'dragend', 'keydown'] as const
+  view.dom.addEventListener('mousedown', onDown)
+  for (const type of releases) root.addEventListener(type, onUp, true)
+  win?.addEventListener('blur', onUp)
+  return {
+    clickedTextPosition: () => {
+      if (pressed?.isPlain !== true) return undefined
+      const found = view.posAtCoords(pressed)
+      if (found === null) return undefined
+      if (found.inside >= 0 && view.state.doc.nodeAt(found.inside)?.isAtom === true) return undefined
+      return found.pos
+    },
+    isPressed: () => pressed !== undefined,
+    destroy: () => {
+      view.dom.removeEventListener('mousedown', onDown)
+      for (const type of releases) root.removeEventListener(type, onUp, true)
+      win?.removeEventListener('blur', onUp)
     },
   }
 }

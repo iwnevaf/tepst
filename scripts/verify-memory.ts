@@ -285,7 +285,7 @@ export interface Limits {
   readonly pnpmConcurrency: number
 }
 
-/** 上限の値と、その出どころ（既定値か、利用者が環境変数で与えたか） */
+/** 上限の値と、その出どころ（既定値か、実行者が環境変数で与えたか） */
 export interface ResolvedLimits {
   readonly limits: Limits
   readonly env: Readonly<Record<string, string>>
@@ -331,7 +331,7 @@ export const parseLimitValue = (raw: string | undefined): number | undefined => 
   return Number.isSafeInteger(value) ? value : undefined
 }
 
-/** 既定値に、利用者が環境変数で与えた値を重ねる。不正な値（parseLimitValue）は無視して既定値を使う */
+/** 既定値に、実行者が環境変数で与えた値を重ねる。不正な値（parseLimitValue）は無視して既定値を使う */
 export const resolveLimits = (defaults: Limits, env: Readonly<Record<string, string | undefined>>): ResolvedLimits => {
   const limits: Record<keyof Limits, number> = { ...defaults }
   const overridden: string[] = []

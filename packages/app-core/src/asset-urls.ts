@@ -42,6 +42,9 @@ interface Entry {
   promise: Promise<string | null>
 }
 
+/** 本文幅の半分で表示する図を高 DPI で描くための暫定値（03 §6.7） */
+const EDITOR_IMAGE_MAX_EDGE = 1024
+
 const NO_URL: AssetUrlLease = {
   url: Promise.resolve(null),
   release: () => undefined,
@@ -90,7 +93,7 @@ export const createAssetUrls = (
   const load = async (id: string, entry: Entry, store: string): Promise<string | null> => {
     let image: AssetImage
     try {
-      image = await platform.readAsset({ id: store }, id)
+      image = await platform.readAsset({ id: store }, id, EDITOR_IMAGE_MAX_EDGE)
     } catch (error: unknown) {
       // 前の文書・返した後の失敗は、借り手に届けない
       if (!isLeased(id, entry)) return discard(id, entry)

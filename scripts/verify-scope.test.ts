@@ -406,7 +406,7 @@ const gitEnv = (): NodeJS.ProcessEnv => ({
   GIT_CONFIG_NOSYSTEM: '1',
 })
 
-/** 一時リポジトリで git を実行する。利用者の設定（署名・フックなど）に左右されないよう、必要な設定を渡す */
+/** 一時リポジトリで git を実行する。実行者の設定（署名・フックなど）に左右されないよう、必要な設定を渡す */
 const gitIn = (cwd: string, ...args: string[]): string => {
   const result = spawnSync(
     'git',

@@ -104,6 +104,14 @@ impl AssetImage {
         Ok(Self { data, format })
     }
 
+    /// エンジンが生成した表示用の SVG。
+    pub(crate) fn editor_svg(data: Vec<u8>) -> Self {
+        Self {
+            data,
+            format: ImageFormat::Svg,
+        }
+    }
+
     /// メディアタイプ（Blob の `type`。[`IMAGE_MEDIA_TYPES`] のどれか）。
     #[must_use]
     pub fn media_type(&self) -> &'static str {

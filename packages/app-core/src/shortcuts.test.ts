@@ -166,7 +166,7 @@ describe('ショートカットの正本（shortcuts.ts）', () => {
     expect(bindings.filter(({ aliases }) => aliases.some(({ shortcut }) => shortcut === 'Mod-Enter'))).toEqual([])
   })
 
-  it('変更可能性（customizable）は利用者が実行できる操作と一致し、文字入力に近いキーと内部 Action は変更不可', () => {
+  it('変更可能性（customizable）はユーザーが実行できる操作と一致し、文字入力に近いキーと内部 Action は変更不可', () => {
     const customizableSet = new Set<ActionId>([...PALETTE_ACTION_IDS, 'view.openCommandPalette'])
     customizableSet.delete('edit.setHardBreak')
 

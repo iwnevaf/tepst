@@ -36,6 +36,7 @@ export const IPC_CHANNELS = {
   platformSetNativeMenu: 'platform:setNativeMenu',
   platformNativeMenuSelected: 'platform:nativeMenuSelected',
   platformRequestClose: 'platform:requestClose',
+  platformIsSandboxDisabled: 'platform:isSandboxDisabled',
   platformSetCloseGuard: 'platform:setCloseGuard',
   platformConfirmClose: 'platform:confirmClose',
   platformBeforeClose: 'platform:beforeClose',
@@ -75,6 +76,7 @@ export interface TepstElectronApi {
     | 'setWindowTitle'
     | 'requestClose'
   > & {
+    isSandboxDisabled(): Promise<boolean>
     openAssociatedFile(): ReturnType<NonNullable<PlatformApi['associatedFiles']>['openNext']>
     onAssociatedFilePending(listener: () => void): Unsubscribe
     setNativeMenu(session: string, menus: readonly NativeMenu[]): Promise<void>

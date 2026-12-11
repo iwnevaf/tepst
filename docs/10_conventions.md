@@ -1,6 +1,6 @@
 # 10. コーディング規約・命名規約・静的解析
 
-- 状態: **承認**（ユーザー決定 / 2026-10-30 / 開発リポジトリ#1）。**決定** と書いた個別の項目は、すべて「ユーザー決定 / 2026-10-30 / 会話」。
+- 状態: **承認**（iwnevaf 決定 / 2026-10-30 / 開発リポジトリ#1）。**決定** と書いた個別の項目は、すべて「iwnevaf 決定 / 2026-10-30 / 会話」。
 
 > 規約は、できるだけ**ツールで機械的に強制する**。人やエージェントが覚えておく必要のある規約を減らすため。§5 の表は、各規約をどのツールで強制するかの対応表でもある。
 
@@ -55,8 +55,9 @@
 | Action | `Action` / `ActionId` | アプリ全体の操作の単位。UI の部品は `AppApi.run(actionId)` で操作を依頼する（ADR-0007） |
 | コマンド（Tiptap） | Tiptap の `commands` | エディタ内の編集操作。Action と区別する |
 | AppApi | `AppApi` | UI の部品からロジックへの唯一の窓口（状態と Action） |
-| 利用者 | — | Tepst を使って文書を作る人。画面・機能・設定の説明ではこの語を使う（ユーザーの指示 / 2026-11-22 / 会話、開発リポジトリ#354） |
-| ユーザー | — | このリポジトリの開発者で、決裁する人（エージェントから見たユーザー）。`ユーザー決定` などの決裁の記録の書式もこの意味である。Tepst の利用者の意味では使わない。OS のアカウントは「OS のアカウント」と書く |
+| ユーザー | — | Tepst を使って文書を作る人。画面・機能・設定の説明ではこの語を使う（経緯は §6）。OS の文脈では「OS のユーザー名」などの用語も使う |
+| iwnevaf | — | このリポジトリの開発者の識別名。運用規則と決定の記録で使う（`iwnevaf 決定 / 日付 / 根拠`。経緯は §6） |
+| 実行者 | — | 検証コマンドを実行する人。コマンドの引数や環境変数を指定する人にも使う（08 §5） |
 | 開発リポジトリ | — | 開発に使う非公開のリポジトリ。Issue・PR・設計書の正本がある。公開する文書では、その Issue・PR を「（開発リポジトリ#N）」と書く（ADR-0013） |
 | 公開リポジトリ | — | ソースのスナップショットと配布物を置く公開のリポジトリ（`iwnevaf/tepst`）。開発リポジトリから公開ツリーを写して作る（ADR-0013） |
 | 公開ツリー | — | 開発リポジトリから、公開するファイルだけを選んで作った形（07 §4.4）。書き方の規約は §6 |
@@ -108,7 +109,7 @@ Rust の標準（RFC 430）に従う。そのうえで次を決める。
 
 ### 3.1 書式・設定
 
-- Prettier: シングルクォート（`singleQuote: true`）、セミコロンなし（`semi: false`）、末尾カンマあり（`trailingComma: "all"`）。**決定**（ユーザーの好み。旧版と同じ）。
+- Prettier: シングルクォート（`singleQuote: true`）、セミコロンなし（`semi: false`）、末尾カンマあり（`trailingComma: "all"`）。**決定**（iwnevaf の好み。旧版と同じ）。
 - 1 行の文字数は 120（`printWidth: 120`）。**決定**。
 - アロー関数の引数は常に括弧で囲む（`(x) => …`。Prettier の `arrowParens: "always"`、既定値）。**決定**。
 - tsconfig: `strict` に加えて `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax` を有効にする。ESM のみ。
@@ -173,7 +174,7 @@ export const toUtf16Range = (text: string, range: ByteRange): Utf16Range => {
 
 | 対象 | 規則 | 例 |
 |---|---|---|
-| JSON のフィールド・enum の値 | camelCase。例外は数式の `syntax` の値で、`latex-gui` はハイフンを使う（ユーザー決定 / 2026-11-02 / 会話、開発リポジトリ#4） | `schemaVersion`, `"bulletList"` |
+| JSON のフィールド・enum の値 | camelCase。例外は数式の `syntax` の値で、`latex-gui` はハイフンを使う（iwnevaf 決定 / 2026-11-02 / 会話、開発リポジトリ#4） | `schemaVersion`, `"bulletList"` |
 | エラーコード | SCREAMING_SNAKE_CASE | `UNSUPPORTED_SCHEMA` |
 | Tauri command | snake_case（`<対象>_<操作>`） | `engine_export_pdf` |
 | Action の ID（メニュー・コマンドパレット・ショートカット・ボタン。ADR-0007） | `<分類>.<操作>`（camelCase） | `file.save`, `insert.inlineMath`, `view.zoomIn` |
@@ -191,10 +192,10 @@ export const toUtf16Range = (text: string, range: ByteRange): Utf16Range => {
 |---|---|---|
 | rustfmt | Rust | 書式（§2.1） |
 | clippy（`[workspace.lints]` で一括設定。`pedantic` 有効） | Rust | 禁止事項（§2.3）。`-D warnings` |
-| cargo-deny（設定は `deny.toml`） | Rust の依存 | ライセンスの許可リスト（MIT / Apache-2.0 / BSD / 0BSD / ISC / Zlib / Unicode。MPL-2.0 は tauri の依存の crate だけ個別に許す。ユーザー決定 / 2026-11-01 / 会話）・脆弱性（影響しないものは理由を書いて `ignore` に足す。今の `ignore` はユーザー決定 / 2026-11-01 / 会話）・取得元（crates.io のみ）。同じ crate の重複は、typst・tauri の依存で避けられないので警告に留める。保守されていない crate は直接の依存だけを失敗にする（推移的な依存の勧告は表示もされない） |
+| cargo-deny（設定は `deny.toml`） | Rust の依存 | ライセンスの許可リスト（MIT / Apache-2.0 / BSD / 0BSD / ISC / Zlib / Unicode。MPL-2.0 は tauri の依存の crate だけ個別に許す。iwnevaf 決定 / 2026-11-01 / 会話）・脆弱性（影響しないものは理由を書いて `ignore` に足す。今の `ignore` は iwnevaf 決定 / 2026-11-01 / 会話）・取得元（crates.io のみ）。同じ crate の重複は、typst・tauri の依存で避けられないので警告に留める。保守されていない crate は直接の依存だけを失敗にする（推移的な依存の勧告は表示もされない） |
 | cargo-machete | Rust の依存 | 使っていない依存 |
 | `cargo build --target wasm32-unknown-unknown` | エンジン crates | WASM 互換（02 §8 の 1） |
-| Prettier | TS / JSON / YAML / CSS | 書式（§3.1）。Markdown は対象にしない（ユーザー決定 / 2026-11-02 / 会話、開発リポジトリ#38） |
+| Prettier | TS / JSON / YAML / CSS | 書式（§3.1）。Markdown は対象にしない（iwnevaf 決定 / 2026-11-02 / 会話、開発リポジトリ#38） |
 | ESLint（flat config ＋ typescript-eslint の `strict-type-checked`） | TS | `any` 禁止・型安全・命名（`@typescript-eslint/naming-convention`）・TODO の形（§1.3）・アロー関数（§3.1.1）・default export 禁止（`import-x/no-default-export`）・§3.1.2 の各ルール |
 | ESLint の `no-restricted-imports`（パッケージごとの設定） | TS | `packages/app` から `@tauri-apps/*`・`electron`・WASM・`@tepst/editor-core`・`@tepst/platform`・Tiptap・部品ライブラリを import しない（02 §8 の 3・ADR-0007）、`packages/editor-core`・`packages/app-core` から React / Vue・部品ライブラリを import しない（02 §8 の 4）、`packages/ui` から `@tepst/app-core` などのロジックを import しない |
 | ESLint の `vue/no-restricted-html-elements` と `tepst/vue-no-raw-control-variants`（`packages/ui`・`packages/app` の `.vue` のテンプレート。開発リポジトリ#368） | Vue | テンプレートに生の `<input>` `<textarea>` `<select>` `<button>` `<dialog>` を書かない（操作できる要素は部品ライブラリの部品で作る。ADR-0007）。大文字を混ぜたタグ（`<bUtToN>`）と、`is` が文字列の定数の `<component>`（`:is="'button'"`）も止める（import した部品・`components` に登録した部品に当たる名前の `<Button>` などは、部品として描画されるので止めない）。`<script>` や `.ts` の描画関数（`h('button')`）は対象外。例外は理由つきの disable コメント |
@@ -207,7 +208,7 @@ export const toUtf16Range = (text: string, range: ByteRange): Utf16Range => {
 | typos（設定は `_typos.toml`） | 全体 | 英語の綴りの誤り（識別子・コメント中の英語）。誤りではない語は理由を書いて `extend-words` に足す |
 | commitlint（`@commitlint/config-conventional`。設定は `.commitlintrc.yml`） | コミット | Conventional Commits の形式。件名は日本語なので大文字・小文字（subject-case）は見ない。本文・トレーラーの行の長さは見ない |
 | gitleaks（既定の規則） | 全体 | 秘密情報（トークン・署名鍵）の混入 |
-| Renovate（設定は `renovate.json5`） | 依存 | 依存の更新 PR を自動で作る（マージはユーザー）。メジャー以外はまとめて週 1 回。07 §1 の表に版を書いているツール（typos・lychee・cargo-deny・cargo-machete・wasm-pack・gitleaks）は追わないので、手で上げる |
+| Renovate（設定は `renovate.json5`） | 依存 | 依存の更新 PR を自動で作る（マージは iwnevaf）。メジャー以外はまとめて週 1 回。07 §1 の表に版を書いているツール（typos・lychee・cargo-deny・cargo-machete・wasm-pack・gitleaks）は追わないので、手で上げる |
 
 ### 5.2 いつ実行するか
 
@@ -222,19 +223,20 @@ export const toUtf16Range = (text: string, range: ByteRange): Utf16Range => {
 ### 5.3 ルールの例外
 
 - lint のルールを無効にするときは、その行に理由を書く（Rust: `#[allow(clippy::xxx, reason = "...")]`、TS: `// eslint-disable-next-line xxx -- 理由`、Vue のテンプレート: `<!-- eslint-disable-next-line xxx -- 理由 -->`）。理由の無い無効化（区切りの `--` の後ろが空のものを含む）と、使われていない無効化は lint で落とす（テンプレートと、`.vue` の最上位の HTML のコメントは、`tepst/vue-template-disable-description` と `vue/comment-directive` の `reportUnusedDisableDirectives` で検査する。理由の無い一括の disable がその報告まで抑止しないよう、`eslint.config.js` で eslint-plugin-vue のプロセッサーを包んでいる。テストは `scripts/eslint-config.test.ts`。開発リポジトリ#368）。
-- 設定ファイルでルールそのものを緩めるときは、ユーザーの確認を取る。
+- 設定ファイルでルールそのものを緩めるときは、iwnevaf の確認を取る。
 
 ## 6. 公開する文書の書き方
 
-公開リポジトリには、開発リポジトリのファイルの一部を、公開ツリー（07 §4.4）として写して出す（[ADR-0013](adr/0013-public-release-repository.md)）。公開ツリーに入るファイルには、個人の情報と、開発リポジトリだけで通じる情報を書かない（ユーザー決定 / 2026-12-05 / 会話、開発リポジトリ#565）。
+公開リポジトリには、開発リポジトリのファイルの一部を、公開ツリー（07 §4.4）として写して出す（[ADR-0013](adr/0013-public-release-repository.md)）。公開ツリーに入るファイルには、個人の情報と、開発リポジトリだけで通じる情報を書かない（iwnevaf 決定 / 2026-12-05 / 会話、開発リポジトリ#565）。
 
+- **過去の用語:** 従来は Tepst を使う人を「利用者」と呼んでいた（iwnevaf の指示 / 2026-11-22 / 会話、開発リポジトリ#354）。用語整理で「ユーザー」に改め、開発者は運用規則と決定の記録で iwnevaf と呼ぶことにした（iwnevaf 決定 / 2026-12-10 / 会話、開発リポジトリ#608）。この用語整理より前の Issue・PR・コミットでは、「ユーザー」が iwnevaf を、「利用者」が Tepst を使う人を指すことがある。
 - **対象:** 公開する範囲（公開の許可リストに当たるファイル）のすべて。設計書・ADR だけでなく、ソースのコメント・設定ファイル・テストのデータも含む。どのファイルが公開されるかは、`pnpm publish:tree` で作った公開ツリーで確かめる。
 - **書かないもの:**
   - ローカルのパス・OS のユーザー名（例: Windows のユーザーのフォルダ）。テストのデータのパスは、`/repo/...` のような架空のものにする。
   - 本名・メールアドレス。名義は `iwnevaf` にする（07 §5）。
   - 公開しないファイルへの参照。エージェント向けの指示書・エージェントへの依頼文・エージェントの導入記録・試作（`prototypes/`）など。エージェント向けの指示書・依頼文・導入記録は、ファイル名・節番号・リンクを書かず、「エージェント向けの指示書」のように一般的な言い方にする。試作は、リンクにせず「開発リポジトリの `prototypes/s2-ime/`」のように、開発リポジトリにあると分かる形でパスを示してよい。コードのコメントから設計の規則を参照するときは、公開する設計書（例: 02 §8 の守るルール）を指す。
   - 開発リポジトリの、Issue・PR 以外の URL（`/blob/…`・`/tree/…`・`/pull/N/files` など）。公開のときに変換されず、公開リポジトリの読者には開けない。
-  - 旧版のリポジトリ・旧版のソースの場所・旧版の保存形式（ADR-0013 の D5）。決裁の記録として旧版に触れている記述は残してよいが、旧版への言及を新しく足さない。
-  - エージェントの運用の詳細（ラベルの使い分け・モデルごとの担当・作業ツリーの置き場所などの手順）と、個人を特定できるローカルの環境（パス・マシン名・アカウント名）。これらは公開しないファイル（エージェント向けの指示書など）に書く。設計書から触れるときは「エージェントは〜する」のように一般的に書き、ツールやモデルの名前を出さない（ファイルの先頭の `初版:` の行と、決裁の記録の書式は除く）。確認に使った OS・ディストリビューション・ソフトの版の記録（例: 「CachyOS / KDE / Wayland で確認した」）は、個人を特定しないので書いてよい。
+  - 旧版のリポジトリ・旧版のソースの場所・旧版の保存形式（ADR-0013 の D5）。決定の記録として旧版に触れている記述は残してよいが、旧版への言及を新しく足さない。
+  - エージェントの運用の詳細（ラベルの使い分け・モデルごとの担当・作業ツリーの置き場所などの手順）と、個人を特定できるローカルの環境（パス・マシン名・アカウント名）。これらは公開しないファイル（エージェント向けの指示書など）に書く。設計書から触れるときは「エージェントは〜する」のように一般的に書き、ツールやモデルの名前を出さない（ファイルの先頭の `初版:` の行と、決定の記録の書式は除く）。確認に使った OS・ディストリビューション・ソフトの版の記録（例: 「CachyOS / KDE / Wayland で確認した」）は、個人を特定しないので書いてよい。
 - **書いてよいもの:** 開発リポジトリの Issue・PR の `#N` と、その URL（`/issues/N`・`/pull/N`）。Markdown（`fixtures/` を除く）では、素の `#N` と URL の両方が、公開のときに「（開発リポジトリ#N）」に変わる（07 §4.4。ADR-0013 の D6・D13）。Markdown 以外のファイル（ソースのコメント・設定）では URL だけが変わり、素の `#N` はそのまま残る（公開リポジトリでは、開発リポジトリの番号だと分からない）。コメントの `#N` は、開発の記録として残してよい。ただし、リンクの文字は `#N` か URL だけにする（`[Issue #N](…)` のように文字を足すと、`#N` が残る）。ほかのリポジトリの Issue は `typst#3206` のようにリポジトリ名を付けて書く。
 - **検査:** 機械的な検査は `pnpm check:privacy`（`privacy` の工程。08 §5.2）で、公開ツリーを NG ワードの一覧で調べる。一覧に無い語（新しい種類の個人の情報・運用の記述など）は、この規約とレビューで止める。一覧の `allow:`（数えない文字列）はすべてのファイルに効くので、`allow:` に当たる形で書いた文も、レビューで確かめる。

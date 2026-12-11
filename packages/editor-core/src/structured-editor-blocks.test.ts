@@ -257,7 +257,7 @@ describe('入力規則（Tiptap の標準の拡張が持つもの）', () => {
   })
 
   it('`---` で水平線（後ろに空の段落ができる）、バッククォート 3 つ（言語は小文字の英字）でコードブロックにする。独自の規則（改ページ）は無い', () => {
-    // ブロックの無い文書を開くと、空の段落が 1 つでき、選択はその中にある（#193 の決裁 5）
+    // ブロックの無い文書を開くと、空の段落が 1 つでき、選択はその中にある（#193 の決定 5）
     const { store, editor } = mount([])
 
     typeText(editor, '---')
@@ -335,13 +335,13 @@ describe('見出しの Enter・Backspace と id の規則', () => {
 
     placeCursor(editor, 'ab')
     press(editor, 'Enter')
-    // 選択は上にできた空の段落に移る（#193 の決裁 3）
+    // 選択は上にできた空の段落に移る（#193 の決定 3）
     typeText(editor, 'x')
 
     expect(bodyOf(store)).toEqual([paragraph('new-1', 'x'), heading('h-1', 3, 'ab')])
   })
 
-  it('空の見出し・空のコードブロックで Enter を押しても、何も起きない（#193 の決裁 2）', () => {
+  it('空の見出し・空のコードブロックで Enter を押しても、何も起きない（#193 の決定 2）', () => {
     const body = [paragraph('p-1', 'a')]
     const { store, editor } = mount(body)
 

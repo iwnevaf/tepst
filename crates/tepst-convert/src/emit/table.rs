@@ -21,7 +21,7 @@ struct RowSpanRange {
 }
 
 /// 表の列の数の上限。`colSpan` が巨大な表を Typst に渡すと、巨大なメモリを確保しようとして
-/// プロセスごと落ちる。値と扱いは暫定で、#170 で決裁待ち。
+/// プロセスごと落ちる。値と扱いは暫定で、#170 で決定待ち。
 const MAX_TABLE_COLUMNS: u64 = 1000;
 
 impl Emit for TableBlock {

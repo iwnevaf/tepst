@@ -10,23 +10,23 @@ all-features = true
 # 保守されていない crate は、直接の依存だけを失敗にする。typst・tauri の奥の依存は自分では替えられない
 unmaintained = "workspace"
 ignore = [
-  # ユーザー決定 / 2026-11-01 / 会話
+  # iwnevaf 決定 / 2026-11-01 / 会話
   # quick-xml 0.38 の脆弱性（直るのは 0.41 以降）。typst-library → hayagriva → citationberg が 0.38 に固定している。
-  # citationberg は参考文献の CSL（XML）を読むときだけ使い、Tepst は今は利用者の CSL を読まない。
+  # citationberg は参考文献の CSL（XML）を読むときだけ使い、Tepst は今はユーザーの CSL を読まない。
   # typst を上げて citationberg が 0.41 以降を使うようになったら外す。
-  # 利用者の CSL・生の Typst・プラグインを受け付けるようになったら、外れていなくても影響を見直す。
-  { id = "RUSTSEC-2026-0194", reason = "typst の依存（citationberg）が quick-xml 0.38 に固定。利用者の CSL を読まないので影響しない" },
-  { id = "RUSTSEC-2026-0195", reason = "typst の依存（citationberg）が quick-xml 0.38 に固定。利用者の CSL を読まないので影響しない" },
-  # ユーザー決定 / 2026-11-09 / 会話（#110）
+  # ユーザーの CSL・生の Typst・プラグインを受け付けるようになったら、外れていなくても影響を見直す。
+  { id = "RUSTSEC-2026-0194", reason = "typst の依存（citationberg）が quick-xml 0.38 に固定。ユーザーの CSL を読まないので影響しない" },
+  { id = "RUSTSEC-2026-0195", reason = "typst の依存（citationberg）が quick-xml 0.38 に固定。ユーザーの CSL を読まないので影響しない" },
+  # iwnevaf 決定 / 2026-11-09 / 会話（#110）
   # rkyv 0.7 の脆弱性（直るのは 0.8.17 以降。0.7 系は上流のサポートが終わっている）。tylax → mitex-spec が既定の feature で
   # rkyv 0.7 に固定している。rkyv が読むのは、mitex-spec-gen の crate に同梱された命令表
-  # （default.rkyv）をビルド時に埋め込んだものだけで、利用者の入力（LaTeX の式・文書）は rkyv のアーカイブとして読まない。
-  # mitex-spec が rkyv 0.8 以降を使うようになったら外す。利用者が作ったアーカイブを読むようになったら、外れていなくても影響を見直す。
-  { id = "RUSTSEC-2026-0235", reason = "tylax の依存（mitex-spec）が rkyv 0.7 に固定。読むのは crate に同梱され、ビルド時に埋め込まれた命令表だけで、利用者の入力は読まない" },
+  # （default.rkyv）をビルド時に埋め込んだものだけで、ユーザーの入力（LaTeX の式・文書）は rkyv のアーカイブとして読まない。
+  # mitex-spec が rkyv 0.8 以降を使うようになったら外す。ユーザーが作ったアーカイブを読むようになったら、外れていなくても影響を見直す。
+  { id = "RUSTSEC-2026-0235", reason = "tylax の依存（mitex-spec）が rkyv 0.7 に固定。読むのは crate に同梱され、ビルド時に埋め込まれた命令表だけで、ユーザーの入力は読まない" },
 ]
 
 [licenses]
-# 許可するライセンス（10 §5.1）。ここに無いものは失敗にする。0BSD はユーザー決定 / 2026-11-01 / 会話
+# 許可するライセンス（10 §5.1）。ここに無いものは失敗にする。0BSD は iwnevaf 決定 / 2026-11-01 / 会話
 allow = [
   "MIT",
   "Apache-2.0",
@@ -39,7 +39,7 @@ allow = [
   "Unicode-3.0",
 ]
 confidence-threshold = 0.93
-# MPL-2.0 はファイル単位のコピーレフトなので、許可リストには入れず crate ごとに許す（ユーザー決定 / 2026-11-01 / 会話）。
+# MPL-2.0 はファイル単位のコピーレフトなので、許可リストには入れず crate ごとに許す（iwnevaf 決定 / 2026-11-01 / 会話）。
 # どれも tauri の依存（tauri-utils → dom_query、dirs → option-ext）で、手を加えずに使う。
 exceptions = [
   { allow = ["MPL-2.0"], crate = "cssparser" },
