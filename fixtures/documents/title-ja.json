@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "docId": "e296295b9a8f43f8b26f51ffbb91cafd",
+    "title": "無題",
+    "author": "",
+    "lang": "ja",
+    "createdAt": "2026-10-30T02:00:00Z",
+    "updatedAt": "2026-10-30T02:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": { "top": "25mm", "bottom": "25mm", "left": "20mm", "right": "20mm" },
+      "columns": 1
+    },
+    "text": {
+      "font": ["XITS", "Noto Serif JP"],
+      "size": "10.5pt",
+      "lang": "ja",
+      "leading": "1.0em",
+      "justify": true
+    },
+    "heading": { "numbering": "1.1" },
+    "math": { "trailingPunctuation": [",", "."] },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "title",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b11",
+      "children": [
+        { "type": "text", "text": "関数 " },
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b12",
+          "syntax": "typst",
+          "src": "f(x)"
+        },
+        { "type": "text", "text": " の" },
+        { "type": "text", "text": "性質", "marks": ["italic"] },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "改行した表題" }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b13",
+      "level": 1,
+      "children": [{ "type": "text", "text": "はじめに" }]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b14",
+      "children": [{ "type": "text", "text": "本文の段落。" }]
+    }
+  ]
+}

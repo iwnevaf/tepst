@@ -1,0 +1,111 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+# Rust workspace のルート。
+
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/tauri/src-tauri"]
+
+[workspace.package]
+version = "1.0.0-alpha.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/iwnevaf/tepst"
+# crates.io には公開しない（誤って publish しないようにする）
+publish = false
+
+# 静的解析の方針は docs/10_conventions.md §2.3。各 crate は [lints] workspace = true で継承する。
+# unsafe の forbid は crate ごとに違う（napi / wasm-bindgen のマクロが unsafe を生成する）ので、
+# ここではなく各 crate の lib.rs に書く。
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+# pedantic は個別のルールより優先度を下げ、下の個別設定で上書きできるようにする。
+# 合わないルールを無効にするときは、ここに理由のコメントを付けて書く（10_conventions §2.3・§5.3）。
+pedantic = { level = "warn", priority = -1 }
+# テスト以外での unwrap / expect を禁止する（テストでの許可は clippy.toml）
+unwrap_used = "deny"
+expect_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+# 標準出力・標準エラーへ直接出力しない（ライブラリはもちろん、bin crate でも出力はログ経由で行う）。
+# bin crate（#28 の apps/tauri/src-tauri など）でどうしても必要な場合は、crate 単位で
+# #![allow(clippy::print_stdout, reason = "...")] のように理由を付けて上書きする。
+print_stdout = "deny"
+print_stderr = "deny"
+# lint を無効にするときは理由を必須にする（10_conventions §5.3）。#[allow(..., reason = "...")] の形で書く。
+allow_attributes_without_reason = "deny"
+
+# 依存の版は workspace でそろえる。各 crate は `foo.workspace = true` で参照する。
+[workspace.dependencies]
+tepst-model = { path = "crates/tepst-model" }
+tepst-convert = { path = "crates/tepst-convert" }
+tepst-native = { path = "crates/tepst-native" }
+tepst-render = { path = "crates/tepst-render" }
+# パッケージアーカイブ（.tar.gz）の展開と HTTP 取得（tepst-native。03 §3.2）
+flate2 = { version = "1.1.10", default-features = false, features = ["zlib-rs"] }
+# OS の乱数（tepst-native の id の生成器。05 §4.3）。tauri の依存（uuid）が既に同じ版を使っている
+getrandom = { version = "0.4.3", default-features = false }
+# 見た目の回帰テスト（tepst-render の tests/visual.rs。08 §2.5）で PDF を画素にする。typst-svg の依存と同じ版・同じ feature（既定を外す）にそろえる
+hayro = { version = "0.7.1", default-features = false }
+criterion = { version = "0.8.2", default-features = false }
+insta = "1.49.0"
+# 公開する JSON Schema に fixtures などが適合するかのテスト（tepst-model の dev-dependency。05 §4.2）。
+# 既定の feature はリモートの参照を HTTP で取得するために reqwest を入れるが、ローカルの Schema しか読まないので外す
+jsonschema = { version = "0.37.4", default-features = false }
+js-sys = "0.3.107"
+napi = "3.16.0"
+napi-build = "2.6.0"
+napi-derive = "3.7.0"
+percent-encoding = "2.3.2"
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+# HTTPS 取得時に OS の証明書ストアを読む（tepst-native の ureq 用。03 §3.2）
+rustls-native-certs = "0.8.5"
+# document.json の JSON Schema の生成（pnpm gen:schema）にだけ使う。tepst-model の feature `json-schema` で有効にする
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde-wasm-bindgen = "0.6.5"
+serde_json = "1.0.157"
+# 見た目の回帰テスト（tepst-render の tests/visual.rs。08 §2.5）で数式の SVG を画素にする。typst-pdf（krilla-svg）の依存と同じ版
+resvg = "0.47.0"
+# 開いた .tepst の外部変更を ZIP 全体の SHA-256 で検知する（tepst-native。03 §5.2、PR #254）
+sha2 = "0.10.9"
+base64 = "0.22.1"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+tar = { version = "0.4.46", default-features = false }
+tauri = "2.13.0"
+tauri-build = "2.8.0"
+tauri-plugin-dialog = "2.9.0"
+thiserror = "2.0.21"
+# typst.toml の検証用（tepst-native。03 §3.2）。typst-eval と同じ版にそろえる
+toml = { version = "0.8.2", default-features = false, features = ["parse"] }
+# TS の型の生成（pnpm gen:types）にだけ使う。tepst-model の feature `ts-export` で有効にする
+# no-serde-warnings: 文書の型には必ず deny_unknown_fields を付ける（10 §2.4）が、ts-rs はこれを解釈できず
+# 型ごとに警告を出す。TS の型には影響しない属性なので、警告を止める
+ts-rs = { version = "12.0.1", features = ["no-serde-warnings"] }
+ureq = { version = "3.5.2", default-features = false, features = ["rustls-no-provider", "_ring"] }
+# Tylax が使う LaTeX の構文解析。変換の前に木の深さを測るために直接も使う（#110）。tylax の依存と同じ版にそろえる
+mitex-parser = "0.2.4"
+# LaTeX → Typst の変換（tepst-convert の convert_math。#110、ADR-0004）。呼び出しは tepst-convert の 1 か所にまとめる。
+# 内部で typst-syntax 0.14 を使うので、本体の 0.15 と 2 つの版が入る
+tylax = { version = "0.3.8", default-features = false }
+typst = "0.15.1"
+typst-pdf = "0.15.1"
+# プレビューのページの SVG（tepst-render。03 §3）。typst と同じ版にそろえる
+typst-svg = "0.15.1"
+# PagedDocument（コンパイル結果の型）は typst から再公開されていないため直接依存する
+typst-layout = "0.15.1"
+# 数式の構文検査（tepst-convert の convert_math。03 §2.1）。typst と同じ版にそろえる
+typst-syntax = "0.15.1"
+# Typst の既定のフォント（和文フォントの無い場合を確かめる tepst-render のテスト用）
+typst-assets = { version = "0.15.1", features = ["fonts"] }
+wasm-bindgen = "0.2.130"
+zip = { version = "9.0.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Web 版の配信サイズを抑える（03 §6.1）。デスクトップの release には適用しない。
+[profile.wasm-release]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+opt-level = "s"

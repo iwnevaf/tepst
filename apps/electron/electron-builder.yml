@@ -1,0 +1,52 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-11-02 (#32)
+# Linux 版の配布物の設定（07 §4）。Windows 版は Tauri で作るので、ここには Linux だけを書く
+appId: app.tepst
+artifactName: tepst-${version}-${arch}.${ext}
+directories:
+  output: dist
+files:
+  - out/**
+  - native/tepst_napi.node
+# 同梱フォントと第三者ライセンス一覧（正本は resources/fonts/ と resources/licenses/。03 §3.3・07 §4）。main が process.resourcesPath から読む
+extraResources:
+  - from: ../../resources/fonts
+    to: fonts
+  - from: ../../resources/licenses
+    to: licenses
+# .node は asar の中から dlopen できない。Electron が app.asar.unpacked へ読み替える
+asarUnpack:
+  - native/tepst_napi.node
+fileAssociations:
+  - ext: tepst
+    name: Tepst document
+    description: Tepst document
+    mimeType: application/vnd.tepst+zip
+linux:
+  target:
+    - AppImage
+    - pacman
+  category: Office
+  executableName: tepst
+  # pacman の Packager 欄に出る。指定しないと author のメールアドレスを要求される
+  maintainer: Tepst
+  synopsis: Typst を組版エンジンとするノーコードのワープロソフト
+  description: Typst で組版するリッチテキストのワープロソフト
+  icon: ../tauri/src-tauri/icons/icon.png
+pacman:
+  packageName: tepst
+  # 既定の拡張子は .pacman になる
+  artifactName: tepst-${version}-${arch}.pkg.tar.zst
+  # 既定の依存には Arch の公式リポジトリから消えた http-parser が含まれ、インストールできない。
+  # 実行ファイルが実際にリンクするライブラリの提供元を並べる（07 §4）
+  depends:
+    - alsa-lib
+    - gtk3
+    - libcups
+    - libxcomposite
+    - libxdamage
+    - libxkbcommon
+    - libxrandr
+    - mesa
+    - nss
+    - shared-mime-info
+    - systemd-libs

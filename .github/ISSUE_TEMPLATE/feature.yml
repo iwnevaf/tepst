@@ -1,0 +1,32 @@
+# 初版: Antigravity / Gemini 4 Neon / 2026-12-08 (#568)
+name: 要望
+description: 機能の追加や改善の要望を出す
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **アルファ版のため、返事・修正・修正の時期は保証しない。**
+        >
+        > 文書や画像を添付するときは、**個人情報や公開できない内容を含めない**こと。
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・困っていること
+      description: どんな場面で困っているか、何を実現したいか
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: ほしい機能・改善案
+      description: どのような機能や動作があるとよいか
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足（任意）
+      description: 参考になる例や添付ファイルがあれば書く。公開リポジトリなので、個人情報を含めないこと
+    validations:
+      required: false

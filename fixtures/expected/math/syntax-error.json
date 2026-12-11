@@ -1,0 +1,16 @@
+{
+  "result": {
+    "type": "failed",
+    "diagnostics": [
+      {
+        "severity": "error",
+        "message": "数式の構文が正しくありません: unclosed delimiter",
+        "range": {
+          "start": 6,
+          "end": 6
+        },
+        "hints": []
+      }
+    ]
+  }
+}

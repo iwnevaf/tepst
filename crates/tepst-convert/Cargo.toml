@@ -1,0 +1,28 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+
+[package]
+name = "tepst-convert"
+description = "Tepst AST から Typst ソースへの変換"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tepst-model.workspace = true
+# プラグインのノードの attrs（serde_json::Value）を Typst の値にする
+serde_json.workspace = true
+# 数式の構文検査（convert_math。03 §2.1）
+typst-syntax.workspace = true
+# LaTeX の式を Typst に変換する（#110）
+tylax.workspace = true
+mitex-parser.workspace = true
+# MathError の std::error::Error の実装（03 §4: エラーは thiserror）
+thiserror.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

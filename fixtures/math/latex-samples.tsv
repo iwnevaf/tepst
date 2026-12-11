@@ -1,0 +1,48 @@
+frac	\frac{a}{b} + \dfrac{1}{2}	a/b + display(1/2)
+sqrt	\sqrt{x} + \sqrt[3]{y}	sqrt(x) + root(3, y)
+power	x^2 + y_i^{n+1}	x^2 + y_i^(n+1)
+greek	\alpha + \beta \Gamma \varepsilon	alpha + beta Gamma epsilon
+sum	\sum_{i=1}^{n} i^2	sum_(i=1)^n i^2
+integral	\int_0^\infty e^{-x} \, dx	integral_0^infinity e^(-x) thin d x
+roman-d	\int f(x) \, \mathrm{d}x	integral f(x) thin dif x
+product	\prod_{k=1}^{n} a_k	product_(k=1)^n a_k
+lim	\lim_{x \to 0} \frac{\sin x}{x}	lim_(x -> 0) (sin x)/x
+binom	\binom{n}{k}	binom(n, k)
+left-right	\left( \frac{a}{b} \right)^2	(a/b)^2
+abs	\left| x \right| + \| v \|	abs(x) + norm(v)
+floor	\lfloor x \rfloor + \lceil y \rceil	floor(x) + ceil(y)
+sets	A \cup B \cap C \subseteq D	A union B inter C subset.eq D
+in	x \in \mathbb{R}, y \notin \emptyset	x in RR, y in.not emptyset
+logic	\forall x \exists y : x \le y \land y \ne 0	forall x exists y : x <= y and y != 0
+arrows	A \Rightarrow B \Leftrightarrow C \mapsto D	A => B <=> C |-> D
+times	a \times b \cdot c \div d \pm e	a times b dot.c c div d plus.minus e
+dots	x_1, \dots, x_n \cdots \vdots	x_1, dots, x_n dots.c dots.v
+hat	\hat{x} + \bar{y} + \vec{z} + \tilde{w} + \dot{u}	hat(x) + macron(y) + arrow(z) + tilde(w) + dot(u)
+over	\overline{AB} + \underline{CD}	overline(A B) + underline(C D)
+brace	\underbrace{a+b}_{n} + \overbrace{c+d}^{m}	underbrace(a+b, n) + overbrace(c+d, m)
+matrix	\begin{pmatrix} a & b \\ c & d \end{pmatrix}	mat(a, b; c, d)
+bmatrix	\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}	mat(delim: "[", 1, 0; 0, 1)
+vmatrix	\begin{vmatrix} a & b \\ c & d \end{vmatrix}	mat(delim: "|", a, b; c, d)
+cases	f(x) = \begin{cases} 1 & x > 0 \\ 0 & x \le 0 \end{cases}	f(x) = cases(1 & x > 0, 0 & x <= 0)
+aligned	\begin{aligned} a &= b + c \\ d &= e \end{aligned}	a &= b + c \ d &= e
+mathrm	\mathrm{sin} + \mathbf{v} + \mathit{w}	upright("sin") + bold(upright(v)) + italic(w)
+blackboard	\mathbb{N} \mathbb{Z} \mathbb{Q} \mathbb{C}	NN ZZ QQ CC
+calligraphic	\mathcal{L} + \mathfrak{g}	cal(L) + frak(g)
+operatorname	\operatorname{rank}(A)	op("rank")(A)
+functions	\sin x + \cos y + \log z + \exp w	sin x + cos y + log z + exp w
+text	x = 1 \text{ if } y	x = 1 " if " y
+japanese	\text{速度} = \frac{\text{距離}}{\text{時間}}	"速度" = "距離"/"時間"
+spacing	a \, b \; c \quad d \qquad e	a thin b thick c quad d wide e
+partial	\frac{\partial f}{\partial x} + \nabla g	(partial f)/(partial x) + nabla g
+infty	\infty - \infty \neq 0	infinity - infinity != 0
+substack	\sum_{\substack{i<n \\ j<m}} a_{ij}	sum_(i<n \ j<m) a_(i j)
+overset	\overset{a}{b} + \underset{c}{d}	limits(b)^a + limits(d)_c
+relations	a \approx b \equiv c \sim d \propto e	a approx b equiv c tilde.op d prop e
+prime	f'(x) + f''(y)	f'(x) + f''(y)
+degree	90^\circ + \angle A	90 degree + angle A
+expect	\mathbb{E}[X] = \sum_x x P(X=x)	EE[X] = sum_x x P(X=x)
+nested	\frac{1}{1+\frac{1}{1+\frac{1}{x}}}	1/(1+1/(1+1/x))
+sqrt-frac	\sqrt{\frac{a^2+b^2}{c}}	sqrt((a^2+b^2)/c)
+mod	a \equiv b \pmod{n}	a equiv b thick (mod n)
+color	\textcolor{red}{x} + y	#text(fill: red)[$x$] + y
+big	\big( x \big) + \Big[ y \Big]	lr(( x ), size: #120%) + lr([ y ], size: #180%)

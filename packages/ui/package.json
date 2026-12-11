@@ -1,0 +1,26 @@
+{
+  "name": "@tepst/ui",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "UI 部品（Material Design 準拠）とデザイントークン。部品ライブラリを使うのはここだけ（ADR-0007）",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "vue": "^3.5.44",
+    "vuetify": "^4.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "@vue/test-utils": "^2.5.1",
+    "happy-dom": "^21.0.4",
+    "vue-tsc": "^3.3.13"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tepst",
+  "version": "1.0.0-alpha.0",
+  "identifier": "app.tepst",
+  "build": {
+    "devUrl": "http://localhost:5175",
+    "frontendDist": "../dist",
+    "beforeDevCommand": "pnpm vite",
+    "beforeBuildCommand": "pnpm vite build"
+  },
+  "app": {
+    "windows": [{ "title": "Tepst", "width": 1024, "height": 768, "dragDropEnabled": false }],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self' data:",
+        "img-src": "'self' data: blob:",
+        "connect-src": "ipc: http://ipc.localhost"
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi"],
+    "fileAssociations": [{ "ext": ["tepst"], "description": "Tepst document", "role": "Editor" }],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "resources": {
+      "../../../resources/fonts/": "fonts/",
+      "../../../resources/licenses/": "licenses/"
+    },
+    "windows": { "wix": { "version": "1.0.0.0", "language": "ja-JP" } }
+  }
+}

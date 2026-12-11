@@ -1,0 +1,17 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#17)
+packages:
+  - packages/*
+  - apps/*
+
+# 依存のインストールスクリプトは、ここで許可したものだけを実行する。
+# unrs-resolver（eslint-plugin-import-x の依存）の postinstall は、ネイティブの
+# バイナリが optionalDependencies で入らなかったときの補助なので実行しない。
+# lefthook の postinstall はフックを入れるだけなので、代わりにルートの prepare で `lefthook install` を実行する。
+# electron-winstaller（electron-builder の依存）は Squirrel.Windows 用で、Linux 版しか作らないので実行しない。
+allowBuilds:
+  electron-winstaller: false
+  unrs-resolver: false
+  lefthook: false
+  # WebdriverIO は tauri-driver に接続し、入手済みの Edge WebDriver を使う。
+  edgedriver: false
+  geckodriver: false

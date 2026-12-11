@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "docId": "b7fbe4e726c342e08c1098b535cbd74d",
+    "title": "振り子の長さと周期を調べる実験レポート",
+    "author": "",
+    "lang": "ja",
+    "createdAt": "2026-12-01T11:36:13Z",
+    "updatedAt": "2026-12-01T11:36:13Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": {
+        "top": "20mm",
+        "bottom": "20mm",
+        "left": "22mm",
+        "right": "22mm"
+      },
+      "columns": 1
+    },
+    "text": {
+      "font": ["XITS", "Noto Serif JP"],
+      "size": "10.5pt",
+      "lang": "ja",
+      "leading": "0.65em",
+      "justify": true
+    },
+    "heading": {
+      "numbering": "1."
+    },
+    "math": {
+      "trailingPunctuation": []
+    },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "title",
+      "id": "01a23164-17c8-78dd-ad82-dd0be40a9878",
+      "children": [
+        {
+          "type": "text",
+          "text": "振り子の長さと周期を調べる実験レポート"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "01a23164-17c8-77d1-bf03-3f217061f636",
+      "level": 1,
+      "children": [
+        {
+          "type": "text",
+          "text": "目的"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "01a23164-17c8-752c-95ff-c0ada8e811fa",
+      "children": [
+        {
+          "type": "text",
+          "text": "振り子の長さ"
+        },
+        {
+          "type": "math",
+          "id": "01a23164-17c8-7357-9b22-625a97ce7c8b",
+          "syntax": "typst",
+          "src": "L"
+        },
+        {
+          "type": "text",
+          "text": "を変え，1往復にかかる時間（周期"
+        },
+        {
+          "type": "math",
+          "id": "01a23164-17c8-766f-81ef-649d9735341c",
+          "syntax": "typst",
+          "src": "T"
+        },
+        {
+          "type": "text",
+          "text": "）がどう変わるかを調べる．"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "01a23164-17c8-74ad-80eb-c47ee0aa61d8",
+      "level": 1,
+      "children": [
+        {
+          "type": "text",
+          "text": "測定方法"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "01a23164-17c8-7777-a8ed-7b56ef172be4",
+      "children": [
+        {
+          "type": "text",
+          "text": "糸，おもり，スタンド，定規，ストップウォッチを使う．振り子の長さは，支点からおもりの中心までとする．"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "01a23164-17c8-7cac-8ce5-2cd44d2220e3",
+      "asset": "assets/898dfe6729a5f9c0e7a9444dd57653f364ac895dcca7578bddb295fd9e3da09d.svg",
+      "width": "62%",
+      "caption": [
+        {
+          "type": "text",
+          "text": "振り子の長さ"
+        },
+        {
+          "type": "math",
+          "id": "01a23164-17c8-7d49-bb21-ed3b78ca301e",
+          "syntax": "typst",
+          "src": "L"
+        },
+        {
+          "type": "text",
+          "text": "の測り方（模式図）"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "id": "01a23164-17c8-7254-9814-871767746c80",
+      "items": [
+        {
+          "id": "01a23164-17c8-7cd3-96f8-2fc1267a4c3f",
+          "children": [
+            {
+              "type": "paragraph",
+              "id": "01a23164-17c8-7066-9823-d2c9cbec7002",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "糸の長さを調整し，支点からおもりの中心までの距離を測る．"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "01a23164-17c8-7487-9d1e-f39259ea0a3f",
+          "children": [
+            {
+              "type": "paragraph",
+              "id": "01a23164-17c8-70e9-b7c3-7c96da7474b7",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "糸が鉛直線から5度ほど傾く位置までおもりを引き，押さずに放す．"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "01a23164-17c8-7652-9c59-01a97d0aeba1",
+          "children": [
+            {
+              "type": "paragraph",
+              "id": "01a23164-17c8-780e-90cb-580905cab63c",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "おもりが最下点を同じ向きに通るたびに数え，最初の通過から10往復分の時間を測る．長さを変えて繰り返す．"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "01a23164-17c8-7714-9dad-63ab50d363db",
+      "level": 1,
+      "children": [
+        {
+          "type": "text",
+          "text": "結果"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "01a23164-17c8-74bd-b29b-4ac86c37e5ba",
+      "children": [
+        {
+          "type": "text",
+          "text": "次の表は例示データである．10往復の時間を10で割り，1往復の周期を求めた．"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "01a23164-17c8-7d21-a59e-39a3602d2681",
+      "headerRows": 1,
+      "rows": [
+        {
+          "id": "01a23164-17c8-72c9-9d80-292a39499963",
+          "cells": [
+            {
+              "id": "01a23164-17c8-72a3-9283-7404b40607a4",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7500-8971-216dbcf8493d",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "長さ（m）"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-7543-be71-e2c4cd385e5b",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7d43-b783-da98ad953d24",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "10往復の時間（s）"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-7b4d-b81a-5351b748fc9e",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7e03-a94b-96bfe8a62af4",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "周期（s）"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "01a23164-17c8-7617-8bf1-761443cd3095",
+          "cells": [
+            {
+              "id": "01a23164-17c8-7be6-b452-04a6cf4ceff9",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-79ad-8f7a-e1ac60d58c2a",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "0.25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-7d40-af0e-031381e6f02e",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7352-b7d5-f74f64509a8b",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "10.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-7452-85d7-5a17971a45a1",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7614-87c3-53bc145fa31b",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "1.01"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "01a23164-17c8-7326-90fd-bb8e77141563",
+          "cells": [
+            {
+              "id": "01a23164-17c8-7733-ab84-4c3b7d34a398",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-75ed-975e-2d7fefc0e733",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "0.50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-75d3-b983-9f3a38a02339",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7fb9-92ea-f52bf4f1354c",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "14.2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-754c-8535-f871fa6f7520",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-793b-8f57-4d279a53c06a",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "1.42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "01a23164-17c8-7f11-a24c-286f194e18eb",
+          "cells": [
+            {
+              "id": "01a23164-17c8-73e8-9916-303168f1cceb",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7263-8c82-3c5841edc1ad",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "1.00"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-7ea3-85cf-4ff0f9531e90",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7b45-8c74-77eb2ff45e0e",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "20.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a23164-17c8-7d1f-8c9e-f55ecf58b385",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "01a23164-17c8-7951-a930-645cd167ea27",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "2.00"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "01a23164-17c8-7c08-852f-b6b2db60496c",
+      "level": 1,
+      "children": [
+        {
+          "type": "text",
+          "text": "考察"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "01a23164-17c8-7ccf-b0d4-292cc713e128",
+      "children": [
+        {
+          "type": "text",
+          "text": "振れ角が小さいとき，周期は長さと重力加速度"
+        },
+        {
+          "type": "math",
+          "id": "01a23164-17c8-7c5e-a743-a260169f927a",
+          "syntax": "typst",
+          "src": "g"
+        },
+        {
+          "type": "text",
+          "text": "を使って近似できる．"
+        },
+        {
+          "type": "math",
+          "id": "01a23164-17c8-7e4b-9594-baf4fac8f014",
+          "display": true,
+          "syntax": "typst",
+          "src": "T approx 2 pi sqrt(L / g)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "01a23164-17c8-774f-8d3c-23ef05ec4561",
+      "children": [
+        {
+          "type": "text",
+          "text": "この式では，長さを4倍にすると周期は2倍になる．表でも，最も短い条件から最も長い条件に変えると，周期は1.01秒から2.00秒になり，ほぼ2倍だった．手動計時のばらつきを確かめるには，各条件で数回測り，平均と測定値の範囲を記録する．"
+        }
+      ]
+    }
+  ]
+}

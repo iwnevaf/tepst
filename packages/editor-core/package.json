@@ -1,0 +1,25 @@
+{
+  "name": "@tepst/editor-core",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "文書状態ストア・Tiptap アダプタ・Tiptap の command（UI フレームワークに依存しない）",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tepst/platform": "workspace:*",
+    "@tiptap/core": "^3.32.2",
+    "@tiptap/pm": "^3.32.2"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2",
+    "happy-dom": "^21.0.4"
+  }
+}

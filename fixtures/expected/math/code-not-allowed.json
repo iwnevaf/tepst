@@ -1,0 +1,16 @@
+{
+  "result": {
+    "type": "failed",
+    "diagnostics": [
+      {
+        "severity": "error",
+        "message": "数式の中では # と std を使えません。Typst のコードは RawTypst のブロックに書いてください",
+        "range": {
+          "start": 4,
+          "end": 5
+        },
+        "hints": []
+      }
+    ]
+  }
+}

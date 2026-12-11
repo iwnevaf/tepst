@@ -1,0 +1,52 @@
+---
+source: crates/tepst-convert/tests/latex_samples.rs
+expression: out
+---
+frac => a/b + display(frac(1, 2))
+sqrt => sqrt(x) + root(3, y)
+power => x^(2) + y_(i)^(n + 1)
+greek => alpha + beta Gamma epsilon
+sum => sum_(i = 1)^(n) i^(2)
+integral => integral_(0)^(infinity) e^(- x) thin d x
+roman-d => integral f (x) thin dif x
+product => product_(k = 1)^(n) a_(k)
+lim => lim_(x -> 0) frac(sin x, x)
+binom => binom(n, k)
+left-right => (a/b)^(2)
+abs => abs(x) + bar.v.double v bar.v.double
+floor => floor.l x floor.r + ceil.l y ceil.r
+sets => A union B inter C subset.eq D
+in => x in RR, y in.not emptyset
+logic => forall x exists y : x <= y and y != 0
+arrows => A => B <=> C |-> D
+times => a times b dot c div d plus.minus e
+dots => x_(1), ..., x_(n) dots.h.c dots.v
+hat => hat(x) + overline(y) + arrow(z) + tilde(w) + dot(u)
+over => overline(A B) + #underline[C D]
+brace => underbrace(a + b, n) + overbrace(c + d, m)
+matrix => mat(delim: "(", a, b ; c, d)
+bmatrix => mat(delim: "[", 1, 0 ; 0, 1)
+vmatrix => mat(delim: "|", a, b ; c, d)
+cases => f (x) = cases(1 & x > 0, 0 & x <= 0)
+aligned => a & = b + c \ d & = e
+mathrm => upright(s i n) + upright(bold(v)) + italic(w)
+blackboard => NN ZZ QQ CC
+calligraphic => cal(L) + frak(g)
+operatorname => op("rank") (A)
+functions => sin x + cos y + log z + exp w
+text => x = 1 #text[if] y
+japanese => #text[速度] = frac(#text[距離], #text[時間])
+spacing => a thin b thick c quad d wide e
+partial => frac(partial f, partial x) + nabla g
+infty => infinity - infinity != 0
+substack => sum_(i < n \ j < m) a_(i j)
+overset => limits(b)^(a) + limits(d)_(c)
+relations => a approx b equiv c tilde d prop e
+prime => f '(x) + f ''(y)
+degree => 90^(circle.small) + angle A
+expect => EE [X ] = sum_(x) x P (X = x)
+nested => frac(1, 1 + frac(1, 1 + 1/x))
+sqrt-frac => sqrt(frac(a^(2)+ b^(2), c))
+mod => a equiv b (mod n)
+color => #text(fill: red)[x] + y
+big => ERROR UnsupportedCommand { command: "Big" }

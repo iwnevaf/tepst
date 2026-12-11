@@ -1,0 +1,16 @@
+---
+source: crates/tepst-convert/tests/latex_samples.rs
+expression: out
+---
+expanded-special => upright(e)^(upright(i) pi)+ integral f dif x
+raw-special => exponentialE^(imaginaryIpi)+ integral f differentialD x
+placeholder-frac => frac(placeholderzws, 2)
+placeholder-sqrt => sqrt(placeholderzws)
+placeholder-int => integral_(placeholderzws)^(placeholderzws)
+cjk-math => 速 度
+cjk-mixed => x あ y
+cjk-text => #text[速度] = v
+macro-expanded => RR + norm(x)
+frac => frac(1, 2 + 3)
+sub => a_(i)
+to => x -> y <= z

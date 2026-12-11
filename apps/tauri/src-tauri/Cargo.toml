@@ -1,0 +1,39 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-31 (#28)
+
+[package]
+name = "tepst-tauri"
+description = "Windows 版のシェル（Tauri 2）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+tepst-model.workspace = true
+tepst-native.workspace = true
+# フォントは同梱フォント（アプリのリソースの fonts/）を tepst-native で読む（03 §3.3）
+tepst-render.workspace = true
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+
+[dev-dependencies]
+# 数をそのままの表記で書いた .tepst をテストで作り、保存した document.json を読む（#544）。tepst-native と同じもの
+zip.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-single-instance = "2.5.5"
+
+# Win32 メニューのコマンド ID の配送を確かめるテストにだけ使う（#479）。tauri が使う版と同じ
+[target.'cfg(windows)'.dev-dependencies]
+muda = { version = "0.22.0", default-features = false }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }

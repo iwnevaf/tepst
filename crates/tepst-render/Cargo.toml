@@ -1,0 +1,39 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+
+[package]
+name = "tepst-render"
+description = "Typst のコンパイルと PDF / SVG の出力"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tepst-model.workspace = true
+tepst-convert.workspace = true
+typst.workspace = true
+typst-pdf.workspace = true
+typst-svg.workspace = true
+typst-layout.workspace = true
+base64.workspace = true
+image.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+# 和文フォントの無いフォントの集合の例として、テストで Typst の既定のフォントも使う
+typst-assets.workspace = true
+proptest.workspace = true
+# 契約テスト（tests/contract.rs）で check の結果を JSON にして期待値と比べる
+serde_json.workspace = true
+# 見た目の回帰テスト（tests/visual.rs。08 §2.5）で PDF と数式の SVG を画素にする。どちらも typst の依存として既に入っている
+hayro.workspace = true
+resvg.workspace = true
+
+[[bench]]
+name = "performance"
+harness = false

@@ -1,0 +1,37 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+
+[package]
+name = "tepst-napi"
+description = "Electron 版のための napi-rs バインディング"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+# Node-API のシンボルは Node / Electron の実行時に解決されるので、テストの実行ファイルをリンクできない。
+# このバインディングは JS 側から動かして確かめる（08 §2.3）
+test = false
+doctest = false
+
+# Node-API に依存しない破棄処理だけを独立して検査する。
+[[test]]
+name = "close"
+path = "src/close.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+tepst-model.workspace = true
+tepst-native.workspace = true
+# フォントは同梱フォントを main プロセスから渡す（`Fonts`。03 §3.3）
+tepst-render.workspace = true
+napi.workspace = true
+napi-derive.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+napi-build.workspace = true

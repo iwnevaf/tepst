@@ -1,0 +1,20 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#18)
+# textlint の対象から外すファイル（書き方は glob で、.gitignore とは違う。先頭の `/` や `!` は使えない）。
+# textlint は .gitignore を読まないので、.gitignore の生成物・ビルドの出力と合わせる。
+# ディレクトリは末尾を `/**` で書く（`/` だけだと、node-glob の ignore はディレクトリの中を除外しない。OS によらない。#481）。
+# 入れ子の worktree は、その worktree で別途検査する
+.worktrees/**
+
+node_modules/**
+**/node_modules/**
+target/**
+**/target/**
+dist/**
+**/dist/**
+out/**
+**/out/**
+
+# 生成物（pnpm gen:types / build:wasm / build:napi で作る）
+packages/platform/src/generated/**
+apps/web/src/wasm/**
+apps/electron/native/**

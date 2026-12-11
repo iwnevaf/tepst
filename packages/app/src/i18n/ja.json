@@ -1,0 +1,421 @@
+{
+  "menu": {
+    "editorContext": "本文のコンテキストメニュー",
+    "bar": {
+      "label": "メニュー",
+      "file": "ファイル",
+      "edit": "編集",
+      "insert": "挿入",
+      "format": "書式",
+      "formatText": "文字",
+      "formatParagraph": "段落",
+      "formatList": "リスト",
+      "formatAlign": "揃え",
+      "view": "表示",
+      "help": "ヘルプ",
+      "table": "表",
+      "recentFilesEmpty": "（最近使ったファイルはありません）"
+    },
+    "file": {
+      "new": "新規",
+      "open": "開く",
+      "openRecent": "最近使ったファイルを開く",
+      "save": "保存",
+      "saveAs": "名前を付けて保存",
+      "removeUnusedImages": "使っていない画像を削除…",
+      "close": "閉じる",
+      "confirmDiscard": "変更を破棄して続ける",
+      "confirmRemoveUnusedImages": "使っていない画像を削除する",
+      "exportPdf": "PDF に出力",
+      "exportSameNamePdf": "同じ名前で PDF に出力",
+      "overwriteSameNamePdf": "同じ名前の PDF を上書きする",
+      "exportConflictingPdfAs": "別の名前で PDF に出力する"
+    },
+    "edit": {
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "toggleBold": "太字",
+      "toggleItalic": "斜体",
+      "toggleUnderline": "下線",
+      "toggleStrike": "取り消し線",
+      "toggleCode": "インラインコード",
+      "toggleBulletList": "箇条書き",
+      "toggleOrderedList": "番号付きリスト",
+      "toggleBlockquote": "引用",
+      "toggleTitle": "表題",
+      "toggleHeading1": "見出し 1",
+      "toggleHeading2": "見出し 2",
+      "toggleHeading3": "見出し 3",
+      "setParagraph": "段落",
+      "toggleCodeBlock": "コードブロック",
+      "setHardBreak": "改行",
+      "setLink": "リンクを設定",
+      "unsetLink": "リンクを解除",
+      "insertHorizontalRule": "水平線",
+      "insertPageBreak": "改ページ",
+      "openLinkDialog": "リンク…",
+      "toggleMathDisplay": "数式のインライン／別行を切り替え",
+      "alignLeft": "左揃え",
+      "alignCenter": "中央揃え",
+      "alignRight": "右揃え",
+      "alignJustify": "両端揃え",
+      "alignDefault": "既定の揃え"
+    },
+    "format": {
+      "openDocumentSettings": "文書設定…",
+      "updateDocumentSettings": "文書設定を更新",
+      "applyAppDocumentSettings": "アプリの設定に合わせる"
+    },
+    "insert": {
+      "inlineMath": "インライン数式",
+      "displayMath": "ディスプレイ数式",
+      "rawTypst": "Typst ソースのブロック",
+      "image": "画像…",
+      "table": "表を挿入"
+    },
+    "table": {
+      "delete": "表を削除",
+      "addRowBefore": "上に行を挿入",
+      "addRowAfter": "下に行を挿入",
+      "addColumnBefore": "左に列を挿入",
+      "addColumnAfter": "右に列を挿入",
+      "deleteRow": "行を削除",
+      "deleteColumn": "列を削除",
+      "mergeCells": "セルを結合",
+      "splitCell": "セルを分割",
+      "toggleHeaderRow": "見出し行",
+      "toggleHeaderColumn": "見出し列"
+    },
+    "math": {
+      "edit": "数式を編集",
+      "openEditor": "数式を編集…",
+      "commit": "数式を確定",
+      "cancel": "数式の編集を取り消す"
+    },
+    "rawTypst": {
+      "edit": "Typst ソースを編集",
+      "openEditor": "Typst ソースを編集…",
+      "openDiagnostic": "Typst ソースを開く",
+      "commit": "Typst ソースを確定",
+      "cancel": "Typst ソースの編集を取り消す"
+    },
+    "figure": {
+      "openEditor": "図を編集…",
+      "edit": "図を編集",
+      "commit": "図の編集を確定",
+      "cancel": "図の編集を取り消す",
+      "addCaption": "キャプションを追加"
+    },
+    "view": {
+      "togglePreview": "プレビューを切り替え",
+      "toggleEditingMarks": "編集記号",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "zoomReset": "元の大きさ",
+      "openSettings": "設定…",
+      "updatePreferences": "アプリ設定を変更",
+      "setSplitRatio": "エディタとプレビューの分割比率",
+      "closeDialog": "ダイアログを閉じる",
+      "openCommandPalette": "コマンドパレット",
+      "closeCommandPalette": "コマンドパレットを閉じる",
+      "setWindowTitle": "ウィンドウのタイトルを設定"
+    },
+    "help": {
+      "about": "バージョン情報…"
+    }
+  },
+  "preview": {
+    "label": "組版プレビュー",
+    "previous": "前のページ",
+    "next": "次のページ",
+    "position": "{page} / {total}",
+    "page": "プレビュー {page} ページ目",
+    "zoomOut": "縮小",
+    "zoomIn": "拡大"
+  },
+  "window": {
+    "untitled": "無題",
+    "title": "{name} - Tepst",
+    "titleDirty": "● {name} - Tepst"
+  },
+  "toolbar": {
+    "label": "ツールバー",
+    "recentFiles": "最近使ったファイル",
+    "group": {
+      "file": "ファイル",
+      "history": "履歴",
+      "text": "文字",
+      "paragraph": "段落",
+      "list": "リスト",
+      "align": "揃え",
+      "insert": "挿入",
+      "typesetting": "数式・Typst",
+      "actions": "表示・操作"
+    }
+  },
+  "dialog": {
+    "cancel": "キャンセル",
+    "link": {
+      "title": "リンクを設定",
+      "url": "URL",
+      "submit": "設定"
+    },
+    "discard": {
+      "title": "未保存の変更",
+      "message": "未保存の変更を破棄して続けますか？",
+      "confirm": "変更を破棄"
+    },
+    "removeUnusedImages": {
+      "title": "使っていない画像を削除",
+      "message": "文書のどこからも使われていない画像など {count} 個（合計 {size}）を、次の保存からファイルに書きません。",
+      "note": "保存するまでは、文書を閉じればファイルは変わりません。保存した後も、この文書を開いている間は、元に戻した図の画像を保存し直せます。",
+      "confirm": "削除"
+    },
+    "sameNamePdfConflict": {
+      "title": "同じ名前の PDF があります",
+      "message": "{fileName} は、この文書から出力した PDF ではないようです。上書きしますか。",
+      "note": "上書きすると、次からはこの文書の PDF として確認せずに上書きします。",
+      "overwrite": "上書き",
+      "saveAs": "別名で出力…"
+    },
+    "documentSettings": {
+      "title": "文書設定"
+    },
+    "documentSettingsMismatch": {
+      "title": "文書の設定がアプリの設定と違います",
+      "message": "この文書の次の設定が、アプリの既定の文書の設定と違います。アプリの設定に合わせますか。",
+      "apply": "アプリの設定に合わせる",
+      "keep": "このままにする",
+      "item": {
+        "math": {
+          "trailingPunctuation": "数式の句読点（別行数式の中へ移す句読点）"
+        }
+      }
+    },
+    "about": {
+      "title": "バージョン情報",
+      "version": "バージョン: {version}",
+      "license": "ライセンス: {license}",
+      "viewLicenseText": "ライセンス全文を表示",
+      "thirdPartyTitle": "第三者ライセンス一覧",
+      "search": "パッケージ・フォント・ライセンスを検索",
+      "loading": "ライセンス一覧を読み込んでいます…",
+      "loadFailed": "ライセンス一覧を読み込めませんでした。",
+      "empty": "一致する項目はありません。",
+      "sections": {
+        "fonts": "同梱フォント ({count})",
+        "rust": "Rust 依存クレート ({count})",
+        "npm": "JavaScript / TypeScript 依存パッケージ ({count})"
+      }
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "application": "アプリ設定",
+    "language": "表示言語",
+    "theme": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "defaultMathSyntax": "数式の既定の入力形式",
+    "viewMode": "プレビューの表示モード",
+    "editorOnly": "エディタのみ",
+    "split": "並べて表示",
+    "currentDocument": "現在の文書",
+    "documentDefaults": "既定の文書設定",
+    "confirmDocumentSettings": "文書を開くときに、既定値と違っていれば確認する項目",
+    "saveDocumentDefaults": "既定の文書設定を保存"
+  },
+  "documentSettings": {
+    "apply": "適用",
+    "sections": {
+      "text": "文字",
+      "page": "ページ",
+      "margin": "余白",
+      "math": "数式"
+    },
+    "latinFont": "欧文フォント",
+    "cjkFont": "和文フォント",
+    "cjkFontNone": "指定なし",
+    "size": "文字サイズ",
+    "leading": "行間",
+    "lang": "組版の言語",
+    "justify": "両端揃え",
+    "firstLineIndent": "段落の字下げ",
+    "firstLineIndentAmount": "字下げの量",
+    "trailingPunctuation": "別行数式の中へ移す句読点",
+    "punctuationNames": {
+      "comma": "半角カンマ (,)",
+      "period": "半角ピリオド (.)",
+      "semicolon": "セミコロン (;)",
+      "colon": "コロン (:)",
+      "fullwidthComma": "全角カンマ (，)",
+      "fullwidthPeriod": "全角ピリオド (．)",
+      "ideographicComma": "読点 (、)",
+      "ideographicPeriod": "句点 (。)"
+    },
+    "paper": "用紙サイズ",
+    "orientation": "向き",
+    "columns": "段数",
+    "headingNumbering": "見出し番号",
+    "headingNumberingNone": "なし",
+    "marginTop": "上",
+    "marginBottom": "下",
+    "marginLeft": "左",
+    "marginRight": "右",
+    "paperNames": {
+      "a4": "A4",
+      "a3": "A3",
+      "a5": "A5",
+      "jis-b4": "B4 (JIS)",
+      "jis-b5": "B5 (JIS)",
+      "us-letter": "US Letter",
+      "us-legal": "US Legal"
+    },
+    "orientations": {
+      "portrait": "縦",
+      "landscape": "横"
+    },
+    "langs": {
+      "ja": "日本語 (ja)",
+      "en": "英語 (en)"
+    },
+    "errors": {
+      "size": "正の絶対長を指定してください（例: 10.5pt）",
+      "leading": "0 以上の長さを指定してください（例: 1.0em）",
+      "margin": "0 以上の長さを指定してください（例: 20mm）",
+      "columns": "1〜1000 の整数を指定してください",
+      "paper": "対応している用紙サイズを選んでください",
+      "lang": "2〜3 文字の言語コードを選んでください",
+      "headingNumbering": "有効な見出し番号の形式を選んでください",
+      "firstLineIndent": "正の長さを指定してください（例: 1em）",
+      "trailingPunctuation": "対応していない句読点または重複が含まれています。スイッチを操作すると取り除きます"
+    }
+  },
+  "editor": {
+    "figure": {
+      "loading": "画像を読み込んでいます…",
+      "missing": "画像がありません"
+    }
+  },
+  "mathEditor": {
+    "titleInline": "インライン数式の編集",
+    "titleDisplay": "ディスプレイ数式の編集",
+    "syntaxLabel": "構文: {syntax}",
+    "syntax": {
+      "typst": "Typst",
+      "latex": "LaTeX",
+      "latexGui": "LaTeX"
+    },
+    "source": "数式のソース",
+    "submit": "確定",
+    "cancel": "取り消し",
+    "preview": "組版結果",
+    "previewPending": "組版中",
+    "previewComposing": "変換を確定すると組版します",
+    "previewFailed": "組版できませんでした"
+  },
+  "rawTypstEditor": {
+    "title": "Typst ソースの編集",
+    "source": "Typst ソース",
+    "submit": "確定",
+    "cancel": "取り消し"
+  },
+  "figureEditor": {
+    "title": "図の編集",
+    "width": "幅",
+    "widthMode": {
+      "natural": "元の大きさ",
+      "relative": "本文の幅に対する割合（%）",
+      "kept": "今の値（{width}）"
+    },
+    "percent": "割合（%）",
+    "percentHint": "0 より大きく {max} 以下",
+    "align": "配置",
+    "alignOption": {
+      "left": "左",
+      "center": "中央",
+      "right": "右"
+    },
+    "submit": "確定",
+    "cancel": "取り消し",
+    "addCaption": "キャプションを追加",
+    "widthError": {
+      "empty": "割合を入力してください",
+      "notNumber": "数を入力してください（例: 50）",
+      "outOfRange": "0 より大きく {max} 以下の数を入力してください"
+    }
+  },
+  "status": {
+    "pdfExport": {
+      "running": "PDF を出力しています"
+    },
+    "file": {
+      "running": "ファイルを処理しています",
+      "saved": "{fileName} に保存しました"
+    },
+    "typesetting": {
+      "unknown": "不明",
+      "pages": "ページ数: {count}",
+      "diagnosticsUnknown": "診断: 不明",
+      "diagnostics": "エラー: {errors}・警告: {warnings}",
+      "elapsed": "コンパイル時間: {time} ms",
+      "stale": "値が古い可能性があります",
+      "running": "組版中",
+      "error": "エラー",
+      "warning": "警告",
+      "pdf": "PDF 出力前の診断"
+    }
+  },
+  "error": {
+    "INVALID_DOCUMENT": "文書の内容が正しくありません",
+    "UNSUPPORTED_SCHEMA": "この文書は新しい版の Tepst で作られたため開けません",
+    "COMPILE": "組版に失敗しました",
+    "ASSET_NOT_FOUND": "図の画像が見つかりません",
+    "PACKAGE": "パッケージの取得に失敗しました",
+    "IO": "ファイルの読み書きに失敗しました",
+    "FILE_IN_USE": "ほかのアプリがファイルを開いているため、書き込めません。そのアプリでファイルを閉じてから、もう一度実行してください",
+    "INTERNAL": "内部エラーが発生しました"
+  },
+  "palette": {
+    "title": "コマンドパレット",
+    "search": "操作を検索",
+    "empty": "一致する操作はありません",
+    "unavailable": "実行できません",
+    "close": "閉じる"
+  },
+  "notification": {
+    "dismiss": "通知を閉じる",
+    "pdfSaved": "PDF を {fileName} に保存しました",
+    "externalTool": "外部のツールで出力された可能性があり、差分を正しく検知できないことがあります。",
+    "saveIo": "保存できませんでした。ファイルに書き込めるか、外部で変更されていないかを確かめてください。解決しないときは、編集した内容を控えてから、ファイルを開き直してください。",
+    "saveAsIo": "保存できませんでした。保存先に書き込めるかを確かめてください。解決しないときは、編集した内容を控えてから、ファイルを開き直してください。",
+    "insertImageInvalid": "画像を取り込めませんでした。PNG・JPEG・GIF・WebP・SVG の画像で、拡張子が中身の形式と合っているか、1 枚 64 MiB 以内か、文書の画像の合計が 256 MiB を超えないかを確かめてください。",
+    "tableInCell": "表はセルの外に貼り付けてください。",
+    "tableRepairTooLarge": "表を補正するために必要なセルが多すぎるため、変更できませんでした。",
+    "unusedImagesRemoved": "使っていない画像など {count} 個を、次の保存でファイルから除きます。",
+    "noUnusedImages": "使っていない画像はありません。",
+    "unusedImagesNotChecked": "文書に誤りがあるか組版に失敗したため、使っている画像を確かめられず、削除しませんでした。誤りを直してから、もう一度実行してください。",
+    "unusedImagesChanged": "確かめる間に文書が変わったため、削除しませんでした。もう一度実行してください。",
+    "unusedImagesKept": "組版で使っている画像を確かめられなかったため、使っていない画像を削除せずに保存しました。",
+    "sameNamePdfNotWritten": "{fileName} がこの文書から出力した PDF かを確かめられず、ほかの画面が開いていたため確認を出せなかったので、書きませんでした。もう一度実行すると、上書きするかを確認します。",
+    "operationFailed": "{operation} — {error}",
+    "operation": {
+      "open": "文書を開く",
+      "save": "文書を保存",
+      "saveAs": "名前を付けて保存",
+      "exportPdf": "PDF を出力",
+      "saveSettings": "設定を保存",
+      "insertImage": "画像を挿入",
+      "removeUnusedImages": "使っていない画像を削除",
+      "devAction": "開発版の操作"
+    },
+    "dismissMessage": "通知を閉じる — {text}",
+    "title": "通知",
+    "notImplemented": "「{label}」は未実装です"
+  },
+  "unit": {
+    "bytes": "{value} バイト",
+    "kibibytes": "{value} KiB",
+    "mebibytes": "{value} MiB"
+  }
+}

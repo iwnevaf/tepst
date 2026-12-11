@@ -1,0 +1,19 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#18)
+#
+# 文章の lint（textlint）の設定。docs/10_conventions.md §1.4 の規約を検査する。
+# 対象のファイルは package.json の lint:docs、除外は .textlintignore に書く。
+rules:
+  # 常体（である調）にそろえる（10 §1.4）。
+  # 見出しは体言止めが多いので文体を問わず、本文と箇条書きは「である」に寄せる。
+  # このルールは引用（>）・強調・リンクの中を検査しない（ルール側で固定）。
+  no-mix-dearu-desumasu:
+    preferInHeader: ''
+    preferInBody: である
+    preferInList: である
+    strict: false
+  # 日本語と英数字のあいだに半角スペースを入れる（10 §1.4）。
+  # 全角の句読点・括弧の前後には入れない（exceptPunctuation の既定）。
+  ja-space-between-half-and-full-width:
+    space: always
+    # 既定では段落の地の文しか検査しない。表・引用・強調・リンクの中も検査する
+    lintStyledNode: true

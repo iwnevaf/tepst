@@ -1,0 +1,25 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-11-01 (#57)
+# 英語の綴りの検査（docs/10_conventions.md §5.1）。`pnpm verify:local` で実行する。
+# 誤りではない語は、理由を書いて extend-words に足す。
+
+[default.extend-words]
+# OpenDocument Format の略
+ODF = "ODF"
+# Typst の数式の演算子名（hom。準同型の集合）
+hom = "hom"
+# ZIP の deflate を扱う依存 crate の名前（flate2）
+flate = "flate"
+
+[files]
+extend-exclude = [
+  # 依存の名前・ハッシュが並ぶだけなので検査しない
+  "pnpm-lock.yaml",
+  "Cargo.lock",
+  # 数式の描画の期待値（SVG）。字形の ID のハッシュとパスの数値が並ぶだけなので検査しない
+  "fixtures/expected/math/",
+  # 第三者ライセンス一覧の生成物。外部クレート・npm パッケージ・著作者名・本文が並ぶため検査しない（#147）
+  "resources/licenses/",
+  "packages/app-core/src/licenses/third-party-licenses.json",
+  # 公開の設定（NG ワードの一覧など。ADR-0013 の D7）。本名などの語を足しても、typos のログに出さないため（#562）
+  "private/",
+]

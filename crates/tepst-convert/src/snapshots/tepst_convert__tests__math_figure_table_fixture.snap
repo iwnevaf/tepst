@@ -1,0 +1,26 @@
+---
+source: crates/tepst-convert/src/lib.rs
+expression: out.main_source
+---
+#set page(paper: "a4", flipped: false, margin: (top: 25mm, bottom: 25mm, left: 20mm, right: 20mm), columns: 1)
+#set text(font: ("XITS", "Noto Serif JP"), size: 10.5pt, lang: "ja")
+#show math.equation: set text(font: ("XITS Math", "XITS", "Noto Serif JP"))
+#set par(leading: 1.0em, justify: true)
+#show title: set align(center)
+#show title: set par(justify: false)
+#set heading(numbering: "1.1")
+Typst で\u{20}$a^2 + b^2 = c^2$、LaTeX で\u{20}$1/2$
+
+$ integral_(0)^(1) x thin dif x $
+
+$ sum_(k=1)^n k = (n(n+1))/2 \
+  "入力途中" + ( $
+
+#figure(image("assets/fig1.png", width: 60%), caption: [図 1])
+
+#[#show figure: set align(right)
+#figure(image("assets/fig2.svg"), numbering: none)]
+
+#align(center, block(align(start, table(columns: 3, table.header([], table.cell(colspan: 2)[#set text(weight: "bold")
+結合した見出し]), table.cell(rowspan: 2)[#set text(weight: "bold")
+$x$], [], [], table.cell(colspan: 2)[]))))

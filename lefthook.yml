@@ -1,0 +1,40 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-11-01 (#57)
+# コミット前の確認（docs/10_conventions.md §5.2）。`pnpm install` の prepare で Git のフックに入る。
+# ステージしたファイル（{staged_files}）だけを検査し、書き換えはしない（直すのは各自）。
+# Windows では Git for Windows の sh で動き、pnpm が PATH に要る（07 §1）。
+# Windows では run の中の二重引用符で `sh -c` の引数が崩れるので、run の中の文字列は一重引用符で書く。
+# 検査するのは作業ツリーのファイル（ステージした内容ではない）。rustfmt は .rs を変えたときにワークスペース全体を見る。
+#
+# typos・gitleaks は npm に無いので、各自で入れる（07 §1）。入っていなければ省略する（`pnpm verify:local` で検査する）。
+
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: '*.{ts,js,mjs,cjs,vue,json,jsonc,yml,yaml,css}'
+      run: pnpm exec prettier --check --ignore-unknown {staged_files}
+    eslint:
+      glob: '*.{ts,js,mjs,cjs,vue}'
+      run: pnpm exec eslint --no-warn-ignored {staged_files}
+    rustfmt:
+      glob: '*.rs'
+      run: cargo fmt --all --check
+    markdownlint:
+      glob: '*.md'
+      run: pnpm exec markdownlint-cli2 --no-globs {staged_files}
+    textlint:
+      glob: '*.md'
+      run: pnpm exec textlint {staged_files}
+    typos:
+      run: |
+        if ! command -v typos >/dev/null 2>&1; then echo 'typos が無いので省略する（07 §1）'; exit 0; fi
+        typos --force-exclude {staged_files}
+    gitleaks:
+      run: |
+        if ! command -v gitleaks >/dev/null 2>&1; then echo 'gitleaks が無いので省略する（07 §1）'; exit 0; fi
+        gitleaks git --pre-commit --staged --no-banner --redact .
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}

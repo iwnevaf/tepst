@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "正規化",
+    "author": "",
+    "lang": "ja",
+    "createdAt": "2026-10-30T02:00:00Z",
+    "updatedAt": "2026-10-30T02:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": {
+        "top": "25mm",
+        "bottom": "25mm",
+        "left": "20mm",
+        "right": "20mm"
+      },
+      "columns": 1
+    },
+    "text": {
+      "font": [
+        "XITS",
+        "Noto Serif JP"
+      ],
+      "size": "10.5pt",
+      "lang": "ja",
+      "leading": "1.0em",
+      "justify": true
+    },
+    "heading": {
+      "numbering": "1.1"
+    },
+    "math": {
+      "trailingPunctuation": [
+        ",",
+        "."
+      ]
+    },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "heading",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c00",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "見出し"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c01",
+      "children": [
+        {
+          "type": "text",
+          "text": "太字",
+          "marks": [
+            "bold",
+            "code"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "と"
+        },
+        {
+          "type": "text",
+          "text": "斜体",
+          "marks": [
+            "italic",
+            "underline",
+            "strike"
+          ]
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "link",
+          "url": "https://typst.app",
+          "children": [
+            {
+              "type": "text",
+              "text": "Typst"
+            }
+          ]
+        },
+        {
+          "type": "footnote",
+          "content": [
+            {
+              "type": "text",
+              "text": "脚注",
+              "marks": [
+                "italic"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "pluginInline",
+          "plugin": "chem",
+          "node": "formula",
+          "children": [
+            {
+              "type": "text",
+              "text": "H2O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c02",
+      "children": []
+    },
+    {
+      "type": "codeBlock",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c03",
+      "src": "言語が空"
+    },
+    {
+      "type": "figure",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c04",
+      "asset": "assets/fig1.png",
+      "caption": [
+        {
+          "type": "text",
+          "text": "図 1",
+          "marks": [
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c05",
+      "rows": [
+        {
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c06",
+          "cells": [
+            {
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c07",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c08",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "セル",
+                      "marks": [
+                        "bold",
+                        "underline"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c09",
+      "items": [
+        {
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c0a",
+          "children": [
+            {
+              "type": "blockquote",
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c0b",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c0c",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "引用"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pluginBlock",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c0d",
+      "plugin": "theorem-box",
+      "node": "theorem",
+      "children": [
+        {
+          "type": "paragraph",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6c0e",
+          "children": [
+            {
+              "type": "text",
+              "text": "定理",
+              "marks": [
+                "strike"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

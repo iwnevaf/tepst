@@ -1,0 +1,42 @@
+[
+  {
+    "unixMillis": 0,
+    "random": "000000000000",
+    "id": "00000000-0000-7000-8000-0000e428f315"
+  },
+  {
+    "unixMillis": 0,
+    "random": "ffffffffffff",
+    "id": "00000000-0000-7fff-bfff-ffff2d549737"
+  },
+  {
+    "unixMillis": 1,
+    "random": "010203040506",
+    "id": "00000000-0001-7102-8304-05062a8a1ed5"
+  },
+  {
+    "unixMillis": 1730253600000,
+    "random": "7d4e8b1c2d3e",
+    "id": "0192db26-b500-7d4e-8b1c-2d3e2f81d30d"
+  },
+  {
+    "unixMillis": 1762387200000,
+    "random": "f00fc03f807f",
+    "id": "019a5676-8800-700f-803f-807f99c9f7cf"
+  },
+  {
+    "unixMillis": 1762387200001,
+    "random": "123456789abc",
+    "id": "019a5676-8801-7234-9678-9abc31d8de3f"
+  },
+  {
+    "unixMillis": 281474976710655,
+    "random": "a5a5a5a5a5a5",
+    "id": "ffffffff-ffff-75a5-a5a5-a5a57a8fe35d"
+  },
+  {
+    "unixMillis": 281474976710661,
+    "random": "5a5a5a5a5a5a",
+    "id": "00000000-0005-7a5a-9a5a-5a5a068d996a"
+  }
+]

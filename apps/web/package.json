@@ -1,0 +1,28 @@
+{
+  "name": "@tepst/app-web",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "Web 版（ブラウザのみ）。エンジンは Web Worker 上の WASM で動く",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:contract": "vitest run --config vitest.contract.config.ts"
+  },
+  "dependencies": {
+    "@tepst/app": "workspace:*",
+    "@tepst/app-core": "workspace:*",
+    "@tepst/platform": "workspace:*",
+    "comlink": "^4.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "happy-dom": "^21.0.4",
+    "vue-tsc": "^3.3.13"
+  }
+}

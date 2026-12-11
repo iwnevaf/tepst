@@ -1,0 +1,7 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+# stable の版をピン留めし、ローカル・各 worktree で同じコンパイラを使う。版の更新は PR で行う。
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

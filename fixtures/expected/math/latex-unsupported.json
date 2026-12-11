@@ -1,0 +1,12 @@
+{
+  "result": {
+    "type": "failed",
+    "diagnostics": [
+      {
+        "severity": "error",
+        "message": "この LaTeX の命令は使えません: \\newcommand",
+        "hints": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+
+[package]
+name = "tepst-wasm"
+description = "Web 版のための wasm-bindgen バインディング"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+tepst-model.workspace = true
+tepst-render.workspace = true
+js-sys.workspace = true
+serde.workspace = true
+serde-wasm-bindgen.workspace = true
+# 開いた文書を JSON の文字列にして JS に渡す（大きな整数で失敗しないため。#156）
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+
+# wasm-pack がカスタムプロファイルで実行する wasm-opt の設定（03 §5.3）
+[package.metadata.wasm-pack.profile.custom]
+wasm-opt = ["-Oz"]
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Oz"]

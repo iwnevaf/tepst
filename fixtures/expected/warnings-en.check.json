@@ -1,0 +1,39 @@
+{
+  "generation": 1,
+  "pageCount": 1,
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "message": "数式の構文が正しくありません: unclosed delimiter",
+      "blockId": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b02",
+      "mathId": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b05",
+      "range": {
+        "start": 3,
+        "end": 3
+      },
+      "hints": []
+    },
+    {
+      "severity": "warning",
+      "message": "数式の途中に $ があります",
+      "blockId": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b04",
+      "mathId": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b07",
+      "range": {
+        "start": 3,
+        "end": 4
+      },
+      "hints": []
+    },
+    {
+      "severity": "warning",
+      "message": "unknown font family: tepst no such font",
+      "blockId": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b03",
+      "range": {
+        "start": 12,
+        "end": 32
+      },
+      "hints": []
+    }
+  ],
+  "elapsedMs": 0
+}

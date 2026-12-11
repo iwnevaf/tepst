@@ -1,0 +1,5 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+# stable の rustfmt で使える設定だけにする（docs/10_conventions.md §2.1）。
+max_width = 100
+newline_style = "Unix"
+use_field_init_shorthand = true

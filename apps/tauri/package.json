@@ -1,0 +1,27 @@
+{
+  "name": "@tepst/app-tauri",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "Windows 版（Tauri 2）。エンジンは Rust プロセスで動く",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../scripts/dev-tauri.ts",
+    "build": "tauri build",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tepst/app": "workspace:*",
+    "@tepst/app-core": "workspace:*",
+    "@tepst/platform": "workspace:*"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "vue-tsc": "^3.3.13"
+  }
+}

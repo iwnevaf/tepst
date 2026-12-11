@@ -1,0 +1,16 @@
+{
+  "name": "@tepst/platform",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "PlatformApi・EngineApi と共通の型（型と小さなユーティリティだけを置く）",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

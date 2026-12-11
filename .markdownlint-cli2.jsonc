@@ -1,0 +1,20 @@
+// 初版: Claude Code / claude-opus-5-5 / 2026-11-01 (#57)
+// Markdown の書式の検査（docs/10_conventions.md §5.1）。pnpm lint:md で実行する。
+{
+  "config": {
+    "default": true,
+    // 日本語の文は途中で改行しないので、行の長さは見ない
+    "MD013": false,
+    // 表のセルの改行（<br>）・mermaid のラベルなどで HTML を使う
+    "MD033": false,
+    // 表の区切り行は `|---|` の形で書き、桁揃えはしない（#38）
+    "MD060": false,
+    // 「概要」「理由」など、別の節の下に同じ見出しを置くのは許す
+    "MD024": { "siblings_only": true },
+    // GitHub のアラート（`> [!NOTE]` など）を続けて書くときは、空行で別の引用に分ける
+    "MD028": false,
+  },
+  "globs": ["**/*.md"],
+  // .gitignore に書いたもの（node_modules・生成物など）は検査しない
+  "gitignore": true,
+}

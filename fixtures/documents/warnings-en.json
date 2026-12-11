@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "docId": "f779334f140a4addad526982aec9568c",
+    "title": "無題",
+    "author": "",
+    "lang": "en",
+    "createdAt": "2026-10-30T02:00:00Z",
+    "updatedAt": "2026-10-30T02:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": {
+        "top": "25mm",
+        "bottom": "25mm",
+        "left": "20mm",
+        "right": "20mm"
+      },
+      "columns": 1
+    },
+    "text": {
+      "font": ["XITS", "Noto Serif JP"],
+      "size": "10.5pt",
+      "lang": "en",
+      "leading": "1.0em",
+      "justify": true
+    },
+    "heading": {
+      "numbering": "1.1"
+    },
+    "math": {
+      "trailingPunctuation": [",", "."]
+    },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b01",
+      "children": [
+        {
+          "type": "text",
+          "text": "Warnings do not stop the preview."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b02",
+      "children": [
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b05",
+          "display": true,
+          "syntax": "typst",
+          "src": "a$b"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b04",
+      "children": [
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b06",
+          "syntax": "typst",
+          "src": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b07",
+          "syntax": "typst",
+          "src": "α a$ b $c"
+        }
+      ]
+    },
+    {
+      "type": "rawTypst",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b03",
+      "src": "#text(font: \"Tepst No Such Font\")[Fallback font]"
+    }
+  ]
+}

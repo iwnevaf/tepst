@@ -1,0 +1,25 @@
+{
+  "name": "@tepst/app-core",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "AppApi の実装: アプリ全体の状態と Action（UI フレームワーク・部品ライブラリに依存しない。ADR-0007）",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./dev-placeholders": "./src/dev-placeholders.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tepst/editor-core": "workspace:*",
+    "@tepst/platform": "workspace:*"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
+  }
+}

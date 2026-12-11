@@ -1,0 +1,31 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#16)
+
+[package]
+name = "tepst-model"
+description = "Tepst のドキュメントモデル（独自 AST）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# TS の型を packages/platform/src/generated に書き出す（pnpm gen:types。docs/07_build_and_release.md §2）
+ts-export = ["dep:ts-rs"]
+# document.json の JSON Schema を生成する
+json-schema = ["dep:schemars"]
+
+[dependencies]
+serde.workspace = true
+# preserve_order: 未知のノードのキーの順序を保つ。float_roundtrip: 小数を読み直しても値と表記が
+# 変わらないようにする（既定の読み方では一部の小数の最後の桁がずれる。docs/05_document_model.md §4.2）
+serde_json = { workspace = true, features = ["preserve_order", "float_roundtrip"] }
+schemars = { workspace = true, optional = true }
+thiserror.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+jsonschema.workspace = true

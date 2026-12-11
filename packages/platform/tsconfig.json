@@ -1,0 +1,5 @@
+// 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#17)
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "vitest.config.ts"]
+}

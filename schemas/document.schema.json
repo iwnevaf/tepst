@@ -1,0 +1,1083 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document",
+  "description": "文書。独自 AST のルートで、保存の単位になる。",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "description": "スキーマの版。この JSON Schema は今の版の文書を表す。",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "meta": {
+      "description": "文書のメタ情報。",
+      "$ref": "#/$defs/DocumentMeta"
+    },
+    "settings": {
+      "description": "文書設定。",
+      "$ref": "#/$defs/DocumentSettings"
+    },
+    "body": {
+      "description": "ブロックの並び。",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/BlockNode"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": ["schemaVersion", "meta", "settings", "body"],
+  "$defs": {
+    "DocumentMeta": {
+      "description": "文書のメタ情報。",
+      "type": "object",
+      "properties": {
+        "docId": {
+          "description": "文書の永続 ID。未割り当ての文書でも読み込めるようにする（05 §4.3）。",
+          "type": ["string", "null"],
+          "maxLength": 32,
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "title": {
+          "description": "題名。",
+          "type": "string"
+        },
+        "author": {
+          "description": "著者。",
+          "type": "string"
+        },
+        "lang": {
+          "description": "文書の言語。",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "作成日時（RFC 3339 の UTC）。",
+          "type": "string"
+        },
+        "updatedAt": {
+          "description": "更新日時（RFC 3339 の UTC）。パッケージ形式だけが持ち、フォルダ形式では持たない（05 §4.1）。",
+          "type": ["string", "null"]
+        },
+        "generator": {
+          "description": "文書を作ったソフトと版（`tepst/1.0.0` など）。文書を作ったときに書き、保存では書き換えない（05 §2）。",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["title", "author", "lang", "createdAt", "generator"]
+    },
+    "DocumentSettings": {
+      "description": "文書設定。既定値は 05 §2 の例と同じである。",
+      "type": "object",
+      "properties": {
+        "page": {
+          "description": "ページの設定。",
+          "$ref": "#/$defs/PageSettings"
+        },
+        "text": {
+          "description": "文字の設定。",
+          "$ref": "#/$defs/TextSettings"
+        },
+        "heading": {
+          "description": "見出しの設定。",
+          "$ref": "#/$defs/HeadingSettings"
+        },
+        "math": {
+          "description": "数式の設定。",
+          "$ref": "#/$defs/MathSettings"
+        },
+        "template": {
+          "description": "テンプレートの名前。",
+          "type": "string"
+        },
+        "plugins": {
+          "description": "使うプラグインと版。",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PluginRef"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": ["page", "text", "heading", "math", "template", "plugins"]
+    },
+    "PageSettings": {
+      "description": "ページの設定。",
+      "type": "object",
+      "properties": {
+        "paper": {
+          "description": "用紙（`a4` など）。Typst の用紙名をそのまま持つ。",
+          "type": "string"
+        },
+        "orientation": {
+          "description": "用紙の向き。",
+          "$ref": "#/$defs/PageOrientation"
+        },
+        "margin": {
+          "description": "余白。",
+          "$ref": "#/$defs/PageMargin"
+        },
+        "columns": {
+          "description": "段組の段数（1 以上）。",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1,
+          "maximum": 4294967295
+        }
+      },
+      "additionalProperties": false,
+      "required": ["paper", "orientation", "margin", "columns"]
+    },
+    "PageOrientation": {
+      "description": "用紙の向き。",
+      "oneOf": [
+        {
+          "description": "縦。",
+          "type": "string",
+          "const": "portrait"
+        },
+        {
+          "description": "横。",
+          "type": "string",
+          "const": "landscape"
+        }
+      ]
+    },
+    "PageMargin": {
+      "description": "余白。どの値も単位の付いた文字列（`25mm` など）で持つ。",
+      "type": "object",
+      "properties": {
+        "top": {
+          "description": "上。",
+          "type": "string"
+        },
+        "bottom": {
+          "description": "下。",
+          "type": "string"
+        },
+        "left": {
+          "description": "左。",
+          "type": "string"
+        },
+        "right": {
+          "description": "右。",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["top", "bottom", "left", "right"]
+    },
+    "TextSettings": {
+      "description": "文字の設定。",
+      "type": "object",
+      "properties": {
+        "font": {
+          "description": "フォント名の並び。先頭から順に使う。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "size": {
+          "description": "文字の大きさ（`10.5pt` など）。",
+          "type": "string"
+        },
+        "lang": {
+          "description": "組版の言語。",
+          "type": "string"
+        },
+        "leading": {
+          "description": "行間（`1.0em` など）。",
+          "type": "string"
+        },
+        "justify": {
+          "description": "両端揃えにするか。",
+          "type": "boolean"
+        },
+        "firstLineIndent": {
+          "description": "段落の字下げの量（`1em` など）。省略すると字下げをしない。`null` は誤り（05 §2、ADR-0011）。",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["font", "size", "lang", "leading", "justify"]
+    },
+    "HeadingSettings": {
+      "description": "見出しの設定。",
+      "type": "object",
+      "properties": {
+        "numbering": {
+          "description": "見出しの番号の形式（`1.1` など。Typst の番号の形式）。無ければ番号を付けない。`null` と空文字列は誤り。",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "MathSettings": {
+      "description": "数式の設定（05 §2、ADR-0011）。",
+      "type": "object",
+      "properties": {
+        "trailingPunctuation": {
+          "description": "別行数式の直後から式の内側へ移す句読点の並び。空の並びは「移さない」。値の検査は変換で行う。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": ["trailingPunctuation"]
+    },
+    "PluginRef": {
+      "description": "文書が使うプラグインと版。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "プラグイン ID。",
+          "type": "string"
+        },
+        "version": {
+          "description": "プラグインの版。",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["id", "version"]
+    },
+    "BlockNode": {
+      "description": "ブロック（縦に並ぶ要素）。未知のノード以外は `id` を持つ。",
+      "anyOf": [
+        {
+          "description": "表題。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "title"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "children": {
+              "description": "表題の中身。",
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/InlineNode"
+                  },
+                  {
+                    "not": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "math"
+                        },
+                        "display": {
+                          "const": true
+                        }
+                      },
+                      "required": ["type", "display"]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "children"]
+        },
+        {
+          "description": "見出し。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "heading"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "level": {
+              "description": "見出しの階層。1 から 6 で、1 が最上位である。",
+              "type": "integer",
+              "format": "uint8",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "children": {
+              "description": "見出しの中身。",
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/InlineNode"
+                  },
+                  {
+                    "not": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "math"
+                        },
+                        "display": {
+                          "const": true
+                        }
+                      },
+                      "required": ["type", "display"]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "level", "children"]
+        },
+        {
+          "description": "段落。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "paragraph"
+            },
+            "id": {
+              "description": "ブロックの ID（UUIDv7）。作成時に付け、文書が続く限り変えない（05 §2）。",
+              "type": "string"
+            },
+            "align": {
+              "description": "段落の揃え。無ければ文書の設定に従う。",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ParagraphAlign"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "children": {
+              "description": "段落の中身。",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/InlineNode"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "children"]
+        },
+        {
+          "description": "箇条書き。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "bulletList"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "items": {
+              "description": "リストの項目。",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ListItem"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "items"]
+        },
+        {
+          "description": "番号付きリスト。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "orderedList"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "items": {
+              "description": "リストの項目。",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ListItem"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "items"]
+        },
+        {
+          "description": "引用。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "blockquote"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "children": {
+              "description": "引用の中身。",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BlockNode"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "children"]
+        },
+        {
+          "description": "コードブロック。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "codeBlock"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "language": {
+              "description": "構文強調に使う言語の名前（Typst の `raw` の `lang`）。無ければ強調しない。",
+              "type": ["string", "null"]
+            },
+            "src": {
+              "description": "コード。書かれた文字列のまま持つ。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "src"]
+        },
+        {
+          "description": "図（画像とキャプション）。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "figure"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "asset": {
+              "description": "画像のパス（`assets/` の下のファイルパス。05 §4.1）。ここでは中身を検査しない。",
+              "type": "string"
+            },
+            "width": {
+              "description": "画像の幅（`\"60%\"` など）。無ければ画像の元の大きさで置く。",
+              "type": ["string", "null"]
+            },
+            "align": {
+              "description": "図の配置。既定値の中央は出力しない（05 §4.2）。",
+              "$ref": "#/$defs/FigureAlign"
+            },
+            "caption": {
+              "description": "キャプション。空ならキャプションを付けない。",
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/InlineNode"
+                  },
+                  {
+                    "not": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "math"
+                        },
+                        "display": {
+                          "const": true
+                        }
+                      },
+                      "required": ["type", "display"]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "asset", "caption"]
+        },
+        {
+          "description": "表。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "table"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "headerRows": {
+              "description": "先頭から何行を見出し行にするか（Typst の `table.header`）。既定値 0 は出力しない。",
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "headerColumns": {
+              "description": "先頭から何列を見出し列にするか。既定値 0 は出力しない。",
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "rows": {
+              "description": "表の行。1 行以上を持つ。",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TableRow"
+              },
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "rows"]
+        },
+        {
+          "description": "水平線。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "horizontalRule"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id"]
+        },
+        {
+          "description": "改ページ。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "pageBreak"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id"]
+        },
+        {
+          "description": "Typst のソースを直接書くブロック（F-16）。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "rawTypst"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "src": {
+              "description": "Typst のソース。書かれた文字列のまま持つ。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "src"]
+        },
+        {
+          "description": "プラグインのブロック。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "pluginBlock"
+            },
+            "id": {
+              "description": "ブロックの ID（05 §2）。",
+              "type": "string"
+            },
+            "plugin": {
+              "description": "プラグイン ID（10 §4）。",
+              "type": "string"
+            },
+            "node": {
+              "description": "プラグインの中でのノードの名前。",
+              "type": "string"
+            },
+            "attrs": {
+              "description": "ノードの属性。中身はプラグインが決めるので、元の JSON のまま持つ。",
+              "type": "object",
+              "additionalProperties": true
+            },
+            "children": {
+              "description": "ノードの中身。",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BlockNode"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "plugin", "node"]
+        },
+        {
+          "description": "未知のノード（将来の版のノードなど）。既知のブロック・インラインのどれでもない `type` を持つ。中身は検査せず、元の JSON のまま保持する。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "not": {
+                "enum": [
+                  "title",
+                  "heading",
+                  "paragraph",
+                  "bulletList",
+                  "orderedList",
+                  "blockquote",
+                  "codeBlock",
+                  "figure",
+                  "table",
+                  "horizontalRule",
+                  "pageBreak",
+                  "rawTypst",
+                  "pluginBlock",
+                  "text",
+                  "math",
+                  "hardBreak",
+                  "footnote",
+                  "link",
+                  "pluginInline",
+                  "mathBlock",
+                  "mathInline"
+                ]
+              }
+            }
+          },
+          "required": ["type"]
+        }
+      ]
+    },
+    "InlineNode": {
+      "description": "インライン（段落の中に並ぶ要素）。",
+      "anyOf": [
+        {
+          "description": "テキスト。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "text"
+            },
+            "text": {
+              "description": "文字列。",
+              "type": "string"
+            },
+            "marks": {
+              "description": "テキストに付くマーク。",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TextMark"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "text"]
+        },
+        {
+          "description": "数式（05 §2、ADR-0011）。`display: true` の別行数式は、段落の `children` の直下だけに置ける。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "math"
+            },
+            "id": {
+              "description": "数式の ID（05 §2・§4.3）。ブロックの `id` と名前空間を共有する。",
+              "type": "string"
+            },
+            "display": {
+              "description": "別行数式なら `true`。インライン数式（`false`）は出力しない（05 §4.2）。",
+              "type": "boolean"
+            },
+            "syntax": {
+              "description": "数式の記法。",
+              "$ref": "#/$defs/MathSyntax"
+            },
+            "src": {
+              "description": "数式のソース。書かれた文字列のまま持ち、構文解析の結果は保存しない（ADR-0004）。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "id", "syntax", "src"]
+        },
+        {
+          "description": "強制改行。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "hardBreak"
+            }
+          },
+          "required": ["type"],
+          "additionalProperties": false
+        },
+        {
+          "description": "脚注。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "footnote"
+            },
+            "content": {
+              "description": "脚注の本文。",
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/InlineNode"
+                  },
+                  {
+                    "not": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "math"
+                        },
+                        "display": {
+                          "const": true
+                        }
+                      },
+                      "required": ["type", "display"]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "content"]
+        },
+        {
+          "description": "リンク。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "link"
+            },
+            "url": {
+              "description": "リンク先。",
+              "type": "string"
+            },
+            "children": {
+              "description": "リンクの表示内容。",
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/InlineNode"
+                  },
+                  {
+                    "not": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "math"
+                        },
+                        "display": {
+                          "const": true
+                        }
+                      },
+                      "required": ["type", "display"]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "url", "children"]
+        },
+        {
+          "description": "プラグインのインライン。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "pluginInline"
+            },
+            "plugin": {
+              "description": "プラグイン ID（10 §4）。",
+              "type": "string"
+            },
+            "node": {
+              "description": "プラグインの中でのノードの名前。",
+              "type": "string"
+            },
+            "attrs": {
+              "description": "ノードの属性。中身はプラグインが決めるので、元の JSON のまま持つ。",
+              "type": "object",
+              "additionalProperties": true
+            },
+            "children": {
+              "description": "ノードの中身。",
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/InlineNode"
+                  },
+                  {
+                    "not": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "math"
+                        },
+                        "display": {
+                          "const": true
+                        }
+                      },
+                      "required": ["type", "display"]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": ["type", "plugin", "node"]
+        },
+        {
+          "description": "未知のノード（将来の版のノードなど）。既知のブロック・インラインのどれでもない `type` を持つ。中身は検査せず、元の JSON のまま保持する。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "not": {
+                "enum": [
+                  "title",
+                  "heading",
+                  "paragraph",
+                  "bulletList",
+                  "orderedList",
+                  "blockquote",
+                  "codeBlock",
+                  "figure",
+                  "table",
+                  "horizontalRule",
+                  "pageBreak",
+                  "rawTypst",
+                  "pluginBlock",
+                  "text",
+                  "math",
+                  "hardBreak",
+                  "footnote",
+                  "link",
+                  "pluginInline",
+                  "mathBlock",
+                  "mathInline"
+                ]
+              }
+            }
+          },
+          "required": ["type"]
+        }
+      ]
+    },
+    "TextMark": {
+      "description": "テキストに付くマーク。正規形では `bold`・`italic`・`underline`・`strike`・`code` の順に並べ、重複させない（05 §4.2）。",
+      "oneOf": [
+        {
+          "description": "太字。",
+          "type": "string",
+          "const": "bold"
+        },
+        {
+          "description": "斜体。",
+          "type": "string",
+          "const": "italic"
+        },
+        {
+          "description": "下線。",
+          "type": "string",
+          "const": "underline"
+        },
+        {
+          "description": "取り消し線。",
+          "type": "string",
+          "const": "strike"
+        },
+        {
+          "description": "インラインコード。",
+          "type": "string",
+          "const": "code"
+        }
+      ]
+    },
+    "MathSyntax": {
+      "description": "数式の記法（ADR-0004）。",
+      "oneOf": [
+        {
+          "description": "手書きの Typst。",
+          "type": "string",
+          "const": "typst"
+        },
+        {
+          "description": "手書きの LaTeX。",
+          "type": "string",
+          "const": "latex"
+        },
+        {
+          "description": "GUI で作った LaTeX。組版では `latex` と同じ変換器を通す。",
+          "type": "string",
+          "const": "latex-gui"
+        }
+      ]
+    },
+    "ParagraphAlign": {
+      "description": "段落の揃え。",
+      "oneOf": [
+        {
+          "description": "左揃え。",
+          "type": "string",
+          "const": "left"
+        },
+        {
+          "description": "中央揃え。",
+          "type": "string",
+          "const": "center"
+        },
+        {
+          "description": "右揃え。",
+          "type": "string",
+          "const": "right"
+        },
+        {
+          "description": "両端揃え。",
+          "type": "string",
+          "const": "justify"
+        }
+      ]
+    },
+    "ListItem": {
+      "description": "リストの項目。入れ子のリストは `children` の中のリストのブロックで表す。`type` を持たず、リストの中にしか置けない。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "項目の ID。ブロックの `id` と同じ規則で扱う（05 §2・§4.3）。",
+          "type": "string"
+        },
+        "children": {
+          "description": "項目の中身。",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BlockNode"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": ["id", "children"]
+    },
+    "FigureAlign": {
+      "description": "図の配置。",
+      "oneOf": [
+        {
+          "description": "左寄せ。",
+          "type": "string",
+          "const": "left"
+        },
+        {
+          "description": "中央。既定値。",
+          "type": "string",
+          "const": "center"
+        },
+        {
+          "description": "右寄せ。",
+          "type": "string",
+          "const": "right"
+        }
+      ]
+    },
+    "TableRow": {
+      "description": "表の行。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "行の ID。ブロックの `id` と同じ規則で扱う（05 §2・§4.3）。",
+          "type": "string"
+        },
+        "cells": {
+          "description": "この行から始まるセル。上の行から縦に結合されたセルの位置は飛ばす。",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TableCell"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": ["id", "cells"]
+    },
+    "TableCell": {
+      "description": "表のセル。",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "セルの ID。ブロックの `id` と同じ規則で扱う（05 §2・§4.3）。",
+          "type": "string"
+        },
+        "colSpan": {
+          "description": "横に結合する列の数。1 以上で、既定値 1 は出力しない（Typst の `colspan`）。",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "rowSpan": {
+          "description": "縦に結合する行の数。1 以上で、既定値 1 は出力しない（Typst の `rowspan`）。",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "children": {
+          "description": "セルの中身。",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BlockNode"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": ["id", "children"]
+    }
+  }
+}

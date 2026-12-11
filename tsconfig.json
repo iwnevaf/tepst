@@ -1,0 +1,15 @@
+// 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#17)
+// ルート直下の TS（02 §5 の scripts/ など、どのパッケージにも属さないもの）の型検査と ESLint の型情報のための設定
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "packages/app-core/src/dev-placeholders.ts",
+    "packages/app-core/src/placeholder-action.ts"
+  ]
+}

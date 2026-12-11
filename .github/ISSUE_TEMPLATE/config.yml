@@ -1,0 +1,6 @@
+# 初版: Antigravity / Gemini 4 Neon / 2026-12-08 (#568)
+blank_issues_enabled: false
+contact_links:
+  - name: 脆弱性（セキュリティ上の問題）の報告
+    url: https://github.com/iwnevaf/tepst/security/advisories/new
+    about: 公開の Issue には書かず、GitHub の Private vulnerability reporting から非公開で連絡する（詳細は SECURITY.md を参照）。

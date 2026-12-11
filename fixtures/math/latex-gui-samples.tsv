@@ -1,0 +1,12 @@
+expanded-special	\mathrm{e}^{\mathrm{i}\pi}+\int f\mathrm{d}x	upright(e)^(upright(i) pi)+integral f dif x
+raw-special	\exponentialE^{\imaginaryI\pi}+\int f\differentialD x	upright(e)^(upright(i) pi)+integral f dif x
+placeholder-frac	\frac{\placeholder{}}{2}	(square.stroked)/2
+placeholder-sqrt	\sqrt{\placeholder{}}	sqrt(square.stroked)
+placeholder-int	\int_{\placeholder{}}^{\placeholder{}}	integral_(square.stroked)^(square.stroked)
+cjk-math	速度	"速度"
+cjk-mixed	xあy	x "あ" y
+cjk-text	\text{速度}=v	"速度"=v
+macro-expanded	\mathbb{R}+\left\|x\right\|	RR+norm(x)
+frac	\frac{1}{2+3}	1/(2+3)
+sub	a_{i}	a_i
+to	x\to y\le z	x -> y <= z

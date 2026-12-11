@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "題\b\f\n\r\t\u0000\u0001\u001f   ﻿￿􏿿😀\"\\/",
+    "author": "",
+    "lang": "ja",
+    "createdAt": "2026-10-30T02:00:00Z",
+    "updatedAt": "2026-10-30T02:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": { "top": "25mm", "bottom": "25mm", "left": "20mm", "right": "20mm" },
+      "columns": 1
+    },
+    "text": {
+      "font": ["XITS", "Noto Serif JP"],
+      "size": "10.5pt",
+      "lang": "ja",
+      "leading": "1.0em",
+      "justify": true
+    },
+    "heading": { "numbering": "1.1" },
+    "math": { "trailingPunctuation": [",", "."] },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b7d",
+      "children": [{ "type": "text", "text": "本文\b\f\n\r\t\u0000\u0001\u001f   ﻿￿􏿿😀\"\\/" }]
+    },
+    {
+      "type": "codeBlock",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b7e",
+      "src": "コード\b\f\n\r\t\u0000\u0001\u001f   ﻿￿􏿿😀\"\\/"
+    },
+    {
+      "type": "pluginBlock",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b7f",
+      "plugin": "p",
+      "node": "n",
+      "attrs": { "キー\b\f\n\r\t\u0000\u0001\u001f   ﻿￿􏿿😀\"\\/": "値\b\f\n\r\t\u0000\u0001\u001f   ﻿￿􏿿😀\"\\/" }
+    }
+  ]
+}

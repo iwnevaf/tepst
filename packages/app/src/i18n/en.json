@@ -1,0 +1,421 @@
+{
+  "menu": {
+    "editorContext": "Editor context menu",
+    "bar": {
+      "label": "Menu",
+      "file": "File",
+      "edit": "Edit",
+      "insert": "Insert",
+      "format": "Format",
+      "formatText": "Text",
+      "formatParagraph": "Paragraph",
+      "formatList": "List",
+      "formatAlign": "Alignment",
+      "view": "View",
+      "help": "Help",
+      "table": "Table",
+      "recentFilesEmpty": "(No recent files)"
+    },
+    "file": {
+      "new": "New",
+      "open": "Open",
+      "openRecent": "Open recent file",
+      "save": "Save",
+      "saveAs": "Save As",
+      "removeUnusedImages": "Remove Unused Images…",
+      "close": "Close",
+      "confirmDiscard": "Discard changes and continue",
+      "confirmRemoveUnusedImages": "Remove unused images",
+      "exportPdf": "Export to PDF",
+      "exportSameNamePdf": "Export to PDF with Same Name",
+      "overwriteSameNamePdf": "Overwrite the PDF with the same name",
+      "exportConflictingPdfAs": "Export to PDF with another name"
+    },
+    "edit": {
+      "undo": "Undo",
+      "redo": "Redo",
+      "toggleBold": "Bold",
+      "toggleItalic": "Italic",
+      "toggleUnderline": "Underline",
+      "toggleStrike": "Strikethrough",
+      "toggleCode": "Inline code",
+      "toggleBulletList": "Bulleted list",
+      "toggleOrderedList": "Numbered list",
+      "toggleBlockquote": "Block quote",
+      "toggleTitle": "Title",
+      "toggleHeading1": "Heading 1",
+      "toggleHeading2": "Heading 2",
+      "toggleHeading3": "Heading 3",
+      "setParagraph": "Paragraph",
+      "toggleCodeBlock": "Code block",
+      "setHardBreak": "Line break",
+      "setLink": "Set link",
+      "unsetLink": "Remove link",
+      "insertHorizontalRule": "Horizontal rule",
+      "insertPageBreak": "Page break",
+      "openLinkDialog": "Link…",
+      "toggleMathDisplay": "Toggle inline / display math",
+      "alignLeft": "Align left",
+      "alignCenter": "Align center",
+      "alignRight": "Align right",
+      "alignJustify": "Justify",
+      "alignDefault": "Default alignment"
+    },
+    "format": {
+      "openDocumentSettings": "Document settings…",
+      "updateDocumentSettings": "Update document settings",
+      "applyAppDocumentSettings": "Match app settings"
+    },
+    "insert": {
+      "inlineMath": "Inline math",
+      "displayMath": "Display math",
+      "rawTypst": "Typst source block",
+      "image": "Image…",
+      "table": "Insert table"
+    },
+    "table": {
+      "delete": "Delete table",
+      "addRowBefore": "Insert row above",
+      "addRowAfter": "Insert row below",
+      "addColumnBefore": "Insert column left",
+      "addColumnAfter": "Insert column right",
+      "deleteRow": "Delete row",
+      "deleteColumn": "Delete column",
+      "mergeCells": "Merge cells",
+      "splitCell": "Split cell",
+      "toggleHeaderRow": "Header row",
+      "toggleHeaderColumn": "Header column"
+    },
+    "math": {
+      "edit": "Edit math",
+      "openEditor": "Edit math…",
+      "commit": "Apply math",
+      "cancel": "Cancel math editing"
+    },
+    "rawTypst": {
+      "edit": "Edit Typst source",
+      "openEditor": "Edit Typst source…",
+      "openDiagnostic": "Open Typst source",
+      "commit": "Apply Typst source",
+      "cancel": "Cancel Typst source editing"
+    },
+    "figure": {
+      "openEditor": "Edit figure…",
+      "edit": "Edit figure",
+      "commit": "Apply figure changes",
+      "cancel": "Cancel figure editing",
+      "addCaption": "Add caption"
+    },
+    "view": {
+      "togglePreview": "Toggle preview",
+      "toggleEditingMarks": "Editing marks",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomReset": "Reset zoom",
+      "openSettings": "Settings…",
+      "updatePreferences": "Update app settings",
+      "setSplitRatio": "Editor and preview split ratio",
+      "closeDialog": "Close dialog",
+      "openCommandPalette": "Command palette",
+      "closeCommandPalette": "Close command palette",
+      "setWindowTitle": "Set window title"
+    },
+    "help": {
+      "about": "About Tepst…"
+    }
+  },
+  "preview": {
+    "label": "Typeset preview",
+    "previous": "Previous page",
+    "next": "Next page",
+    "position": "{page} / {total}",
+    "page": "Preview page {page}",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in"
+  },
+  "window": {
+    "untitled": "Untitled",
+    "title": "{name} - Tepst",
+    "titleDirty": "● {name} - Tepst"
+  },
+  "toolbar": {
+    "label": "Toolbar",
+    "recentFiles": "Recent files",
+    "group": {
+      "file": "File",
+      "history": "History",
+      "text": "Text",
+      "paragraph": "Paragraph",
+      "list": "Lists",
+      "align": "Alignment",
+      "insert": "Insert",
+      "typesetting": "Math and Typst",
+      "actions": "View and actions"
+    }
+  },
+  "dialog": {
+    "cancel": "Cancel",
+    "link": {
+      "title": "Set link",
+      "url": "URL",
+      "submit": "Set"
+    },
+    "discard": {
+      "title": "Unsaved changes",
+      "message": "Discard unsaved changes and continue?",
+      "confirm": "Discard changes"
+    },
+    "removeUnusedImages": {
+      "title": "Remove unused images",
+      "message": "Images or other files not used anywhere in the document: {count} ({size} in total). They will not be written to the file from the next save.",
+      "note": "The file does not change until you save. Even after saving, while this document stays open, images of figures you restore with Undo are saved again.",
+      "confirm": "Remove"
+    },
+    "sameNamePdfConflict": {
+      "title": "A PDF with the same name exists",
+      "message": "{fileName} does not seem to be a PDF exported from this document. Overwrite it?",
+      "note": "If you overwrite it, it will be treated as this document's PDF and overwritten without asking from then on.",
+      "overwrite": "Overwrite",
+      "saveAs": "Export As…"
+    },
+    "documentSettings": {
+      "title": "Document settings"
+    },
+    "documentSettingsMismatch": {
+      "title": "Document settings differ from app settings",
+      "message": "These document settings differ from the default document settings of the app. Match them to the app settings?",
+      "apply": "Match app settings",
+      "keep": "Keep as is",
+      "item": {
+        "math": {
+          "trailingPunctuation": "Math trailing punctuation (moved into display math)"
+        }
+      }
+    },
+    "about": {
+      "title": "About Tepst",
+      "version": "Version: {version}",
+      "license": "License: {license}",
+      "viewLicenseText": "Show license text",
+      "thirdPartyTitle": "Third-Party Licenses",
+      "search": "Search packages, fonts, or licenses",
+      "loading": "Loading third-party licenses…",
+      "loadFailed": "Could not load third-party licenses.",
+      "empty": "No matching entries.",
+      "sections": {
+        "fonts": "Bundled Fonts ({count})",
+        "rust": "Rust Dependencies ({count})",
+        "npm": "JavaScript / TypeScript Dependencies ({count})"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "application": "App settings",
+    "language": "Display language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "defaultMathSyntax": "Default math input format",
+    "viewMode": "Preview display mode",
+    "editorOnly": "Editor only",
+    "split": "Side by side",
+    "currentDocument": "Current document",
+    "documentDefaults": "Document defaults",
+    "confirmDocumentSettings": "Ask when an opened document differs from these defaults",
+    "saveDocumentDefaults": "Save document defaults"
+  },
+  "documentSettings": {
+    "apply": "Apply",
+    "sections": {
+      "text": "Text",
+      "page": "Page",
+      "margin": "Margins",
+      "math": "Math"
+    },
+    "latinFont": "Latin font",
+    "cjkFont": "Japanese font",
+    "cjkFontNone": "None",
+    "size": "Font size",
+    "leading": "Line spacing",
+    "lang": "Typesetting language",
+    "justify": "Justify",
+    "firstLineIndent": "First-line indent",
+    "firstLineIndentAmount": "Indent amount",
+    "trailingPunctuation": "Punctuation moved into display math",
+    "punctuationNames": {
+      "comma": "Comma (,)",
+      "period": "Period (.)",
+      "semicolon": "Semicolon (;)",
+      "colon": "Colon (:)",
+      "fullwidthComma": "Fullwidth comma (，)",
+      "fullwidthPeriod": "Fullwidth period (．)",
+      "ideographicComma": "Ideographic comma (、)",
+      "ideographicPeriod": "Ideographic full stop (。)"
+    },
+    "paper": "Paper size",
+    "orientation": "Orientation",
+    "columns": "Columns",
+    "headingNumbering": "Heading numbering",
+    "headingNumberingNone": "None",
+    "marginTop": "Top",
+    "marginBottom": "Bottom",
+    "marginLeft": "Left",
+    "marginRight": "Right",
+    "paperNames": {
+      "a4": "A4",
+      "a3": "A3",
+      "a5": "A5",
+      "jis-b4": "B4 (JIS)",
+      "jis-b5": "B5 (JIS)",
+      "us-letter": "US Letter",
+      "us-legal": "US Legal"
+    },
+    "orientations": {
+      "portrait": "Portrait",
+      "landscape": "Landscape"
+    },
+    "langs": {
+      "ja": "Japanese (ja)",
+      "en": "English (en)"
+    },
+    "errors": {
+      "size": "Enter a positive absolute length (e.g. 10.5pt).",
+      "leading": "Enter a non-negative length (e.g. 1.0em).",
+      "margin": "Enter a non-negative length (e.g. 20mm).",
+      "columns": "Enter an integer between 1 and 1000.",
+      "paper": "Select a supported paper size.",
+      "lang": "Select a 2- or 3-letter language code.",
+      "headingNumbering": "Select a valid heading numbering format.",
+      "firstLineIndent": "Enter a positive length (e.g. 1em).",
+      "trailingPunctuation": "Contains unsupported or duplicate punctuation. Toggle a switch to clean up."
+    }
+  },
+  "editor": {
+    "figure": {
+      "loading": "Loading image…",
+      "missing": "Image not found"
+    }
+  },
+  "mathEditor": {
+    "titleInline": "Edit inline math",
+    "titleDisplay": "Edit display math",
+    "syntaxLabel": "Syntax: {syntax}",
+    "syntax": {
+      "typst": "Typst",
+      "latex": "LaTeX",
+      "latexGui": "LaTeX"
+    },
+    "source": "Math source",
+    "submit": "Apply",
+    "cancel": "Cancel",
+    "preview": "Rendered math",
+    "previewPending": "Rendering",
+    "previewComposing": "Rendering starts after the IME conversion is finished",
+    "previewFailed": "Could not render the math"
+  },
+  "rawTypstEditor": {
+    "title": "Edit Typst source",
+    "source": "Typst source",
+    "submit": "Apply",
+    "cancel": "Cancel"
+  },
+  "figureEditor": {
+    "title": "Edit figure",
+    "width": "Width",
+    "widthMode": {
+      "natural": "Original size",
+      "relative": "Percentage of text width (%)",
+      "kept": "Current value ({width})"
+    },
+    "percent": "Percentage (%)",
+    "percentHint": "Greater than 0 and at most {max}",
+    "align": "Alignment",
+    "alignOption": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right"
+    },
+    "submit": "Apply",
+    "cancel": "Cancel",
+    "addCaption": "Add caption",
+    "widthError": {
+      "empty": "Enter a percentage",
+      "notNumber": "Enter a number (e.g. 50)",
+      "outOfRange": "Enter a number greater than 0 and at most {max}"
+    }
+  },
+  "status": {
+    "pdfExport": {
+      "running": "Exporting PDF"
+    },
+    "file": {
+      "running": "Working with the file",
+      "saved": "Saved to {fileName}"
+    },
+    "typesetting": {
+      "unknown": "Unknown",
+      "pages": "Pages: {count}",
+      "diagnosticsUnknown": "Diagnostics: Unknown",
+      "diagnostics": "Errors: {errors}, warnings: {warnings}",
+      "elapsed": "Compile time: {time} ms",
+      "stale": "Values may be outdated",
+      "running": "Typesetting",
+      "error": "Error",
+      "warning": "Warning",
+      "pdf": "PDF preflight diagnostics"
+    }
+  },
+  "error": {
+    "INVALID_DOCUMENT": "The document is invalid.",
+    "UNSUPPORTED_SCHEMA": "This document was created with a newer version of Tepst and cannot be opened.",
+    "COMPILE": "Typesetting failed.",
+    "ASSET_NOT_FOUND": "An image used in a figure could not be found.",
+    "PACKAGE": "Failed to load the package.",
+    "IO": "Failed to read or write the file.",
+    "FILE_IN_USE": "The file is open in another app and cannot be written. Close it in that app and try again.",
+    "INTERNAL": "An internal error occurred."
+  },
+  "palette": {
+    "title": "Command palette",
+    "search": "Search actions",
+    "empty": "No matching actions",
+    "unavailable": "Unavailable",
+    "close": "Close"
+  },
+  "notification": {
+    "dismiss": "Dismiss notice",
+    "pdfSaved": "Saved the PDF to {fileName}",
+    "externalTool": "This file may have been produced by another tool. Changes may not be detected correctly in comparisons.",
+    "saveIo": "Could not save the file. Check that it is writable and has not been changed by another program. If the problem persists, copy your edits elsewhere and reopen the file.",
+    "saveAsIo": "Could not save the file. Check that you can write to the destination. If the problem persists, copy your edits elsewhere and reopen the file.",
+    "insertImageInvalid": "Could not import the image. Make sure it is a PNG, JPEG, GIF, WebP, or SVG image whose extension matches its content, that it is 64 MiB or less, and that the images in the document do not exceed 256 MiB in total.",
+    "tableInCell": "Paste the table outside the cell.",
+    "tableRepairTooLarge": "The change was skipped because repairing the table would add too many cells.",
+    "unusedImagesRemoved": "Unused images or other files ({count}) will be left out of the file at the next save.",
+    "noUnusedImages": "There are no unused images.",
+    "unusedImagesNotChecked": "Nothing was removed because the document has errors or could not be typeset, so the images in use could not be checked. Fix the errors and try again.",
+    "unusedImagesChanged": "Nothing was removed because the document changed while checking. Try again.",
+    "unusedImagesKept": "The images in use could not be checked by typesetting, so the document was saved without removing the unused images.",
+    "sameNamePdfNotWritten": "{fileName} could not be confirmed as a PDF exported from this document, and the confirmation could not be shown because another screen was open, so it was not written. Run the command again to choose whether to overwrite it.",
+    "operationFailed": "{operation} — {error}",
+    "operation": {
+      "open": "Open document",
+      "save": "Save document",
+      "saveAs": "Save as",
+      "exportPdf": "Export PDF",
+      "saveSettings": "Save settings",
+      "insertImage": "Insert image",
+      "removeUnusedImages": "Remove unused images",
+      "devAction": "Developer action"
+    },
+    "dismissMessage": "Dismiss notice — {text}",
+    "title": "Notifications",
+    "notImplemented": "\"{label}\" is not implemented yet"
+  },
+  "unit": {
+    "bytes": "{value} bytes",
+    "kibibytes": "{value} KiB",
+    "mebibytes": "{value} MiB"
+  }
+}

@@ -1,0 +1,13 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-10-30 (#17)
+# Prettier は .gitignore に書いたもの（node_modules・生成物など）も既定で無視する
+pnpm-lock.yaml
+
+# Markdown は Prettier の対象にしない（#38）。全角文字に合わせた表の桁揃えで、1 行の修正が表全体の差分になるため。
+# 書式は markdownlint と textlint で検査する。
+*.md
+
+# 正規形の fixtures は JSON.stringify の出力そのままにする（#103）。Prettier で整形すると契約テストが壊れる
+crates/tepst-model/tests/fixtures/canonical/
+
+# check の結果の期待値は Rust（serde_json）の整形した出力そのままにする。Rust の契約テストが文字列で比べるため（#502）
+fixtures/expected/*.check.json

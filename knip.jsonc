@@ -1,0 +1,18 @@
+// 初版: Claude Code / claude-opus-5-5 / 2026-11-01 (#57)
+// 使っていないファイル・export・依存の検査（docs/10_conventions.md §5.1）。pnpm lint:knip で実行する。
+// 入口のファイルは、各パッケージの package.json・vite・vitest などの設定から knip が読み取る。
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // npm ではなく cargo・Go・WinGet などで入れるもの（07 §1）
+  "ignoreBinaries": ["wasm-pack", "typos", "lychee", "tauri-driver"],
+  "workspaces": {
+    ".": {
+      // scripts/gen-licenses.ts が createRequire で読み込むため静的 import として検出できない
+      "ignoreDependencies": ["license-checker"],
+    },
+    "apps/web": {
+      // build:wasm の生成物を vite・vitest の alias で読む名前（vite.config.ts）。npm のパッケージではない
+      "ignoreDependencies": ["tepst-wasm"],
+    },
+  },
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "docId": "6bb97b6f213b4d42bd1eb72e7a34e78d",
+    "title": "段落の中の別行数式",
+    "author": "",
+    "lang": "ja",
+    "createdAt": "2026-11-22T00:00:00Z",
+    "updatedAt": "2026-11-22T00:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": {
+        "top": "25mm",
+        "bottom": "25mm",
+        "left": "20mm",
+        "right": "20mm"
+      },
+      "columns": 1
+    },
+    "text": {
+      "font": ["XITS", "Noto Serif JP"],
+      "size": "10.5pt",
+      "lang": "ja",
+      "leading": "1.0em",
+      "justify": true,
+      "firstLineIndent": "1em"
+    },
+    "heading": {
+      "numbering": "1.1"
+    },
+    "math": {
+      "trailingPunctuation": [",", ".", "。"]
+    },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "heading",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6e01",
+      "level": 1,
+      "children": [{ "type": "text", "text": "段落の中の別行数式" }]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6e02",
+      "children": [
+        { "type": "text", "text": "見出しの直後の段落は字下げする。和は" },
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6e03",
+          "display": true,
+          "syntax": "typst",
+          "src": "sum_(k=1)^n k = (n(n+1)) / 2"
+        },
+        { "type": "text", "text": ",ここで n は正の整数である。式の後の続きは字下げしない。" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6e04",
+      "children": [
+        { "type": "text", "text": "新しい段落は字下げする。LaTeX の式でも句読点を式の内側に移す:" },
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6e05",
+          "display": true,
+          "syntax": "latex",
+          "src": "\\int_0^1 x^2 \\, dx = \\frac{1}{3}"
+        },
+        { "type": "text", "text": "。", "marks": ["bold"] }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6e06",
+      "children": [
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6e07",
+          "display": true,
+          "syntax": "typst",
+          "src": "e^(i pi) + 1 = 0"
+        },
+        { "type": "text", "text": "別行数式で始まる段落は字下げしない。" }
+      ]
+    }
+  ]
+}

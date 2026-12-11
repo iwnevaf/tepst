@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "無題",
+    "author": "",
+    "lang": "ja",
+    "createdAt": "2026-10-30T02:00:00Z",
+    "updatedAt": "2026-10-30T02:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": {
+        "top": "25mm",
+        "bottom": "25mm",
+        "left": "20mm",
+        "right": "20mm"
+      },
+      "columns": 1
+    },
+    "text": {
+      "font": [
+        "XITS",
+        "Noto Serif JP"
+      ],
+      "size": "10.5pt",
+      "lang": "ja",
+      "leading": "1.0em",
+      "justify": true
+    },
+    "heading": {
+      "numbering": "1.1"
+    },
+    "math": {
+      "trailingPunctuation": [
+        ",",
+        "."
+      ]
+    },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b90",
+      "children": [
+        {
+          "type": "text",
+          "text": "Typst で "
+        },
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6ba1",
+          "syntax": "typst",
+          "src": "a^2 + b^2 = c^2"
+        },
+        {
+          "type": "text",
+          "text": "、LaTeX で "
+        },
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6ba2",
+          "syntax": "latex",
+          "src": "\\frac{1}{2}"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b91",
+      "children": [
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6ba3",
+          "display": true,
+          "syntax": "latex-gui",
+          "src": "\\int_0^1 x \\, \\mathrm{d}x"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b92",
+      "children": [
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6ba4",
+          "display": true,
+          "syntax": "typst",
+          "src": "sum_(k=1)^n k = (n(n+1))/2 \\\n  \"入力途中\" + ("
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b93",
+      "asset": "assets/fig1.png",
+      "width": "60%",
+      "caption": [
+        {
+          "type": "text",
+          "text": "図 1"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b94",
+      "asset": "assets/fig2.svg",
+      "align": "right",
+      "caption": []
+    },
+    {
+      "type": "table",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b95",
+      "headerRows": 1,
+      "headerColumns": 1,
+      "rows": [
+        {
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b96",
+          "cells": [
+            {
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b97",
+              "children": []
+            },
+            {
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b98",
+              "colSpan": 2,
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b99",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "結合した見出し"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b9a",
+          "cells": [
+            {
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b9b",
+              "rowSpan": 2,
+              "children": [
+                {
+                  "type": "paragraph",
+                  "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b9c",
+                  "children": [
+                    {
+                      "type": "math",
+                      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6ba5",
+                      "syntax": "typst",
+                      "src": "x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b9d",
+              "children": []
+            },
+            {
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b9e",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6b9f",
+          "cells": [
+            {
+              "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6ba0",
+              "colSpan": 2,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

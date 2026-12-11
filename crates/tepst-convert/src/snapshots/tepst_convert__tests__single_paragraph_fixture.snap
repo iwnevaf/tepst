@@ -1,0 +1,12 @@
+---
+source: crates/tepst-convert/src/lib.rs
+expression: out.main_source
+---
+#set page(paper: "a4", flipped: false, margin: (top: 25mm, bottom: 25mm, left: 20mm, right: 20mm), columns: 1)
+#set text(font: ("XITS", "Noto Serif JP"), size: 10.5pt, lang: "ja")
+#show math.equation: set text(font: ("XITS Math", "XITS", "Noto Serif JP"))
+#set par(leading: 1.0em, justify: true)
+#show title: set align(center)
+#show title: set par(justify: false)
+#set heading(numbering: "1.1")
+こんにちは、Tepst。

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "標本",
+    "author": "著者",
+    "lang": "en",
+    "createdAt": "2026-10-30T02:00:00Z",
+    "updatedAt": "2026-10-30T02:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a5",
+      "orientation": "landscape",
+      "margin": {
+        "top": "10mm",
+        "bottom": "11mm",
+        "left": "12mm",
+        "right": "13mm"
+      },
+      "columns": 2
+    },
+    "text": {
+      "font": [
+        "XITS",
+        "DejaVu Sans Mono"
+      ],
+      "size": "12pt",
+      "lang": "en",
+      "leading": "0.8em",
+      "justify": false,
+      "firstLineIndent": "1em"
+    },
+    "heading": {
+      "numbering": "1.a"
+    },
+    "math": {
+      "trailingPunctuation": [
+        ";",
+        "。"
+      ]
+    },
+    "template": "report",
+    "plugins": [
+      {
+        "id": "theorem-box",
+        "version": "1.2.0"
+      }
+    ]
+  },
+  "body": []
+}

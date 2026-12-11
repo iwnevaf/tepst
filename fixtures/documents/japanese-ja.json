@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "docId": "bad57bb6d4b54a88bf2c2e7ec3418cf1",
+    "title": "日本語の文書",
+    "author": "",
+    "lang": "ja",
+    "createdAt": "2026-11-18T00:00:00Z",
+    "updatedAt": "2026-11-18T00:10:00Z",
+    "generator": "tepst/1.0.0-alpha.0"
+  },
+  "settings": {
+    "page": {
+      "paper": "a4",
+      "orientation": "portrait",
+      "margin": {
+        "top": "25mm",
+        "bottom": "25mm",
+        "left": "20mm",
+        "right": "20mm"
+      },
+      "columns": 1
+    },
+    "text": {
+      "font": ["XITS", "Noto Serif JP"],
+      "size": "10.5pt",
+      "lang": "ja",
+      "leading": "1.0em",
+      "justify": true
+    },
+    "heading": {
+      "numbering": "1.1"
+    },
+    "math": {
+      "trailingPunctuation": [",", "."]
+    },
+    "template": "default",
+    "plugins": []
+  },
+  "body": [
+    {
+      "type": "heading",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6d01",
+      "level": 1,
+      "children": [{ "type": "text", "text": "同梱フォントでの組版" }]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6d02",
+      "children": [
+        { "type": "text", "text": "和文は Noto Serif JP、欧文は XITS で組む。" },
+        { "type": "text", "text": "太字の和文", "marks": ["bold"] },
+        { "type": "text", "text": "と" },
+        { "type": "text", "text": "Italic", "marks": ["italic"] },
+        { "type": "text", "text": "、等幅の " },
+        { "type": "text", "text": "code()", "marks": ["code"] },
+        { "type": "text", "text": "。数式は XITS Math で、式の中の和文も和文フォントで組む: " },
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6d04",
+          "syntax": "typst",
+          "src": "\"速度\" = (Delta x) / (Delta t)"
+        },
+        { "type": "text", "text": "。" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6d03",
+      "children": [
+        {
+          "type": "math",
+          "id": "019a3b2c-7d4e-7a10-8b1c-2d3e4f5a6d05",
+          "display": true,
+          "syntax": "typst",
+          "src": "sum_(k=1)^n k = (n(n+1)) / 2"
+        }
+      ]
+    }
+  ]
+}

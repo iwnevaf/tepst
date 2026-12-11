@@ -1,0 +1,184 @@
+[
+  {
+    "name": "typst-inline",
+    "request": {
+      "src": "a^2 + b^2 = c^2",
+      "syntax": "typst",
+      "mode": "inline",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "typst-display",
+    "request": {
+      "src": " sum_(k=1)^n k = frac(n(n+1), 2) ",
+      "syntax": "typst",
+      "mode": "display",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "typst-japanese",
+    "request": {
+      "src": "\"速度\" = (Delta x) / (Delta t)",
+      "syntax": "typst",
+      "mode": "inline",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "ja",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "typst-text-large",
+    "request": {
+      "src": "x \"if\" x > 0",
+      "syntax": "typst",
+      "mode": "inline",
+      "style": {
+        "font": ["New Computer Modern"],
+        "size": "21pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "latex-inline",
+    "request": {
+      "src": "\\frac{\\alpha}{\\sqrt{2}}",
+      "syntax": "latex",
+      "mode": "inline",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "empty-display",
+    "request": {
+      "src": "",
+      "syntax": "typst",
+      "mode": "display",
+      "style": {
+        "font": [],
+        "size": "10.5pt",
+        "lang": "ja",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "syntax-error",
+    "request": {
+      "src": "α + \"b",
+      "syntax": "typst",
+      "mode": "inline",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "code-not-allowed",
+    "request": {
+      "src": "α + #x",
+      "syntax": "typst",
+      "mode": "inline",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "unknown-variable",
+    "request": {
+      "src": " α + alp",
+      "syntax": "typst",
+      "mode": "display",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "latex-unsupported",
+    "request": {
+      "src": "\\newcommand{\\a}{b}",
+      "syntax": "latex-gui",
+      "mode": "inline",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "typst-multiline-leading",
+    "request": {
+      "src": "a &= b + c \\ &= d",
+      "syntax": "typst",
+      "mode": "display",
+      "style": {
+        "font": ["XITS", "Noto Serif JP"],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "2.5em"
+      }
+    }
+  },
+  {
+    "name": "invalid-style",
+    "request": {
+      "src": "x",
+      "syntax": "typst",
+      "mode": "inline",
+      "style": {
+        "font": [],
+        "size": "11pt) #panic(",
+        "lang": "en",
+        "leading": "1.0em"
+      }
+    }
+  },
+  {
+    "name": "invalid-leading",
+    "request": {
+      "src": "x",
+      "syntax": "typst",
+      "mode": "inline",
+      "style": {
+        "font": [],
+        "size": "10.5pt",
+        "lang": "en",
+        "leading": "1em) #panic("
+      }
+    }
+  }
+]

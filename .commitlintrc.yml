@@ -1,0 +1,11 @@
+# 初版: Claude Code / claude-opus-5-5 / 2026-11-01 (#57)
+# コミットメッセージを Conventional Commits の形式で検査する（docs/10_conventions.md §5.1）。
+# コミット前は lefthook の commit-msg、`pnpm verify:local` の commitlint ステップで PR のコミットを検査する（CI は停止中。07 §3）。
+extends:
+  - '@commitlint/config-conventional'
+rules:
+  # 件名は日本語なので、英語の大文字・小文字の規則は使わない
+  subject-case: [0]
+  # 本文・トレーラーの行には URL が入るので、行の長さは見ない
+  body-max-line-length: [0]
+  footer-max-line-length: [0]

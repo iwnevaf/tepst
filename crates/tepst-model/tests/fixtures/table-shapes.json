@@ -1,0 +1,817 @@
+[
+  {
+    "name": "既定値を書いた 1x1（正規形ではない）",
+    "valid": true,
+    "canonical": false,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerRows": 0,
+      "headerColumns": 0,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "1x1",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "2x2",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            },
+            {
+              "id": "c1-1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "縦の結合で下の行の左端と右端が埋まる",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 2,
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            },
+            {
+              "id": "c0-2",
+              "rowSpan": 2,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "上から縦に結合された行は cells が空",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "colSpan": 2,
+              "rowSpan": 2,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "縦横の結合の右に別の縦の結合",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerRows": 2,
+      "headerColumns": 3,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "colSpan": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            },
+            {
+              "id": "c1-1",
+              "children": []
+            },
+            {
+              "id": "c1-2",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            {
+              "id": "c2-0",
+              "colSpan": 2,
+              "rowSpan": 2,
+              "children": []
+            },
+            {
+              "id": "c2-1",
+              "rowSpan": 2,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "見出し行の中だけで縦に結合する",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerRows": 2,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 2,
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            {
+              "id": "c2-0",
+              "children": []
+            },
+            {
+              "id": "c2-1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "見出し列から本文の列にまたがる横の結合",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerColumns": 1,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "colSpan": 2,
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            },
+            {
+              "id": "c1-1",
+              "children": []
+            },
+            {
+              "id": "c1-2",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "見出し行の数が行の数と同じ",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerRows": 2,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "見出し列の数が列の数と同じ",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerColumns": 2,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "見出し行の最終行に届く縦の結合",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerRows": 2,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 2,
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "表の最終行に届く縦の結合",
+    "valid": true,
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 3,
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            {
+              "id": "c2-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "行が無い",
+    "valid": false,
+    "kind": "noRows",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": []
+    }
+  },
+  {
+    "name": "1 行目にセルが無い",
+    "valid": false,
+    "kind": "emptyFirstRow",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": []
+        },
+        {
+          "id": "r1",
+          "cells": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "上から結合されるセルが無い 2 行目の cells が空",
+    "valid": false,
+    "kind": "columnMismatch",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "2 行目が 1 行目より列が少ない",
+    "valid": false,
+    "kind": "columnMismatch",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "2 行目が 1 行目より列が多い",
+    "valid": false,
+    "kind": "columnMismatch",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            },
+            {
+              "id": "c1-1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "横の結合で列の数が合わない",
+    "valid": false,
+    "kind": "columnMismatch",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "colSpan": 2,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            },
+            {
+              "id": "c1-1",
+              "colSpan": 2,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "縦の結合で埋まった位置の分だけセルが多い",
+    "valid": false,
+    "kind": "columnMismatch",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 2,
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "children": []
+            },
+            {
+              "id": "c1-1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "rowSpan が表の下にはみ出す",
+    "valid": false,
+    "kind": "rowSpanOverflow",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 2,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "途中の行の rowSpan が表の下にはみ出す",
+    "valid": false,
+    "kind": "rowSpanOverflow",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "rowSpan": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "横の結合が上から縦に結合されたセルと重なる",
+    "valid": false,
+    "kind": "overlapRowSpan",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            },
+            {
+              "id": "c0-1",
+              "children": []
+            },
+            {
+              "id": "c0-2",
+              "rowSpan": 2,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": [
+            {
+              "id": "c1-0",
+              "colSpan": 3,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "colSpan が 0",
+    "valid": false,
+    "kind": "zeroSpan",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "colSpan": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "rowSpan が 0",
+    "valid": false,
+    "kind": "zeroSpan",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "headerRows が行の数を超える",
+    "valid": false,
+    "kind": "headerRowsOverflow",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerRows": 2,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "headerColumns が列の数を超える",
+    "valid": false,
+    "kind": "headerColumnsOverflow",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerColumns": 2,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "見出し行のセルが見出し行の外まで結合する",
+    "valid": false,
+    "kind": "headerRowSpanOverflow",
+    "table": {
+      "type": "table",
+      "id": "t",
+      "headerRows": 1,
+      "rows": [
+        {
+          "id": "r0",
+          "cells": [
+            {
+              "id": "c0-0",
+              "rowSpan": 2,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "cells": []
+        }
+      ]
+    }
+  }
+]

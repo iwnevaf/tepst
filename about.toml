@@ -1,0 +1,28 @@
+# 初版: Antigravity / Gemini 4 Neon / 2026-11-26 (#147)
+# Rust 依存クレートの第三者ライセンス一覧生成設定（docs/07_build_and_release.md §4）。
+# 配布する 3 ターゲット（Windows / Linux / WASM）を対象にして OS 非依存にする。
+# 許可ライセンスの厳格な検査（MPL-2.0 の 5 クレート限定例外など）は cargo deny --locked check（deny.toml）が担う。
+
+targets = [
+  "x86_64-pc-windows-msvc",
+  "x86_64-unknown-linux-gnu",
+  "wasm32-unknown-unknown",
+]
+ignore-dev-dependencies = true
+ignore-build-dependencies = true
+accepted = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "0BSD",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  # deny.toml では tauri 関連の 5 クレートのみ exceptions で許可している。一覧生成対象に含めるためここにも置く
+  "MPL-2.0",
+]
+
+[private]
+ignore = true

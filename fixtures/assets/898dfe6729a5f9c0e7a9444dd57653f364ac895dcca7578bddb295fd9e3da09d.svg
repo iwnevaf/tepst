@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="145" viewBox="0 0 400 145">
+  <!-- 初版: Codex / 不明 / 2026-12-01 (#501) -->
+  <title>支点からおもりの中心までの長さ</title>
+  <path d="M142 18h67m-61 0 8-9m6 9 8-9m6 9 8-9m6 9 8-9m6 9 7-8m-27 8v17" fill="none" stroke="#526575" stroke-width="2"/>
+  <path d="M184 35v97" fill="none" stroke="#7c8994" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M184 35l48 88" fill="none" stroke="#24384a" stroke-width="2.5"/>
+  <circle cx="184" cy="35" r="4" fill="#24384a"/>
+  <circle cx="232" cy="123" r="13" fill="#dceaf2" stroke="#24384a" stroke-width="2"/>
+  <circle cx="232" cy="123" r="2.5" fill="#24384a"/>
+  <path d="M186 34l38-21m10 109 38-21M220 15l48 88m-47-79-1-9 8 5m39 74 1 9-8-5" fill="none" stroke="#225f80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M252 49v12h9" fill="none" stroke="#225f80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

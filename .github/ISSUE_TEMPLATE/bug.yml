@@ -1,0 +1,69 @@
+# 初版: Antigravity / Gemini 4 Neon / 2026-12-08 (#568)
+name: 不具合の報告
+description: 動作がおかしい、落ちる、期待どおりに組版されないなどの不具合を報告する
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **アルファ版のため、返事・修正・修正の時期は保証しない。**
+        >
+        > 脆弱性（セキュリティ上の問題）は公開の Issue には書かず、`SECURITY.md` に従って GitHub の Private vulnerability reporting から非公開で連絡すること。
+        >
+        > `.tepst` ファイルや画像を添付するときは、**個人情報や公開できない内容を含めない**こと。
+  - type: input
+    id: version
+    attributes:
+      label: Tepst の版
+      description: メニューの「バージョン情報」などで確認できる版番号
+      placeholder: '例: 1.0.0-alpha.1'
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      description: OS の名前と版（Linux の場合はディストリビューションとデスクトップ環境も）
+      placeholder: '例: Windows 11 24H2 / Ubuntu 24.04 (GNOME, Wayland) / Arch Linux (KDE)'
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: 配布形式
+      options:
+        - 'Windows（.msi）'
+        - 'Linux（AppImage）'
+        - 'Linux（.pkg.tar.zst）'
+        - 'ソースからビルド'
+        - 'その他'
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 問題が起きるまでの操作を順に書く
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 起きたこと
+      description: 実際に起きた動作やエラーメッセージ（画像を貼る場合は個人情報を含めないこと）
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した動作
+      description: 本来どう動いてほしかったか
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: 問題の起きた .tepst ファイル（任意）
+      description: 再現する最小の .tepst ファイルがあれば添付するか、中身を貼る。公開リポジトリなので、個人情報や公開できない文章・画像は必ず除いてから添付すること
+    validations:
+      required: false

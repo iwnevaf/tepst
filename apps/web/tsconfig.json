@@ -1,0 +1,11 @@
+// 初版: Claude Code / claude-opus-5-5 / 2026-10-31 (#26)
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src/**/*.ts", "vite.config.ts", "vitest.config.ts", "vitest.contract.config.ts"],
+  // build:wasm の生成物は src/tepst-wasm.d.ts の宣言で読む（CI の型検査で WASM を作らなくて済むようにする）
+  "exclude": ["src/wasm"]
+}
